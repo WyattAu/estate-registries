@@ -22,6 +22,52 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene
 INCIDENTS = [
+    # 2026-12-14, executor-kit ci: a step name containing ": " made the
+    # whole workflow invalid YAML - GitHub failed it at startup
+    # (unnamed run, "workflow file issue", no job logs), while an
+    # earlier actionlint run (on the pre-edit file) said clean. Every
+    # later diagnosis chased the wrong job until the file was bisected.
+    dict(id="inc-yaml-colon-plain-scalar", date="2026-12-14",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="repeated startup_failure with no jobs; bisecting the workflow file on a scratch branch isolated the invalid step name",
+         rule="Re-lint after EVERY workflow edit (actionlint plus a YAML parse), never trust an earlier run; a startup_failure means the file, not the code.",
+         evidence=["~/dev/src/github.com/WyattAu/executor-kit/.github/workflows/ci.yml"]),
+    # 2026-12-13, vane vs uring-kit: the Engine traits were thought
+    # interchangeable, but Token layouts differed (24-bit slot + 16-bit
+    # gen vs 20-bit slot + 24-bit gen) and the Op vocabularies did not
+    # match at all. Engine unification stopped at a design decision.
+    dict(id="inc-token-layout-mismatch", date="2026-12-13",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="vane's engine contract audit: method sets matched (plus watch/unwatch) but the packed field widths and op discriminants did not",
+         rule="A shared contract means shared encodings: diff field widths and vocabularies before assuming trait parity, and route completions by registration membership, never by op discriminant.",
+         evidence=["~/dev/src/github.com/WyattAu/vane/crates/vane-kernel/src/token.rs",
+                   "~/dev/src/github.com/WyattAu/uring-kit/src/token.rs"]),
+    # 2026-12-12, executor-kit exec-driver: WriteAll resubmitted an
+    # in-flight SQE (no submitted flag) and a guard called take_result
+    # twice, silently consuming the CQE - the TLS ClientHello went on
+    # the wire twice and the peer failed to decrypt.
+    dict(id="inc-writeall-double-submit", date="2026-12-12",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="TLS echo over io_uring failed with 'cannot decrypt peer's message'; CQE tracing showed two completions for one token",
+         rule="A submitted SQE has exactly one owner: guard resubmission with an explicit in-flight flag and take each completion exactly once (never call take_result twice in one pass).",
+         evidence=["~/dev/src/github.com/WyattAu/executor-kit/crates/exec-driver/src/native.rs"]),
+    # 2026-12-15, executor-kit wasm tests: std::env::temp_dir panicked
+    # under wasmtime (no TMPDIR, no preopened fs),
+    # which made the WASI file-engine test abort with no message.
+    dict(id="inc-wasi-temp-dir-panic", date="2026-12-15",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="WASI test aborted (exit 134) with a backtrace ending in std::env::temp_dir",
+         rule="wasm tests never assume a host temp dir: use a preopened path and pass the matching --dir/TMPDIR to the runtime.",
+         evidence=["~/dev/src/github.com/WyattAu/executor-kit/crates/exec-driver/tests/file_engine.rs"]),
+    # 2026-12-15, executor-kit wasm tests: wasm-bindgen's CLI and the
+    # macro schema must match exactly; a CLI installed by another
+    # session (0.2.129) broke the 0.2.130 pin with an opaque bindgen
+    # error before any test ran.
+    dict(id="inc-wasm-bindgen-schema-mismatch", date="2026-12-15",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="wasm-bindgen-test-runner: 'rust Wasm file schema version 0.2.130 / this binary schema version 0.2.129'",
+         rule="Pin wasm-bindgen-test to the wasm-bindgen version of the installed CLI (they must match exactly) and re-check when the CLI changes.",
+         evidence=["~/dev/src/github.com/WyattAu/executor-kit/crates/exec-core/Cargo.toml"]),
     # 2026-12-14, fresco (S2 charts scene-path): the sparkline scene
     # render differed mean 13.69 across the area fill - Solid::new
     # stores PREMULTIPLIED bytes and GpuPainter::brush fed them to
