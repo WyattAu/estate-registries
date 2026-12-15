@@ -13,4 +13,4 @@ status: closed
 **Derived rule.** Private-repo CI jobs draw paid minutes; a billing block stops them at start. For failed-payment windows, treat the private repo's GH lane as non-authoritative and route to Forgejo/self-hosted.
 
 **Evidence.**
-- `osint-kit:.github/workflows/ci.yml`
+- `~/dev/src/github.com/WyattAu/osint-kit/.github/workflows/ci.yml`

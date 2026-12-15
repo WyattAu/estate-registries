@@ -111,7 +111,7 @@ INCIDENTS = [
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="all reusable-workflow jobs fail in ~2s with zero steps while the repo's public siblings keep running",
          rule="Private-repo CI jobs draw paid minutes; a billing block stops them at start. For failed-payment windows, treat the private repo's GH lane as non-authoritative and route to Forgejo/self-hosted.",
-         evidence=["osint-kit:.github/workflows/ci.yml"]),
+         evidence=["~/dev/src/github.com/WyattAu/osint-kit/.github/workflows/ci.yml"]),
     dict(id="inc-toml-tables-swallow-scalars", date="unrecorded",
          klass="config-single-source", invariant="inv-config-single-source",
          detection="kde_* templates silently lost every scalar after a mid-file table",
