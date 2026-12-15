@@ -19,3 +19,28 @@ State: all phases landed 2026-12-15; canon repo pushed to GitHub
 (`WyattAu/estate-registries`); fleet synced; timer enabled where user
 systemd exists. Open follow-ups: standards-dist projection, first lint
 triage, ontology `L0` sense-split (crate tier vs context layer).
+
+## Phase A-C rollout (2026-12-15, proceed-all)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| A: EP ratified v1.0.0 | done | `adr/0001-ratify-extraction-policy.md`, policy status CURRENT | EP-3 numbers revisit by ADR with cost data |
+| A: invariant set registered | done | EP-4 table (4 invariants); validate.py enforces | new invariants join by ADR with incidents |
+| A: lint triage (11 → 0) | done | 8 prose rewrites cite inc-* (chezmoi AGENTS.md + fleet-rules.tmpl); 3 term sense-splits | keep queue at 0; triage within a week |
+| A: concurrency protocol | done | repo AGENTS.md rule 6; exercised twice same day | — |
+| A: fleet sudo sys-sync | blocked | needs operator sudo (interactive) | run sys-sync on fleet hosts |
+| B: standards-dist projection | done | skills/estate-registries pinned c4db536 (52dbb8b); SC-11 active | spec-standards STALE is its session's to re-pin |
+| B: graph single-source ADR | done | eng-standards ADR-0042 (95f931d, Proposed) | switch fleet-capability-sweep + estate-audit reads |
+| C: DoD registry | done | dod/registry.json, 8 artifact kinds | wire into CI tier docs |
+| C: lifecycle registry | done | lifecycle/registry.json, 11 cadences | generators read from it (later) |
+| C: claims ledger | queued | ADR-0001 consequences: needs source-inventory pass | inventory claims cited by ≥2 docs first |
+| C: unified cost model | queued | ADR-0001 consequences: needs the four ledgers joined | start from cost-tracking + ResourceGovernor exports |
+
+## Metrics baseline (2026-12-15)
+
+| Metric | Value | Target |
+|---|---|---|
+| incident records | 27 (16 backfill + 11 cross-session) | steady-state rate tracked quarterly |
+| lint candidates | 0 open | < 1 week triage latency |
+| L0 pointer cost | 1248 bytes (~180 tok/session) | < 200 tok; trim if exceeded |
+| estate-fact re-derivation sites | 3 consumers | 0 after ADR-0042 switchovers |
