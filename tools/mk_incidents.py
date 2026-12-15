@@ -99,6 +99,19 @@ INCIDENTS = [
          detection="the tick-only damage plan returned Full while the composited render stayed byte-exact",
          rule="Rect merges require actual overlap (clipped area > 0); touching edges are not overlap - tiled layouts cascade otherwise.",
          evidence=["~/dev/src/github.com/WyattAu/fresco/crates/scene-kit/src/damage.rs"]),
+    # 2026-12-15, osint-kit: every gate failed in ~2s with zero steps -
+    # the jobs never started. Root cause (the check-run annotation):
+    # "recent account payments have failed or your spending limit needs
+    # to be increased" - PRIVATE repo minutes draw from the paid quota,
+    # and the failed payment blocks job starts. Public repos (fresco)
+    # kept running on free minutes throughout. Owner call: Forgejo
+    # (sis-rust) is the main lane; the GH lane stays red for private
+    # repos until billing or visibility changes.
+    dict(id="inc-gh-private-repo-minutes-blocked", date="2026-12-15",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="all reusable-workflow jobs fail in ~2s with zero steps while the repo's public siblings keep running",
+         rule="Private-repo CI jobs draw paid minutes; a billing block stops them at start. For failed-payment windows, treat the private repo's GH lane as non-authoritative and route to Forgejo/self-hosted.",
+         evidence=["osint-kit:.github/workflows/ci.yml"]),
     dict(id="inc-toml-tables-swallow-scalars", date="unrecorded",
          klass="config-single-source", invariant="inv-config-single-source",
          detection="kde_* templates silently lost every scalar after a mid-file table",
