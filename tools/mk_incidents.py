@@ -22,6 +22,18 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene
 INCIDENTS = [
+    # 2026-12-15, executor-kit semver gate: the baseline is a released tag
+    # built by cargo-semver-checks with a FRESH dependency resolution, so
+    # it compiles against whatever the ecosystem is today, not what it was
+    # at the tag. estate-engine-core moved 0.1.1 -> 0.1.4 (udp_attach_ring
+    # removed) and v0.3.0's baseline stopped building (E0407/E0053/E0046).
+    # Same class hit v0.2.0 earlier against uring-kit 0.1.x.
+    dict(id="inc-semver-baseline-ecosystem-rot", date="2026-12-15",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="semver job fails building rustdoc for a PUBLISHED baseline crate with errors about methods that changed in a dependency after the tag, while the current tree is green",
+         rule="A semver baseline must build against the dependency set of its own lock; when the ecosystem moves, lock the baseline build or advance the baseline deliberately - never chase it by moving a released tag.",
+         evidence=["~/dev/src/github.com/WyattAu/executor-kit/Cargo.toml",
+                   "~/dev/src/github.com/WyattAu/engine-core/src/engine.rs"]),
     # 2026-12-14, executor-kit ci: a step name containing ": " made the
     # whole workflow invalid YAML - GitHub failed it at startup
     # (unnamed run, "workflow file issue", no job logs), while an

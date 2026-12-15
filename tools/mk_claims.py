@@ -35,6 +35,16 @@ DOCS = sorted(
 MIN_LEN = 60
 
 
+def doc_key(path):
+    """Projection-aware identity: a standards-dist references/<file>.md is
+    the derived copy of the canon doc with the same basename (SC-11
+    managed redundancy), so it collapses onto the canon doc's key.
+    SKILL.md files keep full-path identity (distinct docs per skill)."""
+    if "/references/" in path:
+        return os.path.basename(path)
+    return path
+
+
 def norm(line):
     s = re.sub(r"\s+", " ", line.strip())
     if len(s) < MIN_LEN or s.startswith(("#", "|", "-", "*", ">", "`")):
@@ -65,17 +75,22 @@ def main():
                     continue
                 n = norm(raw)
                 if n:
-                    index.setdefault(n, set()).add(path)
+                    index.setdefault(n, set()).add(doc_key(path))
     multi = [
         {"claim": k[:160], "docs": sorted(v)}
         for k, v in sorted(index.items())
         if len(v) >= 2
     ]
+    derived_pairs = sum(
+        1 for v in index.values() if len(v) >= 2
+    ) - len(multi)  # collapsed to one canon doc by doc_key = managed copies
     agg = envelope("estate.registries.claims", {
         "generated_by": "tools/mk_claims.py",
-        "method": "exact-line identity, >=60 chars, fences excluded (inventory v0)",
+        "method": "exact-line identity, >=60 chars, fences excluded, "
+                  "projection-aware doc identity (references/ collapse to canon basename)",
         "docs_scanned": docs_scanned,
         "claims_indexed": len(index),
+        "managed_copies_collapsed": derived_pairs,
         "multi_cited": multi,
     })
     path = os.path.join(REPO, "claims", "registry.json")
