@@ -171,6 +171,12 @@ INCIDENTS = [
          rule="pool_HDD_x2 is ZFS-compressed (582G logical in ~45G physical): df is the signal, du lies; incompressible data (vzdump dumps, phone backups) drives physical fill. Keep vzdump pruned and confirm >5G free before large CI waves.",
          evidence=["/home/wyatt/dev/src/github.com/WyattAu/SimpleInfrastructureStack/AGENTS.md",
                    "/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0035-forgejo-is-ci-origin-github-is-mirror.md"]),
+    dict(id="inc-manifest-parallel-registration-collision", date="2026-12-15",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="estate-yaml-lint FAIL duplicate mapping key 'alloc-suite' (lines 301 and 7894) - two same-day sessions fixed the same audit missing-repo errors and both registered alloc-suite, the second without re-pulling",
+         rule="Before registering a repo in estate.yml: git pull --ff-only, grep the manifest for the name, and commit+push immediately - parallel sessions close audit errors concurrently (alloc-suite was registered twice within one hour; the strict loader built for sat-kit/keymoat is the only thing that caught it).",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/scripts/estate-yaml-lint.py",
+                   "/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/estate.yml"]),
 ]
 
 RECORD_TMPL = """---
