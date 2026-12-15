@@ -64,3 +64,14 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | inv-envelope earned | done | 2 incidents: clawdius bare-json state; cost ledger in janitor-reaped /tmp (policy EP-4 row, validate CLASSES) | clawdius adopts datafmt save/load |
 | unified cost model v0 | done | tools/mk_cost.py: harness-cost ingest+archive (0 files — /tmp already reaped, proving the incident), context_report declared; human-time missing | durable ECC cost sink; human-time ledger |
 | claims projection-awareness | done | references/ collapse to canon basename; 740 lines/51 docs, 32 multi-cited = real SKILL-body restatements | triage: SKILL bodies link, never quote (SM-1) |
+
+## proceed-all round 3 (2026-12-15 late)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| graph true-node inventory | done | worktree (.git-file) + duplicate-checkout (origin basename) exclusion: 406 -> 398 nodes, 365 edges (0a46517) | — |
+| 32 divergences classified | done | 26 real: 16 client (Forgejo, other orgs), 9 local-only no-origin, 1 manifest gap (fetchkit); reverse: 2 manifest entries without checkouts | — |
+| ADR-0043 (proposed) | done | client status + host: forgejo field + host-aware fetch_repos (eng 60f1e8e); registering before ratification would fail estate-audit exit-1 | operator ratifies; audit owner implements host-awareness |
+| cost durable sink | done | sys-check hourly archives /tmp/harness-cost-*.json to ~/.local/state/estate-registries/cost before janitor reap | mk_cost ingests archive (already wired) |
+| clawdius envelope migration | planned | precise patch plan: fleet/mod.rs:73-79 bare save site; datafmt.rs:124 save / :152 load API; callers fleet_cmds.rs + repo_manager.rs; migration = tolerant bare-parse fallback once then datafmt rewrite | clawdius owner lands it (fast-moving repo, concurrent sessions) |
+| 32 SKILL quote restatements | queued | claims/registry.json multi_cited is the worklist; editorial pass over standards-dist + canon SKILL bodies: link, never quote (SM-1) | operator taste call on teaching style |
