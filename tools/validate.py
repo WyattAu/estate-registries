@@ -17,13 +17,16 @@ from datetime import datetime
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("estate.registries.incidents", "estate.registries.ontology",
-         "estate.registries.meta-graph", "estate.registries.lint-candidates")
+         "estate.registries.meta-graph", "estate.registries.lint-candidates",
+         "estate.registries.dod", "estate.registries.lifecycle")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene")
 STATUSES = ("ok", "ambiguous")
 ENVELOPES = ("incidents/aggregate.json", "ontology/terms.json",
              "graph/estate.meta.graph.json", "lint/candidates.json")
 SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
-           "ontology/terms.json": "tools/mk_ontology.py"}
+           "ontology/terms.json": "tools/mk_ontology.py",
+           "dod/registry.json": "tools/mk_dod.py",
+           "lifecycle/registry.json": "tools/mk_lifecycle.py"}
 MT = os.path.getmtime
 fails, warns = [], []
 
@@ -96,6 +99,29 @@ def check_ontology(agg):
             fail("term %r: unknown status %s" % (term["term"], term["status"]))
 
 
+def check_invariants(agg):
+    """EP-4: every incident invariant must be registered in the policy."""
+    if agg is None:
+        return
+    with open(os.path.join(REPO, "policy", "EXTRACTION-POLICY.md")) as f:
+        policy = f.read()
+    registered = set(re.findall(r"^\| `(inv-[a-z-]+)` \|", policy, re.M))
+    for rec in agg["data"]["records"]:
+        if rec["invariant"] not in registered:
+            fail("incident %s: unregistered invariant %s (EP-4)"
+                 % (rec["id"], rec["invariant"]))
+
+
+def check_lifecycle(agg):
+    if agg is None:
+        return
+    for entry in agg["data"]["entries"]:
+        for ev in entry["evidence"]:
+            path, _, _line = ev.partition(":")
+            if not os.path.isfile(os.path.expanduser(path)):
+                fail("lifecycle %s: evidence missing: %s" % (entry["id"], ev))
+
+
 def check_staleness():
     for out, src in SOURCES.items():
         po, ps = os.path.join(REPO, out), os.path.join(REPO, src)
@@ -138,9 +164,12 @@ def check_pointer():
 def main():
     check_ep_refs()
     check_incidents(check_envelope("incidents/aggregate.json"))
+    check_invariants(check_envelope("incidents/aggregate.json"))
     check_ontology(check_envelope("ontology/terms.json"))
     check_envelope("graph/estate.meta.graph.json")
     check_envelope("lint/candidates.json")
+    check_lifecycle(check_envelope("lifecycle/registry.json"))
+    check_envelope("dod/registry.json")
     check_staleness()
     check_skill_copy()
     check_pointer()

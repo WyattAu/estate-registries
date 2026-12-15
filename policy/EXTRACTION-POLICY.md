@@ -1,8 +1,8 @@
 # EP: Extraction policy — when the estate deduplicates, and when it must not
 
-> **Status: DRAFT (2026-12-15).**
-> **Version: v0.1.0.** Initial codification of the fleet ideal
-> "no redundancy, clear dependency" (deliberation 2026-12-15).
+> **Status: CURRENT (2026-12-15, ADR-0001).**
+> **Version: v1.0.0.** Ratified with the registry layer; invariant set
+> registered (EP-4). Heuristic numbers (EP-3) revise by ADR with data.
 
 | Field | Value |
 |---|---|
@@ -55,6 +55,18 @@ A rule becomes an estate invariant only with a recorded incident naming
 its detection path, the violated invariant class, and a derived rule with
 `file:line` evidence (`incidents/records/`). Heuristics without incidents
 remain heuristics; they are never promoted to canon by assertion.
+
+### Registered invariants
+
+| Invariant | Definition | Earned by (incidents/) |
+|---|---|---|
+| `inv-config-single-source` | Every config truth has one managed source; rendered state is reproducible from it. | inc-toml-tables-swallow-scalars, inc-scripts-are-not-templates, inc-opencode-json-merge-precedence, inc-kde-plasmanotifyrc-overwrite |
+| `inv-tooling-reality` | Flags, packaging, and versions are tested against the real binary or artifact, never docs or release notes. | inc-r2mcp-flag-docs-drift, inc-ghidramcp-packaging-drift, inc-ghidra-version-casing, inc-gh-api-rate-limit-role-failure, inc-node24-enotconn-kit-runners, inc-gh-fork-pr-routing |
+| `inv-fleet-sync` | Fleet state changes flow through gated sync; no ungated pushes, no unmanaged drift. | inc-sys-save-bypass, inc-btrfs-invisible-windows, inc-hosting01-memory-pressure, inc-orphan-flock-runaway, inc-docker-ghost-endpoint-nas |
+| `inv-target-hygiene` | Build targets and volatile state live only in sanctioned locations. | inc-accessctl-cargo-target-abs-path, inc-tmpfs-target-reap, inc-lean-janitor-kill, inc-cargo-target-real-dir-regression |
+
+A rule joins this table only with incident citations, by ADR. The build
+fails if an incident cites an unregistered invariant.
 
 ## EP-5 Lessons are records, not prose
 

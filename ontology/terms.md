@@ -45,9 +45,9 @@ Index-first: definitions live in their home document (EP-6).
 | io_uring lane | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | Kernel-IO loop cores (servers, event loops); completion-based, registered buffers, batched submission. |
 | kind (estate.data) | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Namespaced payload identifier; loaders reject a file of one kind loaded as another. |
 | kit catalog | ok | `/home/wyatt/.config/opencode/AGENTS.md` | L0/L1 crates.io kit index (see skygauge docs/estate-kit-mapping.md) consulted before new crates. |
-| L0 (context layer) | ambiguous | `/home/wyatt/.config/opencode/AGENTS.md` | In the CX budget model: the always-on AGENTS.md layer fed to every session. |
+| L0 (context layer) | ok | `/home/wyatt/.config/opencode/AGENTS.md` | In the CX budget model: the always-on AGENTS.md layer fed to every session. Distinct from kit-tier L0/L1 (crates.io catalog tiers). |
+| L0 (crate tier) | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Kit tiers in the crates.io catalog: L0 always-consumed substrate, L1 shared kits. Distinct from the context-layer L0 (CX budget). |
 | L0-L4 budget | ok | `/home/wyatt/.local/share/standards-dist/skills/context-standards/SKILL.md` | Context layers: L0 always-on AGENTS.md through L4 computed script output. |
-| L0/L1 (crate tier) | ambiguous | `/home/wyatt/.config/opencode/AGENTS.md` | Kit tiers in the crates.io catalog: L0 always-consumed substrate, L1 shared kits. |
 | lane | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | IO classification of a crate: native-only, io_uring, both, or wasm — decided in this order. |
 | lean ban | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Lean/lake never runs on this workstation (2026-12-15); offload to hosting01. |
 | lean-lsp | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | LSP server used for clawdius Lean proofs; lake build remains the final gate. |
@@ -58,7 +58,7 @@ Index-first: definitions live in their home document (EP-6).
 | never-feed list | ok | `/home/wyatt/.local/share/standards-dist/skills/context-standards/SKILL.md` | CX list of artifacts that must not be fed to models. |
 | offload-build | ok | `/home/wyatt/.config/opencode/AGENTS.md` | ~/.local/bin/offload-build.sh pushes + runs builds detached on hosting01; EXIT=n lands in offload.log. |
 | package layering | ok | `/home/wyatt/AGENTS.md` | Official repos (extra) > chaotic-aur > AUR. |
-| plan ledger | ambiguous | `/home/wyatt/.config/opencode/instructions/context-economy.md` | Append-only task state (task|status|evidence|next), re-read first after compaction. See also opencode AGENTS.md — cross-referenced, not duplicated. |
+| plan ledger | ok | `/home/wyatt/.config/opencode/AGENTS.md` | task|status|evidence|next ledger, append-only; defined once in global AGENTS.md — context-economy references it. |
 | PRESENT | ok | `/home/wyatt/.local/share/standards-dist/skills/present/SKILL.md` | Document presentation canon: front-load conclusions, tables for facts, prose for causes, no fillers. |
 | projection | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | Derived packaging of a canon (skills, references); hand-editing one is a defect. |
 | refusal (pattern) | ok | `/home/wyatt/.local/share/standards-dist/skills/pattern-standards/SKILL.md` | One of the 12 canon refusals: patterns the estate rejects. |
