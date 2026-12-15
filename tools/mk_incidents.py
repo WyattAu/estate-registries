@@ -22,6 +22,37 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene
 INCIDENTS = [
+    # 2026-12-14, fresco (S2 charts scene-path): the sparkline scene
+    # render differed mean 13.69 across the area fill - Solid::new
+    # stores PREMULTIPLIED bytes and GpuPainter::brush fed them to
+    # peniko's from_rgba8 (straight alpha), so vello premultiplied a
+    # second time. Opaque colors (premul == straight at 255) masked it
+    # through every earlier parity gate. Fix: un-premultiply in brush.
+    dict(id="inc-gpu-brush-double-premultiply", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="charts_parity sparkline failed mean 13.69 while bar passed 0.31 - only the semi-transparent fill differed",
+         rule="Peniko brushes are straight alpha; fresco Solid stores premultiplied - un-premultiply at every brush conversion, and put one semi-transparent fill in every GPU parity corpus (opaque-only corpora mask premul drift).",
+         evidence=["~/dev/src/github.com/WyattAu/fresco/crates/paint-gpu-kit/src/lib.rs"]),
+    # 2026-12-14, fresco (S3 damage plan): the positional panel-slot ->
+    # component-slot pairing scrambled three of six panels (ladder rode
+    # ticks, blotter rode sessions, heat rode the ticket) - the plan
+    # stayed deterministic and the byte-exactness oracle held anyway,
+    # but the semantic pairing (which panel damages on which component)
+    # was wrong. Fix: the explicit PANEL_COMPONENT table.
+    dict(id="inc-positional-panel-slot-mapping", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="the tick-only damage plan included the replay panel and omitted the heat while the composited render stayed byte-exact",
+         rule="Map panel slots to components with an explicit semantic table (PANEL_COMPONENT-style); a positional index into two differently-ordered arrays is a review finding.",
+         evidence=["~/dev/src/github.com/WyattAu/fresco/crates/fleet-dash/src/workshop.rs"]),
+    # 2026-12-14, scene-kit: merge_overlapping treated TOUCHING rects
+    # (zero-area intersection) as overlapping - the tiled workshop's
+    # panels touch, and the cascade collapsed every damage plan to
+    # Full. Fix: merge requires clipped.area() > 0.
+    dict(id="inc-damage-merge-touching-rects", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="the tick-only damage plan returned Full while the composited render stayed byte-exact",
+         rule="Rect merges require actual overlap (clipped area > 0); touching edges are not overlap - tiled layouts cascade otherwise.",
+         evidence=["~/dev/src/github.com/WyattAu/fresco/crates/scene-kit/src/damage.rs"]),
     dict(id="inc-toml-tables-swallow-scalars", date="unrecorded",
          klass="config-single-source", invariant="inv-config-single-source",
          detection="kde_* templates silently lost every scalar after a mid-file table",
