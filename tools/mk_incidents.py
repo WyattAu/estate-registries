@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Incident registry generator (EP-4, EP-5).
+
+The embedded INCIDENTS list is the single source of truth. Outputs:
+  incidents/records/<id>.md   human-readable record (generated)
+  incidents/aggregate.json    estate.data v1 aggregate (generated)
+Edit the list, never the outputs. Evidence must be `path:line` (or bare
+path) that exists at validation time (tools/validate.py).
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+AGENTS_GLOBAL = os.path.expanduser("~/.config/opencode/AGENTS.md")
+AGENTS_HOME = os.path.expanduser("~/AGENTS.md")
+FLEET_RULES = os.path.expanduser("~/.config/opencode/instructions/fleet-rules.md")
+SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
+
+# invariant vocabulary (EP-4): config-single-source | tooling-reality |
+# fleet-sync | target-hygiene
+INCIDENTS = [
+    dict(id="inc-toml-tables-swallow-scalars", date="unrecorded",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="kde_* templates silently lost every scalar after a mid-file table",
+         rule="In .chezmoidata/*.toml, tables go last; after any edit verify an untouched scalar still resolves (chezmoi data).",
+         evidence=[AGENTS_HOME + ":9"]),
+    dict(id="inc-scripts-are-not-templates", date="unrecorded",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="Telegram alert shipped literal {{ }} text",
+         rule="scripts/ files execute straight from the chezmoi source dir; templating belongs in templates/.",
+         evidence=[AGENTS_HOME + ":15"]),
+    dict(id="inc-opencode-json-merge-precedence", date="unrecorded",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="stray hand-rolled opencode.json beside opencode.jsonc; merge precedence undocumented",
+         rule="opencode.jsonc is the only global config; a sibling .json is fleet-forbidden (sys-check flags it).",
+         evidence=[AGENTS_HOME + ":20", AGENTS_HOME + ":27"]),
+    dict(id="inc-r2mcp-flag-docs-drift", date="unrecorded",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="colon lists / repeated -s flags failed to open the target dir",
+         rule="Test flags against the real binary, not the docs (r2mcp -s takes ONE dir).",
+         evidence=[AGENTS_HOME + ":36"]),
+    dict(id="inc-ghidramcp-packaging-drift", date="unrecorded",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="bridge-script expectation vs shipped nested extension zip + wheel",
+         rule="Test flags against the real artifact layout, not release notes.",
+         evidence=[AGENTS_HOME + ":37"]),
+    dict(id="inc-ghidra-version-casing", date="unrecorded",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="Ghidra 12.x lowercased application.version, breaking version parsing",
+         rule="Parse tool versions defensively; casing is not an API contract.",
+         evidence=[AGENTS_HOME + ":39"]),
+    dict(id="inc-gh-api-rate-limit-role-failure", date="unrecorded",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="opencode role release auto-detection down; GitHub API rate-limited",
+         rule="Prefer redirect + expanded-assets scraping over the GitHub API for release discovery.",
+         evidence=[AGENTS_HOME + ":57", AGENTS_HOME + ":58"]),
+    dict(id="inc-sys-save-bypass", date="unrecorded",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="manual git push skipped the Nix push gate",
+         rule="Use sys-save for config-relevant changes; bare git push bypasses gates.",
+         evidence=[AGENTS_HOME + ":59", AGENTS_HOME + ":60"]),
+    dict(id="inc-accessctl-cargo-target-abs-path", date="2026-11-16",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="every quality job red; CI runners cannot create /home/wyatt/.cache",
+         rule="Never commit per-repo .cargo/config.toml carrying an absolute CARGO_TARGET_DIR.",
+         evidence=[FLEET_RULES + ":22", FLEET_RULES + ":25"]),
+    dict(id="inc-tmpfs-target-reap", date="unrecorded",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="16G tmpfs filled; janitor reaped /tmp/opencode/*-target after 1h idle",
+         rule="Never point CARGO_TARGET_DIR into /tmp or /tmp/opencode.",
+         evidence=[FLEET_RULES + ":25", FLEET_RULES + ":26"]),
+    dict(id="inc-lean-janitor-kill", date="2026-12-15",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="lean processes killed on sight by the janitor on this workstation",
+         rule="Lean/lake work offloads to hosting01 (nix develop -c lake build) or another machine.",
+         evidence=[FLEET_RULES + ":4", FLEET_RULES + ":6"]),
+    dict(id="inc-cargo-target-real-dir-regression", date="2026-12-14",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="a real dir reappeared at ~/.cache/cargo-target",
+         rule="~/.cache/cargo-target must stay a bind mount of /fast/cargo-target; treat reappearance as a regression.",
+         evidence=[FLEET_RULES + ":35", FLEET_RULES + ":36"]),
+    dict(id="inc-btrfs-invisible-windows", date="unrecorded",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="paths in the dev tree suddenly missing; files written during an invisible window vanished",
+         rule="If a dev-tree path vanishes, wait 30s and retry; verify after writes; commit+push immediately when visible.",
+         evidence=[FLEET_RULES + ":12", FLEET_RULES + ":14"]),
+    dict(id="inc-hosting01-memory-pressure", date="unrecorded",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection=">8G builds on the R730 starved docker01 tenant-prod",
+         rule="Check free -g on hosting01 before memory-heavy offloads.",
+         evidence=[AGENTS_HOME + ":71"]),
+    dict(id="inc-kde-plasmanotifyrc-overwrite", date="unrecorded",
+         klass="config-single-source", invariant="inv-config-single-source",
+         detection="chezmoi apply refused: KDE rewrote a managed file",
+         rule="chezmoi apply --force may be needed after KDE writes a managed file (plasmanotifyrc).",
+         evidence=[FLEET_RULES + ":10"]),
+    dict(id="inc-orphan-flock-runaway", date="unrecorded",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="15-process orphan flock starved agent builds (>24h old, >=50% CPU)",
+         rule="sys-check Part 8 O-3 runaway signature watches for this class; inspect before assuming infra faults.",
+         evidence=[SYS_CHECK + ":505", SYS_CHECK + ":509"]),
+]
+
+RECORD_TMPL = """---
+id: {id}
+date: {date}
+class: {klass}
+invariant: {invariant}
+status: closed
+---
+
+# {id}
+
+**Detection.** {detection}
+
+**Derived rule.** {rule}
+
+**Evidence.**
+{evidence}
+"""
+
+
+def record_body(inc):
+    ev = "\n".join("- `%s`" % e for e in inc["evidence"])
+    return RECORD_TMPL.format(id=inc["id"], date=inc["date"], klass=inc["klass"],
+                              invariant=inc["invariant"], detection=inc["detection"],
+                              rule=inc["rule"], evidence=ev)
+
+
+def envelope(kind, data):
+    return {"fmt": "estate.data", "ver": 1, "kind": kind,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "data": data}
+
+
+def main():
+    recs_dir = os.path.join(REPO, "incidents", "records")
+    os.makedirs(recs_dir, exist_ok=True)
+    kept = set()
+    for inc in sorted(INCIDENTS, key=lambda i: i["id"]):
+        with open(os.path.join(recs_dir, inc["id"] + ".md"), "w") as f:
+            f.write(record_body(inc))
+        kept.add(inc["id"] + ".md")
+    for stale in os.listdir(recs_dir):
+        if stale.endswith(".md") and stale not in kept:
+            os.remove(os.path.join(recs_dir, stale))  # renamed records leave no orphans
+
+    inv_counts = {}
+    for inc in INCIDENTS:
+        inv_counts[inc["invariant"]] = inv_counts.get(inc["invariant"], 0) + 1
+    agg = envelope("estate.registries.incidents", {
+        "count": len(INCIDENTS),
+        "invariants": dict(sorted(inv_counts.items())),
+        "records": sorted(INCIDENTS, key=lambda i: i["id"]),
+    })
+    path = os.path.join(REPO, "incidents", "aggregate.json")
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(agg, f, sort_keys=True, separators=(",", ":"))
+    os.replace(tmp, path)  # atomic
+    print("incidents: %d records, invariants: %s" % (
+        len(INCIDENTS), json.dumps(inv_counts, sort_keys=True)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
