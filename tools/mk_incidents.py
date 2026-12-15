@@ -22,6 +22,34 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-15, skygauge standby sync: the nightly ws->VM rsync listed
+    # "$REPO/data/series" among several sources with no trailing slash,
+    # so rsync copied the DIRECTORY to $DEST/series - a store nothing on
+    # the VM reads. Every run exited 0 ("standby sync done") while the
+    # live store missed every ws-built lane (FARMIDX, JODI, NASS) for
+    # weeks. Found only because a new lane had no other explanation for
+    # being absent. Second layer: --delete on live data would have
+    # erased VM production lanes ws hadn't pulled, and --update silently
+    # skipped real appends because the VM's 04:00 backup git-dance
+    # touches mtimes.
+    dict(id="inc-standby-sync-dead-path", date="2026-12-15",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="a sync that reports success nightly while a downstream spot-check (count of new dirs on the target, or grep for the newest lane) shows nothing landed",
+         rule="Dir-content copies use trailing slashes (contents->contents); a mirror's exit code is not evidence - verify the target gained the newest lane; --delete and --update are wrong for append-only live data (union + --checksum).",
+         evidence=["~/dev/src/github.com/WyattAu/skygauge/scripts/standby_sync.sh"]),
+    # 2026-12-15, skygauge VH backtest driver: a detached multi-hour
+    # python driver spawned the built example binary
+    # ~/.cache/cargo-target/debug/examples/crop_profile per frame; the
+    # shared target dir's idle reaping removed the binary mid-run and
+    # the driver died at 9/20 frames with posix_spawn ENOENT after nine
+    # successful extractions. Same hygiene family as inc-tmpfs-target-reap,
+    # but the victim was a long-lived job re-executing a build artifact,
+    # not the target dir itself.
+    dict(id="inc-shared-target-reap-kills-detached-job", date="2026-12-15",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="a detached driver re-executing a built binary dies mid-run with ENOENT on the binary path after early successes",
+         rule="Long-lived detached jobs that re-execute build artifacts must self-heal (rebuild-if-missing pre-flight) or own a private target dir; the shared cargo-target's idle reaping is health behavior - dependents adapt.",
+         evidence=["~/dev/src/github.com/WyattAu/skygauge/scripts/vh_season_backtest.py"]),
     # 2026-12-15, executor-kit semver gate: the baseline is a released tag
     # built by cargo-semver-checks with a FRESH dependency resolution, so
     # it compiles against whatever the ecosystem is today, not what it was
