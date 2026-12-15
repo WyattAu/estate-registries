@@ -20,7 +20,7 @@ FLEET_RULES = os.path.expanduser("~/.config/opencode/instructions/fleet-rules.md
 SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
-# fleet-sync | target-hygiene
+# fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
     # 2026-12-15, executor-kit semver gate: the baseline is a released tag
     # built by cargo-semver-checks with a FRESH dependency resolution, so
@@ -199,6 +199,16 @@ INCIDENTS = [
          detection="chezmoi apply refused: KDE rewrote a managed file",
          rule="chezmoi apply --force may be needed after KDE writes a managed file (plasmanotifyrc).",
          evidence=[FLEET_RULES + ":10"]),
+    dict(id="inc-clawdius-bare-json-state", date="2026-12-15",
+         klass="state-envelope", invariant="inv-envelope",
+         detection="~/.local/share/clawdius/fleet-state.json is bare JSON: no fmt/kind/ver envelope (OMNI-CORE review blocker)",
+         rule="Durable component state carries the estate.data envelope; clawdius fleet-state needs the datafmt save/load path.",
+         evidence=["/home/wyatt/.local/share/clawdius/fleet-state.json"]),
+    dict(id="inc-cost-ledger-in-tmp", date="2026-12-15",
+         klass="state-envelope", invariant="inv-envelope",
+         detection="ECC cost-tracker Stop hook writes per-session {ts, cost_usd} to /tmp/harness-cost-<session>.json, janitor-reaped after 1h idle",
+         rule="Cost ledgers archive to a durable location; registries mk_cost.py ingests and archives harness-cost files.",
+         evidence=["/home/wyatt/.local/share/ecc-skills/ecc/scripts/hooks/cost-tracker.js:63"]),
     dict(id="inc-orphan-flock-runaway", date="unrecorded",
          klass="fleet-sync", invariant="inv-fleet-sync",
          detection="15-process orphan flock starved agent builds (>24h old, >=50% CPU)",
