@@ -18,7 +18,8 @@ from datetime import datetime
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.meta-graph", "estate.registries.lint-candidates",
-         "estate.registries.dod", "estate.registries.lifecycle")
+         "estate.registries.dod", "estate.registries.lifecycle",
+         "estate.registries.claims")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene")
 STATUSES = ("ok", "ambiguous")
 ENVELOPES = ("incidents/aggregate.json", "ontology/terms.json",
@@ -26,7 +27,8 @@ ENVELOPES = ("incidents/aggregate.json", "ontology/terms.json",
 SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
            "ontology/terms.json": "tools/mk_ontology.py",
            "dod/registry.json": "tools/mk_dod.py",
-           "lifecycle/registry.json": "tools/mk_lifecycle.py"}
+           "lifecycle/registry.json": "tools/mk_lifecycle.py",
+           "claims/registry.json": "tools/mk_claims.py"}
 MT = os.path.getmtime
 fails, warns = [], []
 
