@@ -54,3 +54,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | claims inventory v0 | done | tools/mk_claims.py: exact-line identity across canon layer, 3 multi-cited lines found (first triage input) | semantic claim identity stays Rice-bounded (EP-8) |
 | unified cost model | queued | needs the four ledgers' exports joined; separate pass | start from cost-tracking + ResourceGovernor |
 | NAS subnet move | absorbed | sys-check ping updated to 192.168.0.110 by the moving session; live AGENTS.md diff confirms | none — self-healed via gates |
+
+## proceed-all round 2 (2026-12-15 night)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| ADR-0042 ratified | done | Accepted by parallel session (operator directive); consequences clarified: estate-audit keeps estate.yml declaration, gains reconcile (eng 1ad14c0) | — |
+| graph-vs-manifest reconcile | done | scripts/estate-graph-reconcile.py (eng 4ebab79): manifest=374 vs graph=406, 32 INFO divergences (worktrees, maint branches, unregistered products) | manifest owner triages the 32 |
+| inv-envelope earned | done | 2 incidents: clawdius bare-json state; cost ledger in janitor-reaped /tmp (policy EP-4 row, validate CLASSES) | clawdius adopts datafmt save/load |
+| unified cost model v0 | done | tools/mk_cost.py: harness-cost ingest+archive (0 files — /tmp already reaped, proving the incident), context_report declared; human-time missing | durable ECC cost sink; human-time ledger |
+| claims projection-awareness | done | references/ collapse to canon basename; 740 lines/51 docs, 32 multi-cited = real SKILL-body restatements | triage: SKILL bodies link, never quote (SM-1) |
