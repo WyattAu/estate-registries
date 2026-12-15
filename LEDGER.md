@@ -75,3 +75,14 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | cost durable sink | done | sys-check hourly archives /tmp/harness-cost-*.json to ~/.local/state/estate-registries/cost before janitor reap | mk_cost ingests archive (already wired) |
 | clawdius envelope migration | planned | precise patch plan: fleet/mod.rs:73-79 bare save site; datafmt.rs:124 save / :152 load API; callers fleet_cmds.rs + repo_manager.rs; migration = tolerant bare-parse fallback once then datafmt rewrite | clawdius owner lands it (fast-moving repo, concurrent sessions) |
 | 32 SKILL quote restatements | queued | claims/registry.json multi_cited is the worklist; editorial pass over standards-dist + canon SKILL bodies: link, never quote (SM-1) | operator taste call on teaching style |
+
+## proceed-all round 4 (2026-12-15 late, parallel)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| ADR-0043 implemented | done | STATUSES.client; FORGEJO_ONLY +25 (simpler than host-aware fetch, same exit-1 contract); 27 manifest entries; tmp-push-probe retired; reconcile divergence drained to INFO-only | — |
+| reconcile drain | done | manifest=399 graph=398; only mmo-server-challenge (registered, not cloned) remains as INFO | — |
+| claims triage executed | done | subagent: 1 real restatement fixed (agentspeak/present SKILL bodies, standards-dist 4b55f38); 31 = canon+projection managed copies | — |
+| claims tooling corrected | done | doc_key projection collapse actually fires now; managed_copies_collapsed metric; multi_cited 32->0 honest | — |
+| estate-audit list-truncation bug | fixed | gh repo list --limit 400 < 405 repos: fetchkit/kiln false "does not return"; limit -> 1000; full audit re-run refreshing cache (background) | verify rc=0 then push eng |
+| clawdius envelope migration | planned | unchanged: fleet/mod.rs:73-79, datafmt.rs:124/152, callers fleet_cmds.rs + repo_manager.rs | clawdius owner lands it |
