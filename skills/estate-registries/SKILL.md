@@ -5,7 +5,9 @@ description: Estate registry canon — record incidents instead of prose lessons
 
 # estate-registries
 
-Canon repo: `~/dev/src/github.com/WyattAu/estate-registries`.
+Canon repo: `~/dev/src/github.com/WyattAu/estate-registries` (may be absent
+on non-workstation hosts — then only record-keeping duties that need it are
+skipped; term/graph contracts still apply to canon copies).
 Policy: `policy/EXTRACTION-POLICY.md` (EP-1..EP-8). Oracle: `./build.sh --check`.
 
 ## Contracts
@@ -35,5 +37,5 @@ Policy: `policy/EXTRACTION-POLICY.md` (EP-1..EP-8). Oracle: `./build.sh --check`
 ```sh
 ./build.sh           # regenerate aggregates + validate
 ./build.sh --check   # validate only (fast; hourly sys-check gate)
-./lint.sh            # weekly concept-lint → lint/candidates.json
+python3 lint/lint.py # weekly concept-lint → lint/candidates.json
 ```
