@@ -44,3 +44,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | lint candidates | 0 open | < 1 week triage latency |
 | L0 pointer cost | 1248 bytes (~180 tok/session) | < 200 tok; trim if exceeded |
 | estate-fact re-derivation sites | 3 consumers | 0 after ADR-0042 switchovers |
+
+## ADR-0042 follow-ups (2026-12-15 evening, proceed-all)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| capability-sweep graph read | done | first ADR-0042 consumer: estate repo inventory reads estate.meta.graph.json, dev-tree ls is the declared fallback (EP-2) | estate-audit switch awaits ADR-0042 ratification |
+| capability-sweep under management | done | was unmanaged at ~/.local/share/fleet/; now chezmoi scripts/ + unit ExecStart re-pointed + ansible symlink | fleet hosts pick up on next gated sync |
+| claims inventory v0 | done | tools/mk_claims.py: exact-line identity across canon layer, 3 multi-cited lines found (first triage input) | semantic claim identity stays Rice-bounded (EP-8) |
+| unified cost model | queued | needs the four ledgers' exports joined; separate pass | start from cost-tracking + ResourceGovernor |
+| NAS subnet move | absorbed | sys-check ping updated to 192.168.0.110 by the moving session; live AGENTS.md diff confirms | none — self-healed via gates |
