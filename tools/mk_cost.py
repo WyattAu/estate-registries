@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVE = os.path.expanduser("~/.local/state/estate-registries/cost")
-CONTEXT_REPORT = os.path.expanduser("~/.local/share/standards-dist/scripts/context_report.py")
+CONTEXT_REPORT = os.path.expanduser("~/.config/opencode/scripts/context_report.py")
 CLAWDIUS_STATE = os.path.expanduser("~/.local/share/clawdius/fleet-state.json")
 
 
