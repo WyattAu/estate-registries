@@ -10,6 +10,7 @@ Output: graph/estate.meta.graph.json (estate.data v1, sorted keys).
 """
 import json
 import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -79,6 +80,26 @@ def main():
         return 0
     names = sorted(d for d in os.listdir(ROOT)
                    if os.path.isdir(os.path.join(ROOT, d)) and not d.startswith("."))
+    # Worktree checkouts have `.git` as a FILE: they are checkouts of
+    # registered repos, not estate repos — excluded from the inventory
+    # (estate-audit's manifest is the declaration; worktrees are neither).
+    names = [n for n in names
+             if not os.path.isfile(os.path.join(ROOT, n, ".git"))]
+    # Duplicate checkouts: origin basename != directory name means the
+    # directory is a second checkout of an already-inventoried repo
+    # (e.g. clawdius-maint -> clawdius). One repo, one node (EP-2).
+    deduped = []
+    for n in names:
+        p = os.path.join(ROOT, n)
+        r = subprocess.run(["git", "-C", p, "remote", "get-url", "origin"],
+                           capture_output=True, text=True)
+        origin = (r.stdout or "").strip()
+        if origin:
+            base = os.path.basename(origin).removesuffix(".git")
+            if base and base != n:
+                continue  # checkout of another inventoried repo
+        deduped.append(n)
+    names = sorted(deduped)
     crate_names = {n for n in names
                    if os.path.isfile(os.path.join(ROOT, n, "Cargo.toml"))}
     repos, edges, kinds = {}, 0, {}
