@@ -96,3 +96,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | reconcile fully drained | done | manifest=400 graph=399; sole INFO: mmo-server-challenge (registered, not cloned) | none |
 | claims worklist executed | done | standards-dist 4b55f38: SKILL bodies link canon; multi_cited 0, managed_copies_collapsed metric live | — |
 | clawdius envelope migration | planned | fleet/mod.rs:73-79 + datafmt.rs:124/152 + 2 callers; tolerant bare-parse migration | clawdius owner |
+
+## proceed-all round 6 (2026-12-16, owned-work queues)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| clawdius envelope migration LANDED | done | clawdius 844e1a2: datafmt::save/load (clawdius.fleet-state), atomic tmp/rename, legacy bare-parse migration; cargo check green (8m33s) | clawdius owner redeploys gateway (running binary still writes bare until then); their CI runs full suite |
+| pin drift: webauthn-kit bumped | done | estate-integration 39a90fd: 1.0.0->1.0.1 (patch, due per 11d); crypto_auth 16/16 green | — |
+| pin drift cooldown schedule | done | per OMNI-CORE 11d: num-linalg due 12-17, ds-* + algo-stream due 12-19/12-20, percentile-kit + uring-kit due 12-22 (0.x minors = breaking, port per ADR-0041) | bump on due dates; uring-kit 0.1.5->0.2.6 is a real port |
+| coverage debt (48) | worklist | registry holds it; pattern = estate-integration gains a composing suite per crate family (design work, not mechanical) | owner design pass |
+| mmo-server-challenge | declared | registered, intentionally not cloned; reconcile INFO is the correct steady state | none |
