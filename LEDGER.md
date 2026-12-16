@@ -106,3 +106,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | pin drift cooldown schedule | done | per OMNI-CORE 11d: num-linalg due 12-17, ds-* + algo-stream due 12-19/12-20, percentile-kit + uring-kit due 12-22 (0.x minors = breaking, port per ADR-0041) | bump on due dates; uring-kit 0.1.5->0.2.6 is a real port |
 | coverage debt (48) | worklist | registry holds it; pattern = estate-integration gains a composing suite per crate family (design work, not mechanical) | owner design pass |
 | mmo-server-challenge | declared | registered, intentionally not cloned; reconcile INFO is the correct steady state | none |
+
+## proceed-all round 7 (2026-12-16, phase 1-2 builds)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| pin-train dispatcher | done | scripts/pin-train.sh + weekly timer Mon 08:00 (dry-run verified: 4 due bumps computed from cooldown calendar); opens ONE PR, never merges (EP-8) | first live run Monday; stale-cache false positives self-correct on master |
+| graph published | done | canonical raw URL in README + L0 pointer; declared mechanism: raw URL, no Pages site (EP-2) | CI consumers pin by commit |
+| clawdius redeploy | in progress | release build offloaded to hosting01 (background); on completion: scp binary + systemctl restart | post-restart: next persist writes envelope |

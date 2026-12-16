@@ -22,6 +22,18 @@ STANDARDS-MODEL). The estate.data envelope in `ontology/`, `graph/`,
 | `lint/candidates.json` | weekly dedup candidates | `lint/lint.py` |
 | `skills/estate-registries/SKILL.md` | agent-facing skill | hand-maintained; fleet copy must hash-match |
 
+## Published map
+
+The estate map is consumable without this repo checked out:
+
+```
+https://raw.githubusercontent.com/WyattAu/estate-registries/master/graph/estate.meta.graph.json
+```
+
+Pin by commit (`/<sha>/graph/...`) for CI consumers; `master` tracks the
+latest validated build. Declared publication mechanism: the raw URL is
+the address — no Pages site (EP-2: no new surface for an existing one).
+
 ## Commands
 
 ```sh
