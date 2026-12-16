@@ -86,3 +86,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | claims tooling corrected | done | doc_key projection collapse actually fires now; managed_copies_collapsed metric; multi_cited 32->0 honest | — |
 | estate-audit list-truncation bug | fixed | gh repo list --limit 400 < 405 repos: fetchkit/kiln false "does not return"; limit -> 1000; full audit re-run refreshing cache (background) | verify rc=0 then push eng |
 | clawdius envelope migration | planned | unchanged: fleet/mod.rs:73-79, datafmt.rs:124/152, callers fleet_cmds.rs + repo_manager.rs | clawdius owner lands it |
+
+## proceed-all round 5 (2026-12-16, ADR-0043 landed end to end)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| ADR-0043 accepted + implemented | done | eng b012e42: STATUSES.client, FORGEJO_ONLY +26 (incl list-omission downgrades), 28 manifest entries, EXCLUDED mechanism for retired probes, gh list limit 1000 (400 truncated at 405 repos: fetchkit/kiln false negatives) | audit owner reviews drift/debt findings |
+| estate-audit verdict | done | ERROR 0 (was 4); 34 info (intent recorded), 8 drift + 48 debt = kit-owner worklist; offline rc=0 | drift/debt triage by crate owners |
+| reconcile fully drained | done | manifest=400 graph=399; sole INFO: mmo-server-challenge (registered, not cloned) | none |
+| claims worklist executed | done | standards-dist 4b55f38: SKILL bodies link canon; multi_cited 0, managed_copies_collapsed metric live | — |
+| clawdius envelope migration | planned | fleet/mod.rs:73-79 + datafmt.rs:124/152 + 2 callers; tolerant bare-parse migration | clawdius owner |
