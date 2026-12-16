@@ -292,6 +292,12 @@ INCIDENTS = [
          rule="After any infra move, sweep ~/.ssh, chezmoi data/templates, L0 instruction files, and skills — repo docs alone are not the estate. Device IPs live in exactly one home (the SIS device map); L0 files link to it, never copy it (EP-6: stated-in-two-homes is a defect).",
          evidence=["/home/wyatt/dev/src/github.com/WyattAu/SimpleInfrastructureStack/AUDIT-2026-12-05.md:134",
                    "/home/wyatt/.local/share/chezmoi/private_dot_ssh/config.tmpl"]),
+    dict(id="inc-cargo-config-clobber-recurrence", date="2026-12-16",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="the accessctl clobber recurred overnight: 8 repos' clean alias-configs re-overwritten with workstation-absolute target-dir by agent sessions (instructions say don't COMMIT; agents write locally anyway); sys-check content check caught all 8, manual revert + one-off pre-commit hook were insufficient alone",
+         rule="Recurring write-pattern classes get a three-layer loop, not one gate: detect (sys-check content check) + prevent-commit (fleet pre-commit via core.hooksPath) + auto-repair (cargo-config-janitor.timer reverts the exact signature hourly: HEAD clean + worktree gains /home/ path). Legitimate edits without /home/ paths are untouched.",
+         evidence=["/home/wyatt/.local/share/chezmoi/scripts/sys-check:480",
+                   "/home/wyatt/.local/share/chezmoi/scripts/cargo-config-janitor.sh"]),
 ]
 
 RECORD_TMPL = """---
