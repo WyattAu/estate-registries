@@ -22,6 +22,21 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-16, homebite engine bump v1.62.7 -> v1.114.10: two lockfile
+    # drifts only visible when building the engine FROM A GIT DEP. First,
+    # cargo's MSRV-aware resolver (workspace rust-version 1.85) held the
+    # AWS SDK family at an incoherent half-old set: aws-config compiled
+    # against aws-smithy-schema 0.2.1 while aws-smithy-runtime needed
+    # 1.2.0 - an E0308 inside aws-config, not in homebite's code. Second,
+    # after aligning that family, rmcp-macros resolved to 3.15.0 while the
+    # engine exact-pins rmcp =3.9.0: the newer macro emits a reject_cursor
+    # call the 3.9.0 core does not have. The engine's own CI is green in
+    # both cases because its Cargo.lock carries the matching versions.
+    dict(id="inc-git-dep-lock-drift", date="2026-12-16",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a git-dependency consumer fails compiling the DEPENDENCY's own crates (not the consumer's code), cargo tree shows two majors of one crate family, and the dependency repo's CI is green",
+         rule="When consuming a repo as a git dependency, resolve shared transitive deps to the versions in that repo's Cargo.lock (here: rmcp-macros 3.10.0, a coherent aws SDK family); an MSRV-aware resolver can split one family across incompatible majors - declare rust-version equal to the CI toolchain instead of trusting an old MSRV.",
+         evidence=["~/dev/src/forgejo.wyattau.com/homebite/homebite_mono/Cargo.lock"]),
     # 2026-12-15, skygauge standby sync: the nightly ws->VM rsync listed
     # "$REPO/data/series" among several sources with no trailing slash,
     # so rsync copied the DIRECTORY to $DEST/series - a store nothing on
