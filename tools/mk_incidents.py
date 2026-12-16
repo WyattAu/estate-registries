@@ -313,6 +313,45 @@ INCIDENTS = [
          rule="Recurring write-pattern classes get a three-layer loop, not one gate: detect (sys-check content check) + prevent-commit (fleet pre-commit via core.hooksPath) + auto-repair (cargo-config-janitor.timer reverts the exact signature hourly: HEAD clean + worktree gains /home/ path). Legitimate edits without /home/ paths are untouched.",
          evidence=["/home/wyatt/.local/share/chezmoi/scripts/sys-check:480",
                    "/home/wyatt/.local/share/chezmoi/scripts/cargo-config-janitor.sh"]),
+    # 2026-12-14, truenas forge outage: pool_HDD_x2 reached 96% cap and
+    # ZFS reserved the slop margin, so every ix-apps container wrote
+    # against ENOSPC while the pool still reported 28G "free". The
+    # chain: forge postgres died (exit 1, refused to restart - overlay
+    # mkdir ENOSPC), forgejo's git/API hung, CI runners crash-looped 22x
+    # dialing the dead forge and stayed stuck after recovery, docker's
+    # network bookkeeping corrupted (endpoints in metadata, no kernel
+    # veth), and a half-failed builder prune desynced metadata from
+    # deleted layers. Restored via reversible levers: spa_slop_shift=6
+    # via sysfs (13G released), runner restarts, a daemon restart
+    # (rebuilds network state), then a full prune.
+    dict(id="inc-forge-apps-pool-slop-enospc", date="2026-12-14",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="forge git/API hang while LAN web returns 200; docker ps shows containers Restarting for an hour; df on the APPS dataset shows avail 0 at 96% pool cap - treat 95%+ as the alarm line, never wait for 100%",
+         rule="Monitor the apps pool at the ZFS slop threshold (95%), not 100%; the emergency lever is `echo 6 > /sys/module/zfs/parameters/spa_slop_shift` (revert after cleanup); docker network corruption after a wedged daemon is fixed only by a daemon restart (live-restore is off - all containers bounce); the forge runners need a watchdog - a forge restart crash-loops them until manual restart.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-14-apps-pool-full.md",
+                   "~/dev/src/ssh.wyattau.com/janus/janus_docs/docs/adr/0013-ci-runner-resilience.md"]),
+    # 2026-12-14/15, kp_ecom shared checkout: the automation commits
+    # every few minutes while a commit's pre-commit gates take 5-9 min
+    # (clippy + vitest + tsc), so `git commit` failed twice with
+    # "cannot lock ref 'HEAD': is at X but expected Y" - and the sweeps
+    # had meanwhile committed the staged content anyway.
+    dict(id="inc-shared-checkout-commit-race", date="2026-12-15",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="`git commit` fails with 'cannot lock ref HEAD: is at X but expected Y' after long gates in a checkout other sessions commit to; check `git log -- <files>` first - the sweeps may have already committed your content",
+         rule="In a shared checkout, verify HEAD already contains your change before retrying a failed commit; for content that must carry its own commit message, commit on a private worktree branch and merge, never race the shared HEAD.",
+         evidence=["~/dev/src/forgejo.wyattau.com/KP/kp_ecom/docs/ops/2026-12-14-engine-ship-v1.114.9.md"]),
+    # 2026-12-14, engine v1.114.8 sweep-liveness: the statics shipped as
+    # declarations + a reader without the store call - the scripted edit
+    # that added the store silently missed its target text and the grep
+    # verification counted the DECLARATION matches, not a store call.
+    # The admin surface read zeros for a full cycle while the sweep ran
+    # fine, and an interim 'workers are dead' diagnosis chased the ghost.
+    dict(id="inc-observability-stub-ships", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="the admin surface returned immutable zeros (last_sweep_unix=0, age=-1) past three sweep intervals; /admin/runtime showed the worker spawned, so the counter - not the worker - was the suspect",
+         rule="A scripted edit asserts EVERY replacement (a missed target must abort the write), and a counter surface is verified by observing an increment (behavior), never by grepping identifiers (presence). Ship the failure state alongside the counter so zeros are diagnostic: v1.114.10 added last_error_unix for exactly this.",
+         evidence=["~/dev/src/forgejo.wyattau.com/Kiln/ecom-engine/crates/ecom-worker/src/reservation_timeout_worker.rs",
+                   "~/dev/src/forgejo.wyattau.com/KP/kp_ecom/docs/ops/2026-12-14-engine-ship-v1.114.9.md"]),
 ]
 
 RECORD_TMPL = """---
