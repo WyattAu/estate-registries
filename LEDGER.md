@@ -114,3 +114,5 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | pin-train dispatcher | done | scripts/pin-train.sh + weekly timer Mon 08:00 (dry-run verified: 4 due bumps computed from cooldown calendar); opens ONE PR, never merges (EP-8) | first live run Monday; stale-cache false positives self-correct on master |
 | graph published | done | canonical raw URL in README + L0 pointer; declared mechanism: raw URL, no Pages site (EP-2) | CI consumers pin by commit |
 | clawdius redeploy | in progress | release build offloaded to hosting01 (background); on completion: scp binary + systemctl restart | post-restart: next persist writes envelope |
+
+| clawdius redeploy | done | hosting01 release build (feat/load-gate tip, contains 844e1a2 per merge-base; branch tip was a release-prep commit by its session); binary 17695096B deployed, gateway active. NOTE for clawdius owner: local master branch ref absent post-rebase — branch topology needs owner attention | next fleet persist writes envelope; incident closes on first verified envelope write |
