@@ -53,6 +53,19 @@ INCIDENTS = [
          detection="a git-dependency consumer fails compiling the DEPENDENCY's own crates (not the consumer's code), cargo tree shows two majors of one crate family, and the dependency repo's CI is green",
          rule="When consuming a repo as a git dependency, resolve shared transitive deps to the versions in that repo's Cargo.lock (here: rmcp-macros 3.10.0, a coherent aws SDK family); an MSRV-aware resolver can split one family across incompatible majors - declare rust-version equal to the CI toolchain instead of trusting an old MSRV.",
          evidence=["~/dev/src/forgejo.wyattau.com/homebite/homebite_mono/Cargo.lock"]),
+    # 2026-12-17, skygauge: after a harness restart the gh keyring's
+    # ACTIVE account flipped from WyattAu (the estate identity) to
+    # pepwiki (the personal identity). git push then failed with
+    # "repository not found" - GitHub's masked 404 for a private repo
+    # the active account cannot see - while the local commit and the
+    # whole session looked healthy. gh auth status showed both accounts
+    # present; only the active flag had flipped.
+    dict(id="inc-gh-keyring-active-account-flip", date="2026-12-17",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="git push fails with repository-not-found for a repo that pushed fine earlier in the same session",
+         rule="After a harness restart, check `gh auth status` ACTIVE account before remote git operations; the keyring holds multiple estate identities and restarts flip the active flag - `gh auth switch --user <estate>` is the fix.",
+         evidence=["~/.config/gh/hosts.yml",
+                   "~/dev/src/github.com/WyattAu/skygauge/scripts/standby_sync.sh"]),
     # 2026-12-15, skygauge standby sync: the nightly ws->VM rsync listed
     # "$REPO/data/series" among several sources with no trailing slash,
     # so rsync copied the DIRECTORY to $DEST/series - a store nothing on
