@@ -159,3 +159,4 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | set-point revised | done | per-file 200 guesses RETIRED (never measured; off by ~2x/file); new set-point: TOTAL L0 ≤ 6,000 tok, AGENTS-global trim target ≤ 1,800 at quarterly review (loops/MCP sections duplicate skill content now) | quarterly trim pass with this baseline |
 | clawdius incident closure | pending-verifiable | gateway deployed w/ eager migration; closure needs next restart post-516dd53 OR first fleet verb | operator restart or verb |
 | velocity L0 ingestion | queued | mk_velocity needs venv-python for tiktoken (build.sh runs system python3) | quarterly wiring |
+| AGENTS-global trim | done | 2,597 -> 2,139 tok (loops details -> skills, compute-offload prose -> home file pointer, devices prose compacted); TOTAL L0 5,780 -> 5,322, under the 6,000 budget | velocity tracks monthly; next trim only by quarterly review |
