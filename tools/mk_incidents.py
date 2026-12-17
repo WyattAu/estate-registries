@@ -369,6 +369,23 @@ INCIDENTS = [
          rule="A scripted edit asserts EVERY replacement (a missed target must abort the write), and a counter surface is verified by observing an increment (behavior), never by grepping identifiers (presence). Ship the failure state alongside the counter so zeros are diagnostic: v1.114.10 added last_error_unix for exactly this.",
          evidence=["~/dev/src/forgejo.wyattau.com/Kiln/ecom-engine/crates/ecom-worker/src/reservation_timeout_worker.rs",
                    "~/dev/src/forgejo.wyattau.com/KP/kp_ecom/docs/ops/2026-12-14-engine-ship-v1.114.9.md"]),
+    # 2026-12-17, WyattAu/osint-kit on the sis-rust self-hosted runner
+    # (hosting01): bringing one private-sibling repo onto a self-hosted
+    # GitHub runner surfaced three environment gaps the GH-hosted lane
+    # never exposes. (1) The reusable rust-kit workflow reads
+    # secrets.ESTATE_TOKEN, which is empty unless the CALLER passes
+    # `secrets: inherit` - the repo secret alone does nothing. (2) A
+    # systemd-launched runner service carries no HOME, so the
+    # provisioning step's `git config --global` dies with
+    # "fatal: $HOME not set". (3) Self-hosted workspaces persist between
+    # runs, so a sibling checkout left by a failed job makes the next
+    # clone fail with "destination path already exists".
+    dict(id="inc-selfhosted-runner-env-gaps", date="2026-12-17",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a private-repo gate matrix that is green on GH-hosted fails on a self-hosted runner in three distinct ways across five pushes: empty ESTATE_TOKEN, fatal: $HOME not set, destination path already exists",
+         rule="A reusable workflow's secrets resolve ONLY from the caller's secrets: inherit (set it on every kit call that clones private siblings). Self-hosted runner steps must set HOME themselves (export HOME=\"${HOME:-$GITHUB_WORKSPACE}\") and rm -rf stale sibling checkouts before cloning. Reruns pin the original workflow SHA - fresh pushes re-resolve kit-v1.",
+         evidence=["~/dev/src/github.com/WyattAu/engineering-standards/.github/workflows/rust-kit.yml",
+                   "~/dev/src/github.com/WyattAu/osint-kit/.github/workflows/ci.yml"]),
 ]
 
 RECORD_TMPL = """---
