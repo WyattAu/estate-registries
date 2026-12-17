@@ -384,19 +384,30 @@ INCIDENTS = [
                    "~/dev/src/forgejo.wyattau.com/KP/kp_ecom/docs/ops/2026-12-14-engine-ship-v1.114.9.md"]),
     # 2026-12-17, WyattAu/osint-kit on the sis-rust self-hosted runner
     # (hosting01): bringing one private-sibling repo onto a self-hosted
-    # GitHub runner surfaced three environment gaps the GH-hosted lane
+    # GitHub runner surfaced six environment gaps the GH-hosted lane
     # never exposes. (1) The reusable rust-kit workflow reads
     # secrets.ESTATE_TOKEN, which is empty unless the CALLER passes
     # `secrets: inherit` - the repo secret alone does nothing. (2) A
     # systemd-launched runner service carries no HOME, so the
     # provisioning step's `git config --global` dies with
-    # "fatal: $HOME not set". (3) Self-hosted workspaces persist between
-    # runs, so a sibling checkout left by a failed job makes the next
-    # clone fail with "destination path already exists".
+    # "fatal: $HOME not set" (fixed at the service level with a
+    # HOME=/root drop-in AND per-step fallbacks). (3) Self-hosted
+    # workspaces persist between runs, so a sibling checkout left by a
+    # failed job makes the next clone fail with "destination path
+    # already exists". (4) A root-launched runner has no sudo - the apt
+    # provisioning must be root-aware. (5) A persisted global
+    # http.https://github.com/.extraheader from the provisioning step
+    # DUPLICATES actions/checkout's own job-token header and GitHub
+    # rejects every fetch with "Duplicate header: Authorization" 400 -
+    # per-command `git -c` headers are the only safe form. (6) Bare
+    # runner images lack what GH-hosted images preinstall (sudo, rust):
+    # the service PATH needs /root/.cargo/bin, nextest needs
+    # --no-tests=warn for zero-test repos, and cargo test --doc exits
+    # 101 on bin-only packages.
     dict(id="inc-selfhosted-runner-env-gaps", date="2026-12-17",
          klass="tooling-reality", invariant="inv-tooling-reality",
-         detection="a private-repo gate matrix that is green on GH-hosted fails on a self-hosted runner in three distinct ways across five pushes: empty ESTATE_TOKEN, fatal: $HOME not set, destination path already exists",
-         rule="A reusable workflow's secrets resolve ONLY from the caller's secrets: inherit (set it on every kit call that clones private siblings). Self-hosted runner steps must set HOME themselves (export HOME=\"${HOME:-$GITHUB_WORKSPACE}\") and rm -rf stale sibling checkouts before cloning. Reruns pin the original workflow SHA - fresh pushes re-resolve kit-v1.",
+         detection="a private-repo gate matrix that is green on GH-hosted fails on a self-hosted runner in six distinct ways across eight pushes: empty ESTATE_TOKEN, fatal: $HOME not set, destination path already exists, sudo: command not found, Duplicate header Authorization 400, no library targets found",
+         rule="A reusable workflow's secrets resolve ONLY from the caller's secrets: inherit (set it on every kit call that clones private siblings). Self-hosted runner steps must set HOME themselves, rm -rf stale sibling checkouts before cloning, and NEVER write a global git extraheader (per-command git -c headers only); the runner service needs the GH-hosted image baseline (cargo on PATH) and the kit must tolerate zero-test and bin-only packages. Reruns pin the original workflow SHA - fresh pushes re-resolve kit-v1.",
          evidence=["~/dev/src/github.com/WyattAu/engineering-standards/.github/workflows/rust-kit.yml",
                    "~/dev/src/github.com/WyattAu/osint-kit/.github/workflows/ci.yml"]),
     dict(id="inc-forgejo-origin-outage-recurrence", date="2026-12-17",
