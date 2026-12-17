@@ -24,10 +24,12 @@ a consumer fails.
 A single minimal workflow (`.github/workflows/validate.yml`) runs
 `python3 tools/validate.py --ci` on push/PR to `master`. In `--ci`
 mode the oracle validates **repo-internal truth only** — envelope
-shape, kinds, invariant registration, EP references, staleness, and
-the regenerable aggregates — and skips workstation-bound truth
+shape, kinds, invariant registration, EP references, and the
+regenerable aggregates — and skips workstation-bound truth
 (evidence paths, ontology homes, fleet copies, pointer), which stays
-gated hourly by `sys-check` on the workstation.
+gated hourly by `sys-check` on the workstation. Staleness is
+local-only: fresh checkout mtimes are meaningless on CI (caught by
+this workflow's first runs, 2026-12-17).
 
 ## Consequences
 
