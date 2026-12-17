@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Coverage-debt worklist generator (the 48-item sprint backlog, durable).
+
+Derives from estate-audit offline findings (the source of truth) and
+freezes the per-crate worklist so the family-by-family program has a
+stable address. Regenerates on every build on hosts with the eng repo;
+other hosts keep the last committed copy.
+
+Output: worklists/coverage-debt.json (estate.data v1).
+"""
+import json
+import os
+import subprocess
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENG = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards")
+
+# Family assignment by crate-name prefix (v0 heuristic; the sprint pass
+# confirms per family — conc first).
+FAMILIES = {
+    "conc": ("exec", "uring", "ds-", "mpmc", "spawn", "thread", "ipc"),
+    "net": ("fetch", "resilient", "http", "tcp", "proxy"),
+    "data": ("sql", "tape", "json", "csv", "search", "store"),
+    "dx": ("omni", "audit", "ci-", "template", "test"),
+}
+
+
+def family_for(crate):
+    for fam, prefixes in FAMILIES.items():
+        for p in prefixes:
+            if crate.startswith(p):
+                return fam
+    return "unassigned"
+
+
+def envelope(kind, data):
+    return {"fmt": "estate.data", "ver": 1, "kind": kind,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "data": data}
+
+
+def main():
+    if not os.path.isdir(ENG):
+        print("mk_debt: eng repo absent — keeping last committed worklist", file=sys.stderr)
+        return 0
+    raw = subprocess.run(
+        ["python3", ENG + "/scripts/estate-audit.py", "--offline", "--json"],
+        capture_output=True, text=True)
+    try:
+        findings = json.loads(raw.stdout).get("findings", [])
+    except json.JSONDecodeError:
+        print("mk_debt: audit output unreadable — keeping last worklist", file=sys.stderr)
+        return 0
+
+    items = []
+    for f in findings:
+        if f.get("kind") == "debt":
+            items.append({"crate": f["subject"],
+                          "family": family_for(f["subject"]),
+                          "note": f.get("message", "")[:120]})
+    by_family = defaultdict(list)
+    for it in items:
+        by_family[it["family"]].append(it["crate"])
+    agg = envelope("estate.registries.debt-worklist", {
+        "generated_by": "tools/mk_debt.py",
+        "count": len(items),
+        "by_family": {k: sorted(v) for k, v in sorted(by_family.items())},
+        "items": sorted(items, key=lambda i: (i["family"], i["crate"])),
+    })
+    out = os.path.join(REPO, "worklists", "coverage-debt.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = out + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(agg, f, sort_keys=True, separators=(",", ":"))
+    os.replace(tmp, out)
+    print("debt worklist: %d crates — %s" % (
+        len(items), json.dumps({k: len(v) for k, v in sorted(by_family.items())})))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -17,5 +17,6 @@ if [[ "$MODE" == "build" ]]; then
     python3 tools/mk_claims.py
     python3 tools/mk_cost.py
     python3 tools/mk_velocity.py
+    python3 tools/mk_debt.py
 fi
 exec python3 tools/validate.py

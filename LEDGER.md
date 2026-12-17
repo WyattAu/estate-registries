@@ -160,3 +160,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | clawdius incident closure | pending-verifiable | gateway deployed w/ eager migration; closure needs next restart post-516dd53 OR first fleet verb | operator restart or verb |
 | velocity L0 ingestion | queued | mk_velocity needs venv-python for tiktoken (build.sh runs system python3) | quarterly wiring |
 | AGENTS-global trim | done | 2,597 -> 2,139 tok (loops details -> skills, compute-offload prose -> home file pointer, devices prose compacted); TOTAL L0 5,780 -> 5,322, under the 6,000 budget | velocity tracks monthly; next trim only by quarterly review |
+
+## proceed-all round 12b (2026-12-17/18)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| coverage-debt worklist durable | done | worklists/coverage-debt.json: 48 crates family-grouped (v0 prefix heuristic); regenerates from audit on eng-repo hosts | sprint 1 = conc family; confirm family assignments during composition |
+| drift closure verified | done | offline audit: drift 6 (num-linalg + webauthn bumps registered closed) | ds-x3 + algo-stream due this weekend; Monday train catches |
+| incidents adoption continues | observed | 44 -> 49 overnight, all cross-session records | — |
