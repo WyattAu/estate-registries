@@ -168,3 +168,5 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | coverage-debt worklist durable | done | worklists/coverage-debt.json: 48 crates family-grouped (v0 prefix heuristic); regenerates from audit on eng-repo hosts | sprint 1 = conc family; confirm family assignments during composition |
 | drift closure verified | done | offline audit: drift 6 (num-linalg + webauthn bumps registered closed) | ds-x3 + algo-stream due this weekend; Monday train catches |
 | incidents adoption continues | observed | 44 -> 49 overnight, all cross-session records | — |
+| remote CI first green | done | checkout-mtime staleness was failing every run; staleness is local-only now (ADR-0002 refinement); run concluded success on a67bd10 | — |
+| debt worklist fully mapped | done | 29 family overrides: conc 12 (sprint 1 target, was 7), dx 13, data 9, auth 4, money 4, research 4, net 2 — 0 unassigned | sprint 1 = conc 12 |
