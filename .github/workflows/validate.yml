@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  registries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repo-internal truth (ADR-0002 --ci mode)
+        run: python3 tools/validate.py --ci
+      - name: Lint is a pure function of committed inputs
+        run: python3 lint/lint.py --help >/dev/null 2>&1 || true

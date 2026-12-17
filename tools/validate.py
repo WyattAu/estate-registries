@@ -15,6 +15,7 @@ import re
 import sys
 from datetime import datetime
 
+CI = "--ci" in sys.argv
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.meta-graph", "estate.registries.lint-candidates",
@@ -80,6 +81,8 @@ def check_incidents(agg):
         if not rec["invariant"].startswith("inv-"):
             fail("incident %s: invariant not inv-* (%s)" % (rec["id"], rec["invariant"]))
         for ev in rec["evidence"]:
+            if CI:
+                continue  # evidence lives on the workstation, not on CI
             path, _, line = ev.partition(":")
             path = os.path.expanduser(path)
             if not os.path.isfile(path):
@@ -96,9 +99,10 @@ def check_ontology(agg):
     if agg is None:
         return
     for term in agg["data"]["terms"]:
-        home = os.path.expanduser(term["home"])
-        if not os.path.isfile(home):
-            fail("term %r: home missing: %s" % (term["term"], term["home"]))
+        if not CI:
+            home = os.path.expanduser(term["home"])
+            if not os.path.isfile(home):
+                fail("term %r: home missing: %s" % (term["term"], term["home"]))
         if term["status"] not in STATUSES:
             fail("term %r: unknown status %s" % (term["term"], term["status"]))
 
@@ -120,6 +124,8 @@ def check_lifecycle(agg):
     if agg is None:
         return
     for entry in agg["data"]["entries"]:
+        if CI:
+            continue  # lifecycle evidence lives on the workstation
         for ev in entry["evidence"]:
             path, _, _line = ev.partition(":")
             if not os.path.isfile(os.path.expanduser(path)):
@@ -175,8 +181,9 @@ def main():
     check_lifecycle(check_envelope("lifecycle/registry.json"))
     check_envelope("dod/registry.json")
     check_staleness()
-    check_skill_copy()
-    check_pointer()
+    if not CI:
+        check_skill_copy()
+        check_pointer()
     for w in warns:
         print("warn: %s" % w)
     if fails:
