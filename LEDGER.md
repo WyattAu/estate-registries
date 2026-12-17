@@ -133,3 +133,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | eager envelope migration | done | clawdius 516dd53: bare-parse fallback persists immediately; cargo check green; deployed binary active | — |
 | inc-clawdius-bare-json-state RESOLVED | done | orphan diagnosis: last write 2026-11-25, retired writer, no reader/writer in current tree; record updated with precise finding; gateway state path env-configured + envelope-compliant (844e1a2/516dd53) | orphan file left in place (operator may archive) |
 | backup scope | verified-limited | canon+registries = git on GitHub (durable); volatile ~/.local/state/estate-registries = regenerable, hourly cost archive; NAS job scope is NAS-side config — operator confirms once | operator: confirm ~/.local/state in NAS pull scope |
+
+## proceed-all round 10 (2026-12-17, CI decision settled)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| estate-registries CI decision | done | ADR-0002 + validate.yml in --ci mode (25ea67d): repo-internal truth gated remotely; host-bound truth stays sys-check-local (declared split, OMNI-CORE 1) | gh-pages browser projection: other session's branch, coexists with raw URL |
+| clawdius topology resolved | done | branch-based repo, no trunk BY DESIGN (origin has no master); deploy line = release-prep branch — earlier ledger note was correcting a non-anomaly | ledger wording superseded by this row |
+| NAS scope confirm | open (operator) | NAS-side job config not host-inspectable via quick paths; canon+registries already git-durable, volatile state regenerable | operator: one-time confirm ~/.local/state in NAS pull |
