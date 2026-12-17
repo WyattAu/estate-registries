@@ -150,3 +150,12 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | fire drill scheduled | done | first drill 2027-01-15: inject 1 unregistered invariant + 1 broken envelope + 1 pin drift; verify oracle -> sys-check page -> queue -> triage end-to-end | operator attends (drills the people too) |
 | L0 set-point enforced | done | pointer trimmed to existence-knowledge (full URL one hop away in README); bytes back under budget | velocity tracks it monthly |
 | L0 set-point CORRECTION | open | previous row overclaimed: 1315B ≈ ~330 est-tok, still above the 200 guess; no tokenizer installed (tiktoken absent) so bytes/4 remains the estimator | quarterly: install a real tokenizer, measure, then trim or revise the threshold by ADR — do not trim blind |
+
+## proceed-all round 12 (2026-12-17, L0 measured — set-point revised by data)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| L0 measured (real tokenizer) | done | tiktoken o200k: TOTAL 5,780 tok/session — registries pointer 354, fleet-rules 731, io-lanes 486, context-economy 301, AGENTS-global 2,597 (45%!), AGENTS-home 1,311 | monthly re-measure via venv (state/venvs/tokmeasure) |
+| set-point revised | done | per-file 200 guesses RETIRED (never measured; off by ~2x/file); new set-point: TOTAL L0 ≤ 6,000 tok, AGENTS-global trim target ≤ 1,800 at quarterly review (loops/MCP sections duplicate skill content now) | quarterly trim pass with this baseline |
+| clawdius incident closure | pending-verifiable | gateway deployed w/ eager migration; closure needs next restart post-516dd53 OR first fleet verb | operator restart or verb |
+| velocity L0 ingestion | queued | mk_velocity needs venv-python for tiktoken (build.sh runs system python3) | quarterly wiring |
