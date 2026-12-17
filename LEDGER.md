@@ -125,3 +125,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | clawdius incident verification | pending | gateway redeployed 12-16; fleet-state.json still bare: no mutating fleet verb has run since; envelope writes on first mutation | verify '"fmt":"estate.data"' after next fleet verb; then close inc-clawdius-bare-json-state |
 | incidents adoption | observed | 41 -> 44 overnight (3 cross-session records, incl. cargo-config third-strike + git-dep lock drift) | — |
 | ds-x3 + algo-stream bumps | scheduled | due Sat 12-19 / Mon 12-20; Monday pin-train catches all four | — |
+
+## proceed-all round 9 (2026-12-16/17, clawdius closure)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| eager envelope migration | done | clawdius 516dd53: bare-parse fallback persists immediately; cargo check green; deployed binary active | — |
+| inc-clawdius-bare-json-state RESOLVED | done | orphan diagnosis: last write 2026-11-25, retired writer, no reader/writer in current tree; record updated with precise finding; gateway state path env-configured + envelope-compliant (844e1a2/516dd53) | orphan file left in place (operator may archive) |
+| backup scope | verified-limited | canon+registries = git on GitHub (durable); volatile ~/.local/state/estate-registries = regenerable, hourly cost archive; NAS job scope is NAS-side config — operator confirms once | operator: confirm ~/.local/state in NAS pull scope |
