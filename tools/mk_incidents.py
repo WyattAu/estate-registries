@@ -22,6 +22,22 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-14, EvergeenShims/aether-core: three link/build failures in one
+    # day from several crypto implementations coexisting in one graph.
+    dict(id="inc-mixed-crypto-providers-shadow-libcrypto", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="rust-lld undefined symbol PEM_write_bio_ECPrivateKey (also EC_KEY_get0_public_key) while linking an openssl-using crate in a workspace that also carried aws-lc-rs via rustls",
+         rule="One crypto provider per workspace: rustls uses ring by default; feature-gate openssl-using deps out of the default graph. aws-lc-sys ships a static libcrypto.a that shadows the system one; nm shows the system lib exports the symbol and aws-lc's does not. Link-order flags are a workaround, not a fix.",
+         evidence=["~/dev/src/github.com/WyattAu/engineering-standards/PITFALLS.md",
+                   "~/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0033-one-crypto-provider-ring-default.md"]),
+    # 2026-12-14, workstation: Arch upgraded to OpenSSL 4 on 2026-12-01 and
+    # openssl-sys releases that predate 4.x abort at build time.
+    dict(id="inc-openssl4-breaks-openssl-sys", date="2026-12-14",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="openssl-sys build script aborts: only compatible with OpenSSL 1.0.2..1.1.1 or 3, but version 4_1_1 was found; /usr/lib/libcrypto.so -> libcrypto.so.4",
+         rule="Workstation-only mismatch (runners have OpenSSL 3). Keep openssl out of default graphs; for unavoidable deps use the pinned OpenSSL 3 devshell (nix develop ~/.local/share/chezmoi#openssl3) or an ossl400-aware openssl-sys. Never downgrade the system OpenSSL.",
+         evidence=["~/dev/src/github.com/WyattAu/engineering-standards/PITFALLS.md",
+                   "/usr/lib/pkgconfig/openssl.pc"]),
     # 2026-12-16, homebite engine bump v1.62.7 -> v1.114.10: two lockfile
     # drifts only visible when building the engine FROM A GIT DEP. First,
     # cargo's MSRV-aware resolver (workspace rust-version 1.85) held the
