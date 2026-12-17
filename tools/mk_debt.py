@@ -20,6 +20,29 @@ ENG = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards")
 
 # Family assignment by crate-name prefix (v0 heuristic; the sprint pass
 # confirms per family — conc first).
+# Family assignment: explicit per-crate overrides first (ADR-0043-flow
+# judgment, corrected during composition sprints), prefix heuristic fallback.
+FAMILY_OVERRIDES = {
+    # auth
+    "aead-kit": "auth", "secmem-kit": "auth", "otpauth-kit": "auth", "totp-kit": "auth",
+    # conc
+    "hlc-kit": "conc", "lru-policy": "conc", "obs-queue": "conc",
+    "orset-kit": "conc", "rt-perf": "conc",
+    # data
+    "aof-kit": "data", "civil-date": "data", "analytics-kit": "data",
+    "num-stats": "data", "num-timeseries": "data", "text-kit": "data",
+    # money
+    "amm-core": "money", "bar-store-kit": "money",
+    "keymoat-cli": "money", "keymoat-daemon": "money",
+    # dx
+    "atomic-write-kit": "dx", "conformance-kit": "dx", "eval-kit": "dx", "llm-kit": "dx",
+    # net
+    "estate-http-kit": "net", "feed-server": "net",
+    # research
+    "factors-kit": "research", "paper-kit": "research", "sat-kit": "research",
+    "estate-engine-core": "research",
+}
+
 FAMILIES = {
     "conc": ("exec", "uring", "ds-", "mpmc", "spawn", "thread", "ipc"),
     "net": ("fetch", "resilient", "http", "tcp", "proxy"),
@@ -29,6 +52,8 @@ FAMILIES = {
 
 
 def family_for(crate):
+    if crate in FAMILY_OVERRIDES:
+        return FAMILY_OVERRIDES[crate]
     for fam, prefixes in FAMILIES.items():
         for p in prefixes:
             if crate.startswith(p):

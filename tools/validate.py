@@ -136,6 +136,8 @@ def check_lifecycle(agg):
 
 
 def check_staleness():
+    if CI:
+        return  # fresh checkout mtimes are meaningless; staleness is a local gate
     for out, src in SOURCES.items():
         po, ps = os.path.join(REPO, out), os.path.join(REPO, src)
         if os.path.isfile(po) and os.path.isfile(ps) and MT(po) < MT(ps):
