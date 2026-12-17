@@ -141,3 +141,10 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | estate-registries CI decision | done | ADR-0002 + validate.yml in --ci mode (25ea67d): repo-internal truth gated remotely; host-bound truth stays sys-check-local (declared split, OMNI-CORE 1) | gh-pages browser projection: other session's branch, coexists with raw URL |
 | clawdius topology resolved | done | branch-based repo, no trunk BY DESIGN (origin has no master); deploy line = release-prep branch — earlier ledger note was correcting a non-anomaly | ledger wording superseded by this row |
 | NAS scope confirm | open (operator) | NAS-side job config not host-inspectable via quick paths; canon+registries already git-durable, volatile state regenerable | operator: one-time confirm ~/.local/state in NAS pull |
+
+## proceed-all round 11 (2026-12-17, measurement schema pre-built)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| velocity report skeleton | done | tools/mk_velocity.py -> velocity/report.json (estate.registries.velocity): incidents by class + dated weekly, drift/debt from offline audit, managed-copies ratio, L0 bytes/tokens, queue depth; missing sources declared (triage-latency + drift history start with first pin-train runs) | schema accumulates from Monday; first quarterly review consumes it |
+| fire drill scheduled | done | first drill 2027-01-15: inject 1 unregistered invariant + 1 broken envelope + 1 pin drift; verify oracle -> sys-check page -> queue -> triage end-to-end | operator attends (drills the people too) |

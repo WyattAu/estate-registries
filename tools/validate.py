@@ -20,7 +20,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.meta-graph", "estate.registries.lint-candidates",
          "estate.registries.dod", "estate.registries.lifecycle",
-         "estate.registries.claims", "estate.registries.cost")
+         "estate.registries.claims", "estate.registries.cost",
+         "estate.registries.velocity")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene",
            "state-envelope")
 STATUSES = ("ok", "ambiguous")
@@ -31,7 +32,8 @@ SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
            "dod/registry.json": "tools/mk_dod.py",
            "lifecycle/registry.json": "tools/mk_lifecycle.py",
            "claims/registry.json": "tools/mk_claims.py",
-           "cost/cost-model.json": "tools/mk_cost.py"}
+           "cost/cost-model.json": "tools/mk_cost.py",
+           "velocity/report.json": "tools/mk_velocity.py"}
 MT = os.path.getmtime
 fails, warns = [], []
 
