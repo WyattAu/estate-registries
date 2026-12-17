@@ -116,3 +116,12 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | clawdius redeploy | in progress | release build offloaded to hosting01 (background); on completion: scp binary + systemctl restart | post-restart: next persist writes envelope |
 
 | clawdius redeploy | done | hosting01 release build (feat/load-gate tip, contains 844e1a2 per merge-base; branch tip was a release-prep commit by its session); binary 17695096B deployed, gateway active. NOTE for clawdius owner: local master branch ref absent post-rebase — branch topology needs owner attention | next fleet persist writes envelope; incident closes on first verified envelope write |
+
+## proceed-all round 8 (2026-12-17, first cooldown date)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| num-linalg bump (due today) | done | estate-integration e6e817a: 0.1.0->0.2.0, math_cat 5/5 (minor ported clean, no API break) | drift 7 -> 6 |
+| clawdius incident verification | pending | gateway redeployed 12-16; fleet-state.json still bare: no mutating fleet verb has run since; envelope writes on first mutation | verify '"fmt":"estate.data"' after next fleet verb; then close inc-clawdius-bare-json-state |
+| incidents adoption | observed | 41 -> 44 overnight (3 cross-session records, incl. cargo-config third-strike + git-dep lock drift) | — |
+| ds-x3 + algo-stream bumps | scheduled | due Sat 12-19 / Mon 12-20; Monday pin-train catches all four | — |
