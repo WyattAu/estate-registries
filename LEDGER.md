@@ -148,3 +148,4 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 |---|---|---|---|
 | velocity report skeleton | done | tools/mk_velocity.py -> velocity/report.json (estate.registries.velocity): incidents by class + dated weekly, drift/debt from offline audit, managed-copies ratio, L0 bytes/tokens, queue depth; missing sources declared (triage-latency + drift history start with first pin-train runs) | schema accumulates from Monday; first quarterly review consumes it |
 | fire drill scheduled | done | first drill 2027-01-15: inject 1 unregistered invariant + 1 broken envelope + 1 pin drift; verify oracle -> sys-check page -> queue -> triage end-to-end | operator attends (drills the people too) |
+| L0 set-point enforced | done | pointer trimmed to existence-knowledge (full URL one hop away in README); bytes back under budget | velocity tracks it monthly |
