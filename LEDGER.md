@@ -170,3 +170,6 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | incidents adoption continues | observed | 44 -> 49 overnight, all cross-session records | — |
 | remote CI first green | done | checkout-mtime staleness was failing every run; staleness is local-only now (ADR-0002 refinement); run concluded success on a67bd10 | — |
 | debt worklist fully mapped | done | 29 family overrides: conc 12 (sprint 1 target, was 7), dx 13, data 9, auth 4, money 4, research 4, net 2 — 0 unassigned | sprint 1 = conc 12 |
+| sprint-1 design doc | done | docs/sprint-1-conc.md: 12 conc crates, per-crate composition intent + test asserts + dependency-ordered plan | fresh session executes; COVERAGE_EXEMPT is a valid per-crate outcome |
+| pin-train DRY pre-Monday verified | done | due-set correct: ds-x3 (patches, due today); webauthn correctly absent (landed); algo-stream correctly waiting (due 12-19) | Monday runs live |
+| Pages projection confirmed live | done | wyattau.github.io/estate-registries deployed by another session (gen-repo-landings); raw URL stays canonical for machines | none |
