@@ -22,6 +22,18 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-17: a fresh resolution of the published uring-kit 0.2.x fails.
+    # Its Cargo.toml says estate-engine-core = "0.1.2" (caret), so a new
+    # lock picks 0.1.4, whose Engine trait REQUIRES udp_bind/udp_send_to/
+    # udp_return_buffers - which uring-kit's engines do not implement
+    # (E0046). uring-kit's own CI stays green because its committed lock
+    # pins 0.1.2 and a [patch.crates-io] path overrides it locally.
+    dict(id="inc-uring-kit-engine-core-drift", date="2026-12-17",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="building any consumer against fresh registry resolution fails in uring-kit with E0046 (missing udp trait items); the same repo builds green in its own CI with its lock",
+         rule="A committed lock plus a path patch hides registry drift: test one fresh resolution (no lock) before releasing a dependency-chain crate, and treat required trait methods as breaking for every downstream implementor.",
+         evidence=["~/dev/src/github.com/WyattAu/uring-kit/Cargo.toml",
+                   "~/dev/src/github.com/WyattAu/engine-core/src/engine.rs"]),
     # 2026-12-14, EvergeenShims/aether-core: three link/build failures in one
     # day from several crypto implementations coexisting in one graph.
     dict(id="inc-mixed-crypto-providers-shadow-libcrypto", date="2026-12-14",
