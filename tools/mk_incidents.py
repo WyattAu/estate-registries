@@ -78,6 +78,19 @@ INCIDENTS = [
          rule="After a harness restart, check `gh auth status` ACTIVE account before remote git operations; the keyring holds multiple estate identities and restarts flip the active flag - `gh auth switch --user <estate>` is the fix.",
          evidence=["~/.config/gh/hosts.yml",
                    "~/dev/src/github.com/WyattAu/skygauge/scripts/standby_sync.sh"]),
+    # 2026-12-19, skygauge: a wildcard unzip test ran without -d from
+    # the repo root and unpacked a 1.2GB SAFE measurement dir INSIDE the
+    # repository; the next `git add -A` swept the tiffs into a commit
+    # and GitHub's 100MB pre-receive hook rejected the push. The
+    # recovery: amend the unpushed commit minus the dir, gitignore the
+    # SAFE pattern, prune the loose blobs. The tiffs never reached the
+    # remote - but one more restart-race and they would have.
+    dict(id="inc-wildcard-extract-into-repo", date="2026-12-19",
+         klass="tooling-reality", invariant="inv-target-hygiene",
+         detection="git push rejected with GH001 large-file errors naming measurement tiffs under a SAFE directory at the repo root",
+         rule="Archive extractions ALWAYS pass an explicit -d outside any repository (or are piped); repos that touch product archives carry the SAFE/.zip patterns in .gitignore BEFORE the first extraction near the tree; git add -A on a repo that borders fetch directories needs a size review of the staged list.",
+         evidence=["~/dev/src/github.com/WyattAu/skygauge/.gitignore",
+                   "~/dev/src/github.com/WyattAu/skygauge/scripts/fetch_product.py"]),
     # 2026-12-15, skygauge standby sync: the nightly ws->VM rsync listed
     # "$REPO/data/series" among several sources with no trailing slash,
     # so rsync copied the DIRECTORY to $DEST/series - a store nothing on
