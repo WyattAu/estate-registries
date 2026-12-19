@@ -78,6 +78,19 @@ INCIDENTS = [
          rule="After a harness restart, check `gh auth status` ACTIVE account before remote git operations; the keyring holds multiple estate identities and restarts flip the active flag - `gh auth switch --user <estate>` is the fix.",
          evidence=["~/.config/gh/hosts.yml",
                    "~/dev/src/github.com/WyattAu/skygauge/scripts/standby_sync.sh"]),
+    # 2026-12-19, skygauge calib-vm: the calibration pipeline's
+    # fetch-on-demand SAFE zip cache (~/skygauge/data/p2-cache) grew
+    # unboundedly — 13 lane-frame calibration fetches (~1.4GB each)
+    # filled the 30G VM disk to 100%, failing the Ras Tanura unit
+    # deployment with ENOSPC mid-command. The cache had no pruning.
+    # Fixed: the calibration unlinks each zip after consuming it (the
+    # calibrated twin makes the stem never re-fetch); 15GB reclaimed.
+    dict(id="inc-calibration-cache-disk-fill", date="2026-12-19",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="ENOSPC failures on unit deployment; df at 100% on the VM root",
+         rule="Fetch-on-demand caches on small disks MUST unlink consumed artifacts in the consuming step — a cache without a pruning path is a disk-fill timer set to the fetch cadence.",
+         evidence=["~/dev/src/github.com/WyattAu/skygauge/scripts/calibrate_evidence.py",
+                   "~/dev/src/github.com/WyattAu/skygauge/data/p2-cache"]),
     # 2026-12-19, skygauge: a wildcard unzip test ran without -d from
     # the repo root and unpacked a 1.2GB SAFE measurement dir INSIDE the
     # repository; the next `git add -A` swept the tiffs into a commit
