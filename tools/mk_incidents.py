@@ -496,6 +496,19 @@ INCIDENTS = [
          rule="The canonical version of any DB-derived artifact is a committed file, never the DB row set alone. Before considering a pipeline's state durable, confirm git status shows the source-of-truth files tracked and clean; a models-import whose input file is untracked is one rebuild or one tree flap from total loss. Recover via committed report artifacts (RANKED.json rows carry slug+scores) and per-model rubric files.",
          evidence=["~/dev/src/forgejo.wyattau.com/WyattAu/reggap/crates/reggap-cli/src/main.rs",
                    "~/dev/src/forgejo.wyattau.com/WyattAu/reggap/rubric/pending/aluminum-profile-extrusion.yaml"]),
+    # 2026-12-19, alloc-suite: MessageQueue (bounded Vyukov MPMC ring)
+    # livelocked when full for every capacity > 2 while its loom model
+    # passed 3/3. The model mirrored the implementation's `== -1` full
+    # check, and at cap 2 the explored state space only ever produces
+    # exactly that diff (full diff is `1 - m*cap` for lap m >= 1). A
+    # single-threaded probe (2000 pushes into a 1024-cell ring) hung in
+    # microseconds, which no MT test had reached.
+    dict(id="inc-loom-model-mirrors-implementation-livelock", date="2026-12-19",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="single-threaded probe into a cap-1024 ring hung forever while the cap-2 loom model passed exhaustively; the live defect was a full-ring diff check that only holds at cap == 2",
+         rule="A loom model mirrors its implementation: exhaustive proof of a mirrored-wrong protocol succeeds. Every boundary claim (full/empty/lap wrap) needs a deterministic single-threaded test at cap >= 4 alongside the model; the cheap probe (single thread, trivially over capacity) would have found in seconds what the exhaustive model structurally could not.",
+         evidence=["~/dev/src/github.com/WyattAu/alloc-suite/crates/alloc-mt/src/remote.rs",
+                   "~/dev/src/github.com/WyattAu/alloc-suite/crates/alloc-mt/tests/remote_boundaries.rs"]),
 ]
 
 RECORD_TMPL = """---
