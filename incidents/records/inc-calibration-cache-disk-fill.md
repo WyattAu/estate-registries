@@ -14,4 +14,4 @@ status: closed
 
 **Evidence.**
 - `~/dev/src/github.com/WyattAu/skygauge/scripts/calibrate_evidence.py`
-- `~/dev/src/github.com/WyattAu/skygauge/data/p2-cache`
+- `~/dev/src/github.com/WyattAu/skygauge/scripts/calibrate_pipeline.sh`

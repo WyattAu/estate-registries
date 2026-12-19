@@ -90,7 +90,7 @@ INCIDENTS = [
          detection="ENOSPC failures on unit deployment; df at 100% on the VM root",
          rule="Fetch-on-demand caches on small disks MUST unlink consumed artifacts in the consuming step — a cache without a pruning path is a disk-fill timer set to the fetch cadence.",
          evidence=["~/dev/src/github.com/WyattAu/skygauge/scripts/calibrate_evidence.py",
-                   "~/dev/src/github.com/WyattAu/skygauge/data/p2-cache"]),
+                   "~/dev/src/github.com/WyattAu/skygauge/scripts/calibrate_pipeline.sh"]),
     # 2026-12-19, skygauge: a wildcard unzip test ran without -d from
     # the repo root and unpacked a 1.2GB SAFE measurement dir INSIDE the
     # repository; the next `git add -A` swept the tiffs into a commit
