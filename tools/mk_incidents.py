@@ -522,6 +522,32 @@ INCIDENTS = [
          rule="A loom model mirrors its implementation: exhaustive proof of a mirrored-wrong protocol succeeds. Every boundary claim (full/empty/lap wrap) needs a deterministic single-threaded test at cap >= 4 alongside the model; the cheap probe (single thread, trivially over capacity) would have found in seconds what the exhaustive model structurally could not.",
          evidence=["~/dev/src/github.com/WyattAu/alloc-suite/crates/alloc-mt/src/remote.rs",
                    "~/dev/src/github.com/WyattAu/alloc-suite/crates/alloc-mt/tests/remote_boundaries.rs"]),
+    # 2026-12-19, NAS (TrueNAS host): docker's layer store on the apps
+    # data-root (/mnt/.ix-apps/docker) references overlay2 directories that
+    # no longer exist - new container creation fails with "failed to
+    # register layer: invalid output path ... no such file or directory"
+    # while already-running containers keep serving. Casualties: a
+    # headscale-postgres container AND its data volume gone, iam-keycloak
+    # and headscale-server crash-looping for hours. The damage pattern
+    # follows the 2026-12-14 apps-pool-full cleanup (see
+    # SimpleInfrastructureStack incident doc).
+    dict(id="inc-nas-docker-layer-store-deletion", date="2026-12-19",
+         klass="target-hygiene", invariant="inv-target-hygiene",
+         detection="docker on the NAS (data-root /mnt/.ix-apps/docker) fails new container creation with 'failed to register layer: invalid output path ... no such file or directory' while already-running containers keep serving; dependent containers (headscale-postgres, its data volume, iam-keycloak) are gone or crash-looping, discovered only when an unrelated integration test needed a new container",
+         rule="Disk-pressure cleanup must never delete inside a container runtime's layer store: overlay2 contents are the runtime's source of truth for existing images and containers - running containers mask the damage while new creation and stopped-container restarts fail. Space-reclaim on an apps pool must use the runtime's own GC (docker system prune with volume flags as intended) or exclude runtime state dirs entirely.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-14-apps-pool-full.md",
+                   "~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/AGENTS.md"]),
+    # 2026-12-19, NAS (TrueNAS host): pool_HDD_x2 mirror-0 member DEGRADED
+    # with "too many errors" (663 read errors) - redundancy gone on the
+    # estate's main data pool - discovered only by an interactive ssh
+    # session's zpool status during unrelated diagnostics. No fleet
+    # monitoring had flagged it; the headscale/iam container churn on the
+    # same host went unexplained for days.
+    dict(id="inc-zfs-mirror-degraded-unmonitored", date="2026-12-19",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="zpool status shows pool_HDD_x2 mirror-0 DEGRADED (one member with 663 read errors) - the estate's main data pool running without redundancy - found by ssh during unrelated work; no monitor, cron, or sys-check had surfaced it",
+         rule="Fleet storage health must be inside the standing monitor: a DEGRADED mirror means redundancy is gone and a second member failure loses the pool. sys-check should assert zpool state ONLINE (and no DEGRADED/FAULTED strings) on every remote host it touches, alerting on any deviation.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/AGENTS.md"]),
 ]
 
 RECORD_TMPL = """---
