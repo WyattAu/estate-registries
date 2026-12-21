@@ -28,6 +28,7 @@ carries provenance so it is traceable back to its collector.
 | [05-gates.md](05-gates.md) | Freshness, thresholds, CI integration, staleness semantics |
 | [06-rollout.md](06-rollout.md) | Phases, pilot repos, acceptance criteria |
 | [07-risks.md](07-risks.md) | Goodhart, collector bugs, privacy, failure modes |
+| [08-repo-layout.md](08-repo-layout.md) | Proposed `estate-metrics` repo: workspace members, crate specs, language split, distribution, versioning |
 
 ## Grounding (what already exists)
 
