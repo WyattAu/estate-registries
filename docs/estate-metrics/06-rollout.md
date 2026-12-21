@@ -1,0 +1,51 @@
+# Rollout
+
+**Status**: Proposed. This file defines the acceptance criteria that turn
+the direction into an accepted ADR.
+
+## Phase 0: pilot on three repos (1 to 2 sessions)
+
+Pilot repos chosen for diversity: one published kit (`fetch-kit`), one
+small tool (`civil-date`), one with CI history (`tape-kit`). Adjust if
+they are unrepresentative.
+
+Deliverables:
+
+1. `gen-readme.py` with three families: CI, cargo, security.
+2. Collector scripts for those three families, each with a fixture test.
+3. Managed block rendered into the three pilot READMEs.
+4. A rendered example committed for review.
+
+## Phase 1: warehouse (after the pilot renders)
+
+1. Postgres in the hosting01 docker stack, schema from 02-data-model.
+2. Ingest job that replays pilot envelopes into it.
+3. Read-only Worker endpoint via Hyperdrive (`/api/estate/<repo>`).
+4. The renderer reads the endpoint instead of local files for one pilot
+   repo, proving the round trip.
+
+## Phase 2: breadth (family by family)
+
+Order by consumer value: uptime (persist the warmup probe), SEO (trackers
+already emit envelopes), wasm/platform (the io-lanes matrix), perf (RUM),
+then the rest. Each family ships with its fixture tests and its README
+rows together.
+
+## Phase 3: consumers
+
+- `estate-registries` meta-graph gains a metrics summary per repo.
+- The standards sites and wyattau.com render endpoints.
+- CI gates read thresholds from the registry.
+
+## Acceptance criteria (pilot to accepted)
+
+1. All three pilot READMEs render deterministically (`--check` clean).
+2. Every rendered number resolves to a metric row with provenance.
+3. A deliberately broken collector fails the gate with a readable error.
+4. A stale snapshot fails the freshness gate.
+5. Total CI time added per repo is under 60 seconds.
+6. No em-dash, no hand-written status prose remains in the managed region.
+
+If pilot criteria 1 to 4 pass, the ADR moves to Accepted and Phase 1 starts.
+If the rendered blocks do not earn their space in review, the project stops
+at Phase 0 and the ADR is marked Superseded.
