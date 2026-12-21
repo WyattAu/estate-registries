@@ -52,6 +52,20 @@ Writes happen from a single ingest job (CI action or a scheduled
 Worker), never from arbitrary clients. The warehouse is derived state:
 it can always be rebuilt from the envelopes in git.
 
+**Substrate decision (implemented 2026-12-21):** Cloudflare **D1**
+(SQLite) instead of LAN Postgres. Reasons: the Worker must read the
+warehouse from Cloudflare's edge, and a Postgres on hosting01 is
+unreachable from Workers with no tunnel path for Hyperdrive (the only
+existing Hyperdrive config points at Supabase for a demo app, with no
+credentials on the workstation); exposing a home database publicly
+would be a security downgrade. D1 is reachable natively, the schema in
+`migrations/0001_init.sql` stays relational, and the warehouse remains
+derived state. Deviation from "estate-first" is explicit and reversible:
+if a publicly reachable Postgres ever exists, the SQL schema ports over.
+Ingest: `estate-metrics ship --snapshot S` emits idempotent SQL, applied
+with `wrangler d1 execute --remote`. Read API:
+`estate-metrics-worker.wyatt-au.workers.dev/api/estate/{repos,repos/<name>}`.
+
 ## L2: Renderer (managed blocks)
 
 `gen-readme.py` follows the `gen-agents-md.py` contract: it rewrites
