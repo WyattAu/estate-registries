@@ -39,6 +39,8 @@ carries provenance so it is traceable back to its collector.
 | [07-risks.md](07-risks.md) | Goodhart, collector bugs, privacy, failure modes |
 | [08-repo-layout.md](08-repo-layout.md) | Proposed `estate-metrics` repo: workspace members, crate specs, language split, distribution, versioning |
 | [09-docs-mechanism.md](09-docs-mechanism.md) | Documentation mechanism (front matter v1, lint, index, mapping) addressed in this repo |
+| [10-metrics-taxonomy.md](10-metrics-taxonomy.md) | Maximal measurement catalog: dimensions, sources, honesty labels, maturity tiers |
+| [11-site-ingestion.md](11-site-ingestion.md) | Per-repo landing page and docs site, generated from estate data in web-estate |
 
 ## Grounding (what already exists)
 

@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 15,
+  "count": 17,
   "docs": [
    {
     "id": "ADR-0001",
@@ -55,7 +55,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "92714804da3535c61143d364cef4140943826048cea2fce85cdd02eaba710577",
+    "sha256": "320ce4fd74c7b30994033b6526b3c7e3f30dcc2cb887e6469b94c2f40ab55d00",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -183,7 +183,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "60afe134adbd0e24c74f990a531224043894a1fdcdf476bb9a62f22a28f716d2",
+    "sha256": "0665d8ed3aef8a071900b7e2b94e4515bbd0b514bcb63b482e7d667195c50f47",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -199,11 +199,43 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "43567b02f50f10018a073bcfac44c9ecbd20c5abd1ede5a29d7b2ef4d56ce4de",
+    "sha256": "03c433227488342f65455f40a1e890b02c1a948c9fd81eff3f167f9ea24e0a62",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
     "title": "Documentation mechanism",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-10",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/10-metrics-taxonomy.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "8a10daf2a2d0caa990afbfe01f2263218f06becbc752a7e85157d2e52a76cbab",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Measurement taxonomy (maximal dimension catalog)",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-11",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/11-site-ingestion.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "01d6a4954513fae25bc060a11178d597e66fc069037c90f145ce1788c627f3b4",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Site ingestion: a landing page and docs site per repo",
     "version": 1
    },
    {
@@ -239,6 +271,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-21T10:17:09Z",
+ "updated_at": "2026-12-21T10:51:18Z",
  "ver": 1
 }
