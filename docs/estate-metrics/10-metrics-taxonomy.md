@@ -19,6 +19,13 @@ public API; **BUILD** = needs a build/run (measure in CI, label the
 environment); **PROD** = needs production traffic or the warehouse;
 **JUDGE** = not machine-standardizable; keep as a human field.
 
+Implemented in `estate-metrics` v0.1 (2026-12-21): `code` (C: LOC, files,
+unsafe, unwrap/expect, MSRV, edition, features), `graph` (D: lock packages,
+direct deps, duplicate crate versions), `docs` (I: registered/unregistered,
+by kind/status), `git` (A: last-commit age, commits 90d, contributors, tags),
+`size` (B: artifact count and bytes from existing build output), plus the
+original `cargo`, `ci`, `security`. Everything else is the queue.
+
 ## A. Identity and metadata
 
 | Metric | Source | Label | Tier |
