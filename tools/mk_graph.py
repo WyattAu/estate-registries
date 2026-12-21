@@ -16,10 +16,50 @@ from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.expanduser("~/dev/src/github.com/WyattAu")
+# Additional checkouts outside the github.com tree (Forgejo orgs use the
+# <org>/<repo> shape). One estate, several hosts (EP-2: one repo, one node).
+EXTRA_ROOTS = [os.path.expanduser("~/dev/src/forgejo.wyattau.com")]
+
+
+def inventory():
+    """(name, path) for every checkout dir across all roots."""
+    found = []
+    if os.path.isdir(ROOT):
+        for name in sorted(os.listdir(ROOT)):
+            path = os.path.join(ROOT, name)
+            if os.path.isdir(path) and not name.startswith("."):
+                found.append((name, path))
+    for extra in EXTRA_ROOTS:
+        if not os.path.isdir(extra):
+            continue
+        for org in sorted(os.listdir(extra)):
+            org_path = os.path.join(extra, org)
+            if not os.path.isdir(org_path) or org.startswith("."):
+                continue
+            for name in sorted(os.listdir(org_path)):
+                path = os.path.join(org_path, name)
+                if os.path.isdir(path) and not name.startswith("."):
+                    found.append((name, path))
+    return found
+
+
+def cargo_manifest(path):
+    """The Cargo manifest for this repo: at the root, or in the single
+    nested workspace dir (Forgejo checkouts keep the Rust workspace one
+    level down, e.g. QuestHive/QuestHive/Cargo.toml)."""
+    if os.path.isfile(os.path.join(path, "Cargo.toml")):
+        return os.path.join(path, "Cargo.toml")
+    try:
+        children = [d for d in sorted(os.listdir(path))
+                    if os.path.isdir(os.path.join(path, d))
+                    and os.path.isfile(os.path.join(path, d, "Cargo.toml"))]
+    except OSError:
+        return None
+    return os.path.join(path, children[0], "Cargo.toml") if len(children) == 1 else None
 
 
 def classify(path, name):
-    if os.path.isfile(os.path.join(path, "Cargo.toml")):
+    if cargo_manifest(path):
         return "crate"
     if os.path.isfile(os.path.join(path, "pyproject.toml")) or \
        os.path.isfile(os.path.join(path, "setup.py")):
@@ -49,7 +89,7 @@ def classify(path, name):
 
 def cargo_estate_deps(path, crate_names):
     """Estate-internal dependency names declared in [dependencies] sections."""
-    toml = os.path.join(path, "Cargo.toml")
+    toml = cargo_manifest(path) or os.path.join(path, "Cargo.toml")
     deps, section = set(), None
     try:
         with open(toml, errors="replace") as f:
@@ -78,19 +118,25 @@ def main():
         print("mk_graph: dev tree %s absent on this host — keeping existing graph" % ROOT,
               file=sys.stderr)
         return 0
-    names = sorted(d for d in os.listdir(ROOT)
-                   if os.path.isdir(os.path.join(ROOT, d)) and not d.startswith("."))
-    # Worktree checkouts have `.git` as a FILE: they are checkouts of
-    # registered repos, not estate repos — excluded from the inventory
-    # (estate-audit's manifest is the declaration; worktrees are neither).
-    names = [n for n in names
-             if not os.path.isfile(os.path.join(ROOT, n, ".git"))]
+    by_name = {}
+    for name, path in inventory():
+        # Worktree checkouts have `.git` as a FILE: they are checkouts of
+        # registered repos, not estate repos — excluded from the inventory
+        # (estate-audit's manifest is the declaration; worktrees are neither).
+        if os.path.isfile(os.path.join(path, ".git")):
+            continue
+        if name in by_name:
+            print("mk_graph: %s exists in two roots (%s, %s) — keeping the first"
+                  % (name, by_name[name], path), file=sys.stderr)
+            continue
+        by_name[name] = path
+    names = sorted(by_name)
     # Duplicate checkouts: origin basename != directory name means the
     # directory is a second checkout of an already-inventoried repo
     # (e.g. clawdius-maint -> clawdius). One repo, one node (EP-2).
     deduped = []
     for n in names:
-        p = os.path.join(ROOT, n)
+        p = by_name[n]
         r = subprocess.run(["git", "-C", p, "remote", "get-url", "origin"],
                            capture_output=True, text=True)
         origin = (r.stdout or "").strip()
@@ -100,23 +146,24 @@ def main():
                 continue  # checkout of another inventoried repo
         deduped.append(n)
     names = sorted(deduped)
-    crate_names = {n for n in names
-                   if os.path.isfile(os.path.join(ROOT, n, "Cargo.toml"))}
+    crate_names = {n for n in names if cargo_manifest(by_name[n])}
     repos, edges, kinds = {}, 0, {}
     for name in names:
-        path = os.path.join(ROOT, name)
+        path = by_name[name]
         kind = classify(path, name)
         kinds[kind] = kinds.get(kind, 0) + 1
         deps = cargo_estate_deps(path, crate_names) if kind == "crate" else []
         edges += len(deps)
         repos[name] = {
             "kind": kind,
-            "ci": os.path.isdir(os.path.join(path, ".github", "workflows")),
+            "ci": os.path.isdir(os.path.join(path, ".github", "workflows"))
+            or os.path.isdir(os.path.join(path, ".forgejo", "workflows")),
             "estate_deps": deps,
         }
     agg = envelope("estate.registries.meta-graph", {
         "generated_by": "tools/mk_graph.py",
         "root": ROOT,
+        "extra_roots": EXTRA_ROOTS,
         "counts": dict(sorted(kinds.items())),
         "repos": dict(sorted(repos.items())),
     })
