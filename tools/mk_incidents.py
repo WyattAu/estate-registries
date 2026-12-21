@@ -22,6 +22,18 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-21, mmo-server-challenge spans debug: three sessions were spent
+    # debugging a diagnostic rig whose binary predated the fix under test.
+    # The count-field fix had shipped and CI was green, but the rig's copied
+    # binary (mtime 11:31) predated the fix build (11:38) - every capture,
+    # conformance run, and "frame walk breaks" conclusion analyzed the OLD
+    # code's output. The documented marker check existed and was not run.
+    dict(id="inc-diagnostic-stale-binary", date="2026-12-21",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="wire captures decoded frames the current source cannot produce (op 0x87 where the code pushes 0x82); md5 of the rig binary differed from the fresh build",
+         rule="A diagnostic that runs a copied binary must verify freshness FIRST (mtime or md5 vs the build, or an embedded marker string) before any result is interpreted; stale-binary output is evidence about the old code, not the new one, and debugging it wastes whole sessions.",
+         evidence=["~/dev/src/arjaythedev/LEDGER.md (MMO CAMPAIGN DAY 7 CONT)",
+                   "~/dev/src/arjaythedev/mmo-server-challenge/submissions/tidepool-uring-WyattAu/crates/server/src/udp.rs"]),
     # 2026-12-17: a fresh resolution of the published uring-kit 0.2.x fails.
     # Its Cargo.toml says estate-engine-core = "0.1.2" (caret), so a new
     # lock picks 0.1.4, whose Engine trait REQUIRES udp_bind/udp_send_to/
