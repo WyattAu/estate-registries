@@ -29,6 +29,7 @@ carries provenance so it is traceable back to its collector.
 | [06-rollout.md](06-rollout.md) | Phases, pilot repos, acceptance criteria |
 | [07-risks.md](07-risks.md) | Goodhart, collector bugs, privacy, failure modes |
 | [08-repo-layout.md](08-repo-layout.md) | Proposed `estate-metrics` repo: workspace members, crate specs, language split, distribution, versioning |
+| [09-docs-mechanism.md](09-docs-mechanism.md) | Documentation mechanism (front matter v1, lint, index, mapping) addressed in this repo |
 
 ## Grounding (what already exists)
 

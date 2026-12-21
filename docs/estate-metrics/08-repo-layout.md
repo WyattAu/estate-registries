@@ -2,6 +2,11 @@
 
 **Status**: Proposed. Awaiting operator approval before repo creation.
 
+Scope: this file specs the **metrics** mechanism (`estate-metrics`). The
+**documentation** mechanism (front matter schema, lint, index, mapping)
+is a separate concern whose address is this repo; see
+[09-docs-mechanism.md](09-docs-mechanism.md).
+
 ## Decision: one repo, `estate-metrics`
 
 One repo with a Rust workspace, a schemas directory, and a TypeScript
