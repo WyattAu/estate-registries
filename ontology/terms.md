@@ -16,17 +16,20 @@ Index-first: definitions live in their home document (EP-6).
 | chezmoi apply --force | ok | `/home/wyatt/AGENTS.md` | Required when KDE rewrote a managed file (plasmanotifyrc). |
 | chezmoi source | ok | `/home/wyatt/AGENTS.md` | ~/.local/share/chezmoi — edit the source, never rendered files. |
 | clawdius | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Estate code-evolution loop (evolve/fleet work); state in estate.data envelopes. |
+| constraints manifest | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/CONSTRAINTS-STANDARD.md` | CONSTRAINTS.md: adopted canons with pins, numbered invariants, forbidden operations, every line checked. |
 | construct (pattern) | ok | `/home/wyatt/.local/share/standards-dist/skills/pattern-standards/SKILL.md` | Named entry in the 176-construct pattern canon. |
 | context economy | ok | `/home/wyatt/.config/opencode/instructions/context-economy.md` | Always-on discipline: locate before read, cap outputs, batch calls, delegate noise, answer in deltas. |
 | crawlkit | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Estate SEO/AEO crawl/compare/report loop; 271 registered analyzers. |
 | CX rules | ok | `/home/wyatt/.local/share/standards-dist/skills/context-standards/SKILL.md` | The 14 rules governing information fed to LLMs. |
 | datafmt | ok | `/home/wyatt/.config/opencode/AGENTS.md` | clawdius-core module (save/load) — the reference estate.data implementation; do not hand-roll serde state files. |
 | delegate noise | ok | `/home/wyatt/.config/opencode/instructions/context-economy.md` | Send broad searches/huge logs to a subagent; require ≤15 lines + file:line pointers back. |
+| delivery cycle | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/DELIVERY-STANDARD.md` | DL-1..DL-12: the default intent-to-commit cycle and the scale variants routing to orch-*, blueprint, plan-ledger. |
 | delta answer | ok | `/home/wyatt/.config/opencode/instructions/context-economy.md` | Answers are deltas: verdict first, changed lines + 2 context lines, no re-pasting. |
 | deterministic serialization | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Maps as BTreeMap: equal state equals equal bytes. |
 | dev-tree flap | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | ~/dev/src/github.com/WyattAu/ btrfs windows where paths vanish; wait 30s, retry, verify writes. |
 | dogfood | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Search the WyattAu estate (gh search code, dev tree, kit catalog) before writing new code. |
 | DONE criteria | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Every task states its concrete finished artifact; turns end on DONE or BLOCKED, never on status reports. |
+| enforcement state | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-INDEX.md` | Standards-index states: gated (a gate blocks), advisory (a gate reports), declared (no machine check), none (named gap). |
 | estate loop | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Standard recurring pipelines: clawdius (code) and crawlkit (SEO/AEO); dispatch, don't hand-roll scripts. |
 | estate review | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | Portfolio audit of repo health, activity, publishing, cross-repo deps. |
 | estate-first | ok | `/home/wyatt/.config/opencode/AGENTS.md` | The full dogfood workflow skill; one implementation, many consumers. |
@@ -36,6 +39,7 @@ Index-first: definitions live in their home document (EP-6).
 | executable oracle | ok | `/home/wyatt/.local/share/standards-dist/skills/spec-standards/SKILL.md` | A spec line's machine-checkable counterpart; specs that cannot rot (OMNI-CORE 11f). |
 | executor-kit | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | Estate substrate crate; its docs/wasm-estate.md holds the full lane matrix. |
 | fleet-capability-sweep | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Weekly timer writing ~/.local/share/fleet/discovery/latest.md, deduped against installed capabilities. |
+| format standard | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/FORMAT-STANDARD.md` | FM-1..FM-12: format chosen by artifact role (state envelope, Markdown, TOML, JSON), field representation, placement pointer. |
 | front-load | ok | `/home/wyatt/.local/share/standards-dist/skills/present/SKILL.md` | Put the conclusion before its justification in any estate document. |
 | gitleaks | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Secret scanner (native binary). |
 | growth log | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | Post-task extraction of reusable patterns (root cause, transferable rule, signal). |

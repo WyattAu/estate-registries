@@ -21,6 +21,8 @@ I = os.path.expanduser("~/.config/opencode/instructions/io-lanes.md")
 ES = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/OMNI-CORE.md")
 SM = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-MODEL.md")
 SD = os.path.expanduser("~/.local/share/standards-dist") + "/skills/%s/SKILL.md"
+ED = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/docs")
+EI = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-INDEX.md")
 
 TERMS = [
     # io-lanes
@@ -112,6 +114,10 @@ TERMS = [
     ("growth log", SD % "engineering-standards", "Post-task extraction of reusable patterns (root cause, transferable rule, signal)."),
     ("verification ladder", SD % "engineering-standards", "Rigor-loop ladder from cheapest falsifying test to full proof, with labelled confidence."),
     ("estate review", SD % "engineering-standards", "Portfolio audit of repo health, activity, publishing, cross-repo deps."),
+    ("format standard", ED + "/FORMAT-STANDARD.md", "FM-1..FM-12: format chosen by artifact role (state envelope, Markdown, TOML, JSON), field representation, placement pointer."),
+    ("constraints manifest", ED + "/CONSTRAINTS-STANDARD.md", "CONSTRAINTS.md: adopted canons with pins, numbered invariants, forbidden operations, every line checked."),
+    ("delivery cycle", ED + "/DELIVERY-STANDARD.md", "DL-1..DL-12: the default intent-to-commit cycle and the scale variants routing to orch-*, blueprint, plan-ledger."),
+    ("enforcement state", EI, "Standards-index states: gated (a gate blocks), advisory (a gate reports), declared (no machine check), none (named gap)."),
 ]
 
 VALID_STATUS = ("ok", "ambiguous")
