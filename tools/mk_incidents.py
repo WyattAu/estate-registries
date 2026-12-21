@@ -548,6 +548,21 @@ INCIDENTS = [
          detection="zpool status shows pool_HDD_x2 mirror-0 DEGRADED (one member with 663 read errors) - the estate's main data pool running without redundancy - found by ssh during unrelated work; no monitor, cron, or sys-check had surfaced it",
          rule="Fleet storage health must be inside the standing monitor: a DEGRADED mirror means redundancy is gone and a second member failure loses the pool. sys-check should assert zpool state ONLINE (and no DEGRADED/FAULTED strings) on every remote host it touches, alerting on any deviation.",
          evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/AGENTS.md"]),
+    dict(id="inc-forgejo-repo-archive-pool-full", date="2026-12-21",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="forgejo/docker services dying while the NAS pool reads 100%: /data/gitea/repo-archive at 204.7G of regenerable per-push snapshots; LAN endpoint inconsistent or down",
+         rule="Regenerable caches must be bounded: enable forgejo's archive_cleanup cron (30d retention), alert at 80% pool usage, and quarantine forge data in its own dataset with a quota. A cache that can fill the disk is a bug even when every byte is regenerable.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-21-forgejo-repo-archive-pool-full.md"]),
+    dict(id="inc-public-tunnel-double-backend", date="2026-12-21",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="public forge hostname returns inconsistent results (some repos 404) while the LAN endpoint answers consistently; two connectors attached to one tunnel flapping between backend states",
+         rule="One tunnel, one connector, one backend state. When a public endpoint disagrees with the LAN endpoint, suspect duplicate connectors before the application; remove stale connectors instead of debugging the app against a flapping edge.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-21-public-tunnel-double-backend.md"]),
+    dict(id="inc-mass-sigstop-desktop-freeze", date="2026-12-18",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="the whole desktop session froze twice after SIGSTOP-ing processes by nice class: on this workstation the legacy -4 population IS the desktop, not batch compute",
+         rule="Never freeze processes by nice value. Identify batch work by worker binary (rustc, miri, lake); for low-impact background work use ionice -c3 instead of stopping anything. A stopped process cannot log or finish, so prefer every reversible lever over SIGSTOP.",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-18-mass-sigstop-desktop-freeze.md"]),
 ]
 
 RECORD_TMPL = """---
