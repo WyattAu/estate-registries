@@ -160,3 +160,30 @@ duplicate implementation survives.
    estate-registries.
 4. First release with binary assets; one consumer repo installs via
    binstall and renders its README in CI.
+
+## Implementation log (2026-12-21)
+
+| Acceptance | State |
+|---|---|
+| 1. Repo name and member split | done: `WyattAu/estate-metrics` created; members `metrics-core` + `metrics-cli` |
+| 2. CI wired, version 0.1.0 | done: `ci.yml` calls rust-kit tier a (pinned SHA), wasm-targets on |
+| 3. Pilot ported, tests green | done for the collectors and renderer: 19 Rust tests (`cargo test --workspace`), clippy clean, `metrics-core` wasm32 check passes |
+| 4. Release + consumer | pending: first tag and binstall asset |
+
+Deviations from the draft, recorded honestly:
+
+- `xtask` is deferred: no task was worth shipping yet, and empty
+  scaffolding is dead code. It arrives when a real dev task exists
+  (schema generation in v0.2).
+- `schemas/` holds a README only in v0.1: JSON Schema generation from
+  the `metrics-core` types is v0.2 work; handwritten schemas would drift
+  from the Rust contract.
+- The worker is a Phase-1 skeleton: health endpoint live, data endpoints
+  return 501 until the Postgres warehouse exists.
+- `civil-date` (the estate's civil-calendar kit) is dogfooded for all
+  timestamp parsing instead of re-implementing date math.
+- The Python pilot remains in `estate-registries/tools/metrics/` until
+  the Rust binary has a first release (deleting it now would break the
+  pilot tests that gate this repo); the pointer swap is the final
+  migration step.
+
