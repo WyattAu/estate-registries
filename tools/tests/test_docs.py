@@ -1,6 +1,7 @@
 """Tests for the documentation mechanism (tools/lint_docs.py,
 tools/mk_docs.py) using throwaway doc trees."""
 
+import json
 import os
 import sys
 import tempfile
@@ -131,6 +132,19 @@ class DocsMechanismTest(unittest.TestCase):
         a["updated_at"] = b["updated_at"] = "fixed"
         self.assertEqual(a, b)
         self.assertEqual([d["id"] for d in a["data"]["docs"]], ["ADR-0001", "ADR-0002"])
+
+
+class CommittedIndexTest(unittest.TestCase):
+    """Golden: the committed docs/index.json equals a fresh build (data
+    only; updated_at is the one nondeterministic field)."""
+
+    def test_committed_index_matches_regeneration(self):
+        repo = os.path.dirname(TOOLS)
+        with open(os.path.join(repo, "docs", "index.json")) as fh:
+            committed = json.load(fh)
+        fresh = mk_docs.build_index(repo, ["adr", "docs", "policy"])
+        self.assertEqual(committed["kind"], fresh["kind"])
+        self.assertEqual(committed["data"], fresh["data"])
 
 
 if __name__ == "__main__":
