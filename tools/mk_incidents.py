@@ -32,7 +32,7 @@ INCIDENTS = [
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="wire captures decoded frames the current source cannot produce (op 0x87 where the code pushes 0x82); md5 of the rig binary differed from the fresh build",
          rule="A diagnostic that runs a copied binary must verify freshness FIRST (mtime or md5 vs the build, or an embedded marker string) before any result is interpreted; stale-binary output is evidence about the old code, not the new one, and debugging it wastes whole sessions.",
-         evidence=["~/dev/src/arjaythedev/LEDGER.md (MMO CAMPAIGN DAY 7 CONT)",
+         evidence=["~/dev/src/arjaythedev/LEDGER.md",
                    "~/dev/src/arjaythedev/mmo-server-challenge/submissions/tidepool-uring-WyattAu/crates/server/src/udp.rs"]),
     # 2026-12-17: a fresh resolution of the published uring-kit 0.2.x fails.
     # Its Cargo.toml says estate-engine-core = "0.1.2" (caret), so a new
