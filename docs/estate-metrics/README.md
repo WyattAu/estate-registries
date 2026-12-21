@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: design
+id: DESIGN-METRICS
+status: proposed
+version: 1
+relates-to: [ADR-0003]
+owner: Wyatt Au
+---
 # Estate metrics registry
 
 **Status**: Proposed (design set; direction approved 2026-12-21, implementation gated on the pilot in [06-rollout.md](06-rollout.md))

@@ -21,7 +21,8 @@ KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.meta-graph", "estate.registries.lint-candidates",
          "estate.registries.dod", "estate.registries.lifecycle",
          "estate.registries.claims", "estate.registries.cost",
-         "estate.registries.velocity", "estate.registries.debt-worklist")
+         "estate.registries.velocity", "estate.registries.debt-worklist",
+         "estate.docs.index")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene",
            "state-envelope")
 STATUSES = ("ok", "ambiguous")
@@ -34,7 +35,8 @@ SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
            "claims/registry.json": "tools/mk_claims.py",
            "cost/cost-model.json": "tools/mk_cost.py",
            "velocity/report.json": "tools/mk_velocity.py",
-           "worklists/coverage-debt.json": "tools/mk_debt.py"}
+           "worklists/coverage-debt.json": "tools/mk_debt.py",
+           "docs/index.json": "tools/mk_docs.py"}
 MT = os.path.getmtime
 fails, warns = [], []
 
@@ -182,6 +184,7 @@ def main():
     check_invariants(check_envelope("incidents/aggregate.json"))
     check_ontology(check_envelope("ontology/terms.json"))
     check_envelope("graph/estate.meta.graph.json")
+    check_envelope("docs/index.json")
     check_envelope("lint/candidates.json")
     check_lifecycle(check_envelope("lifecycle/registry.json"))
     check_envelope("dod/registry.json")

@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: design
+id: DESIGN-METRICS-06
+status: proposed
+version: 1
+relates-to: [ADR-0003]
+owner: Wyatt Au
+---
 # Rollout
 
 **Status**: Proposed. This file defines the acceptance criteria that turn

@@ -1,8 +1,16 @@
-# Sprint 1 — conc family composition (12 crates)
+---
+doc-format: v1
+kind: design
+id: DESIGN-SPRINT-1-CONC
+status: draft
+version: 1
+owner: Wyatt Au
+---
+# Sprint 1: conc family composition (12 crates)
 
 Sprint input: `worklists/coverage-debt.json` (family=conc). Goal: each
 crate's coverage debt clears by a composing test in
-`estate-integration/tests/conc_composition.rs` — one binary, per-crate
+`estate-integration/tests/conc_composition.rs`; one binary, per-crate
 `#[mod]` sections, each test composing **at least two** estate kits
 (COVERAGE definition: "composed by a consumer suite", not unit tests).
 
@@ -32,12 +40,12 @@ crate's coverage debt clears by a composing test in
    arena/ring sections where the toolchain allows (estate-audit drift
    closes per crate as its section lands).
 4. Any crate that structurally resists composition → COVERAGE_EXEMPT
-   entry with reason, per estate-audit's contract — that is a valid
+   entry with reason, per estate-audit's contract; that is a valid
    sprint outcome, not a failure.
 
 ## Out of scope
 
 - Publishing anything (these crates are already published; this sprint
   only composes).
-- Changing the crates' APIs — composition adapts to the published
+- Changing the crates' APIs; composition adapts to the published
   surface; API complaints go upstream as issues.

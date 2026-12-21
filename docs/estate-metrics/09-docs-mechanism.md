@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: design
+id: DESIGN-METRICS-09
+status: proposed
+version: 1
+relates-to: [ADR-0003]
+owner: Wyatt Au
+---
 # Documentation mechanism
 
 **Status**: Proposed. Lives in `estate-registries` (this repo), not a new one.
@@ -100,3 +109,35 @@ The index is a build product, so stale mappings are detected by
 3. `docs/index.json` indexed into the meta-graph.
 4. A README Documentation table rendered from the index in one consumer
    repo.
+
+## Implementation log (2026-12-21)
+
+Delivered in this repo:
+
+| Piece | State |
+|---|---|
+| `tools/lint_docs.py` | rules 1 to 8, `--strict`, `--root` for other repos |
+| `tools/mk_docs.py` | writes `docs/index.json` (estate.docs.index, sorted, hashed) |
+| `tools/tests/test_docs.py` | 10 tests, all in `build.sh --check` |
+| `validate.py` | knows the index kind and fails on index staleness (mtime) |
+| `mk_graph.py` | graph carries the docs summary (count, by_kind, by_status) |
+| All 15 docs in this repo | registered with front matter |
+
+First run findings (the mechanism already paying for itself): four
+pre-existing docs contained em-dashes (DOC-STYLE violations) and one
+relates-to pointed at unresolvable ids; all fixed in the same change.
+
+Refinements made during implementation:
+
+- The front matter parser accepts a strict YAML subset only (scalars,
+  quoted strings, inline lists). No arbitrary YAML is evaluated, so a
+  hostile or malformed doc cannot execute anything.
+- `docs/index.json` is a build product with an mtime staleness gate via
+  `validate.py` SOURCES: a stale index fails the hourly check rather than
+  serving wrong mappings.
+- The lint runs in both `build.sh` modes, so the hourly `sys-check` gates
+  front matter integrity with no extra wiring.
+- The migration path stays warn-first: unregistered docs warn today;
+  `--strict` is the switch to make them errors once the estate is
+  registered.
+

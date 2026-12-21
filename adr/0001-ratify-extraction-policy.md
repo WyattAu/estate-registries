@@ -1,3 +1,13 @@
+---
+doc-format: v1
+kind: adr
+id: ADR-0001
+status: accepted
+version: 1
+oracle: policy/EXTRACTION-POLICY.md
+relates-to: [POLICY-EP]
+owner: Wyatt Au
+---
 # 0001: ratify the extraction policy (EP) and the registry layer
 
 - **Status**: Accepted (operator directive, proceed-all 2026-12-15)
@@ -28,7 +38,7 @@ behavior: narrative lessons now land as records, not prose.
 1. EP is ratified at v1.0.0, status CURRENT (was DRAFT v0.1.0).
 2. The initial invariant set is registered under EP-4:
    `inv-config-single-source`, `inv-tooling-reality`, `inv-fleet-sync`,
-   `inv-target-hygiene` — each earned by named incident records.
+   `inv-target-hygiene`; each earned by named incident records.
 3. The concurrent-write protocol is adopted (repo AGENTS.md rule 6):
    pull --rebase before push; append-only entries at the end of the
    `INCIDENTS` list; conflicts in generated aggregates resolve by

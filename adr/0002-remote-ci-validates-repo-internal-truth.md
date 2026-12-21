@@ -1,8 +1,17 @@
+---
+doc-format: v1
+kind: adr
+id: ADR-0002
+status: accepted
+version: 1
+oracle: tools/validate.py --ci
+owner: Wyatt Au
+---
 # ADR-0002: estate-registries remote CI validates repo-internal truth only
 
 - **Status**: Accepted (operator directive, proceed-all 2026-12-16;
   settles the "tier-B vs declared exemption" decision by
-  implementation — neither pure option, one small workflow)
+  implementation: neither pure option, one small workflow)
 - **Date**: 2026-12-16
 - **Deciders**: Wyatt Au
 - **Relates to**: ADR-0043 flow, EP-2 (published raw URL must never be
@@ -13,7 +22,7 @@
 
 The registries canon gates locally: hourly `sys-check` runs
 `build.sh --check`, which validates envelopes, invariants, staleness,
-and — workstation-only — evidence paths, ontology homes, skill-copy
+and, workstation-only, evidence paths, ontology homes, skill-copy
 hashes, and the L0 pointer. The published map (raw URL, EP-2) has no
 remote gate: a bad push to `master` would publish a broken
 `estate.meta.graph.json` to every consumer with nobody noticing until
@@ -23,9 +32,9 @@ a consumer fails.
 
 A single minimal workflow (`.github/workflows/validate.yml`) runs
 `python3 tools/validate.py --ci` on push/PR to `master`. In `--ci`
-mode the oracle validates **repo-internal truth only** — envelope
+mode the oracle validates **repo-internal truth only**: envelope
 shape, kinds, invariant registration, EP references, and the
-regenerable aggregates — and skips workstation-bound truth
+regenerable aggregates; and skips workstation-bound truth
 (evidence paths, ontology homes, fleet copies, pointer), which stays
 gated hourly by `sys-check` on the workstation. Staleness is
 local-only: fresh checkout mtimes are meaningless on CI (caught by
@@ -35,6 +44,6 @@ this workflow's first runs, 2026-12-17).
 
 A broken graph push goes red on GitHub before any consumer reads it.
 Host-bound validation remains local by design (declared: the
-workstation is the only writer; CI is a mirror — OMNI-CORE 1). The
+workstation is the only writer; CI is a mirror (OMNI-CORE 1). The
 `gh-pages` branch opened alongside this ADR carries the browsable
 projection; the raw URL remains the canonical machine address.

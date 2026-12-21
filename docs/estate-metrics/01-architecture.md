@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: design
+id: DESIGN-METRICS-01
+status: proposed
+version: 1
+relates-to: [ADR-0003]
+owner: Wyatt Au
+---
 # Architecture: four layers
 
 **Status**: Proposed. Informational design; no normative claims about

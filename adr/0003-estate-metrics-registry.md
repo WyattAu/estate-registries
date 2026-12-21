@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: adr
+id: ADR-0003
+status: proposed
+version: 1
+oracle: tools/metrics/tests
+owner: Wyatt Au
+---
 # ADR-0003: Estate metrics registry (collect, never write, per-repo data)
 
 - **Status**: Proposed (direction approved by operator 2026-12-21;

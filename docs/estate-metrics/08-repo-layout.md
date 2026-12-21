@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: design
+id: DESIGN-METRICS-08
+status: proposed
+version: 1
+relates-to: [ADR-0003]
+owner: Wyatt Au
+---
 # Repo layout and crate specs
 
 **Status**: Proposed. Awaiting operator approval before repo creation.

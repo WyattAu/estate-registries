@@ -1,0 +1,244 @@
+{
+ "data": {
+  "count": 15,
+  "docs": [
+   {
+    "id": "ADR-0001",
+    "kind": "adr",
+    "oracle": "policy/EXTRACTION-POLICY.md",
+    "owner": "Wyatt Au",
+    "path": "adr/0001-ratify-extraction-policy.md",
+    "relates_to": [
+     "POLICY-EP"
+    ],
+    "sha256": "f89c2ea6b3292ad365a2877090bd6be62b9c82ec1def2ed800f38774ac069c3a",
+    "status": "accepted",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "0001: ratify the extraction policy (EP) and the registry layer",
+    "version": 1
+   },
+   {
+    "id": "ADR-0002",
+    "kind": "adr",
+    "oracle": "tools/validate.py --ci",
+    "owner": "Wyatt Au",
+    "path": "adr/0002-remote-ci-validates-repo-internal-truth.md",
+    "relates_to": [],
+    "sha256": "73f9092eff89841a2d8ff922340988069fe4bf69a150a1ac46a2a7d40457cfba",
+    "status": "accepted",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "ADR-0002: estate-registries remote CI validates repo-internal truth only",
+    "version": 1
+   },
+   {
+    "id": "ADR-0003",
+    "kind": "adr",
+    "oracle": "tools/metrics/tests",
+    "owner": "Wyatt Au",
+    "path": "adr/0003-estate-metrics-registry.md",
+    "relates_to": [],
+    "sha256": "7efb28033906587828208379fc5a59eb7035e3cb018a94b1915de725cba8dbb7",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "ADR-0003: Estate metrics registry (collect, never write, per-repo data)",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/README.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "92714804da3535c61143d364cef4140943826048cea2fce85cdd02eaba710577",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Estate metrics registry",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-01",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/01-architecture.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "518b06f04c4345f81f08b62cbe476dd543f3a8a727261087a0ce3c5ff186a4c6",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Architecture: four layers",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-02",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/02-data-model.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "51f728ed242b7d4d65057f0fd770910a23a9dd492307f6ba43c9166290f57833",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Data model",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-03",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/03-collectors.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "f6431a9047081abcf9b38fe415206377696c8550b6622ab9b4f5bc6f86d85fd5",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Collectors",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-04",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/04-rendering.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "6c74a16e8c15dd7d604d9b0d2d5679303c3f06e96830db67c02569f460d8638e",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Rendering",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-05",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/05-gates.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "52de33427d2c0537941493bf5205f89c25d09376785a2dd7a4deb56ab32401b0",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Gates",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-06",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/06-rollout.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "2c9504eeccf11000cff09b88ac23ad118a4c83479e9d81d8193e3cefdead47f5",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Rollout",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-07",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/07-risks.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "22e466f37b65b2a2989cf736360366a7c706d01eb0ce06fd993e7d0934938c30",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Risks and failure modes",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-08",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/08-repo-layout.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "60afe134adbd0e24c74f990a531224043894a1fdcdf476bb9a62f22a28f716d2",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Repo layout and crate specs",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-METRICS-09",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/09-docs-mechanism.md",
+    "relates_to": [
+     "ADR-0003"
+    ],
+    "sha256": "43567b02f50f10018a073bcfac44c9ecbd20c5abd1ede5a29d7b2ef4d56ce4de",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Documentation mechanism",
+    "version": 1
+   },
+   {
+    "id": "DESIGN-SPRINT-1-CONC",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/sprint-1-conc.md",
+    "relates_to": [],
+    "sha256": "495afe909833255e9c2d7c08b6e77d3be2aaa00afabee3abb7533f10a2ac9043",
+    "status": "draft",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Sprint 1: conc family composition (12 crates)",
+    "version": 1
+   },
+   {
+    "id": "POLICY-EP",
+    "kind": "policy",
+    "oracle": "tools/validate.py",
+    "owner": "Wyatt Au",
+    "path": "policy/EXTRACTION-POLICY.md",
+    "relates_to": [],
+    "sha256": "2c995769f9aa942dc78179cbc9264bff9586afa819d109c68c5ba2362fbbb03b",
+    "status": "accepted",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "EP: Extraction policy: when the estate deduplicates, and when it must not",
+    "version": 1
+   }
+  ],
+  "generated_by": "tools/mk_docs.py"
+ },
+ "fmt": "estate.data",
+ "kind": "estate.docs.index",
+ "updated_at": "2026-12-21T10:17:09Z",
+ "ver": 1
+}
