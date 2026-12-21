@@ -49,3 +49,14 @@ rows together.
 If pilot criteria 1 to 4 pass, the ADR moves to Accepted and Phase 1 starts.
 If the rendered blocks do not earn their space in review, the project stops
 at Phase 0 and the ADR is marked Superseded.
+
+## Pilot log
+
+- 2026-12-21: Phase 0 tooling delivered (`tools/metrics/`): cargo/ci/security
+  collectors, snapshot merge, managed-block renderer with publication policy,
+  and 15 offline fixture tests wired into `./build.sh --check`. Snapshots
+  collected for fetch-kit, civil-date and tape-kit; managed blocks rendered
+  into their READMEs. Observed on first run: fetch-kit CI pass rate 60.3 %
+  over 58 runs, 6 open advisories; civil-date 40 % over 10; tape-kit 23.8 %
+  over 21, 0 advisories. The low pass rates and advisory counts are the kind
+  of drift this system exists to surface.
