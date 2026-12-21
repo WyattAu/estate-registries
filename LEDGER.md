@@ -187,3 +187,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | canon-compiler v0 (llms.txt) | done | build.sh emits llms.txt: registries machine surface, links stable | extend emission to other surfaces per ADR-0002 pattern |
 | loom lane | queued (kit-owner ask) | ds-ring/ds-mpmc/orset need cfg(loom) toggles in the KITS before loom runs are possible | kit owners: add loom feature |
 | PR #4 port | open | 4 quality checks red (compile after algo-stream 0.3.0 + ds bumps) | next session: port, then merge extracts |
+
+## proceed-all round 14 (2026-12-21, PR #4 extraction completed)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| pipe-kit release 0.1.1 | done | pipe-handoff, pipe-async (ds-ring =0.2.1), pipe-mpmc (first publish, path-dep version fix) all on crates.io; tag v0.1.1 (dc43afe) | consumers can move |
+| PR #4 dependency chain | done | pipe-async + pipe-handoff pins 0.1.0->0.1.1; resolver chain: ds-ring =0.2.1 required by pipe-async 0.1.1 | merged 2026-12-21T16:23:55Z (squash) |
+| vet + clippy gates | done | vet exemptions regenerated (11 entries, imports.lock refresh); plane suite lint-allow headers (sec/rt/obs) per repo convention | CI CLEAN before merge |
+| lease protocol honored | done | repo-lease acquire/release on estate-integration; directory-name keying learned (clone must be named after repo) | note in skill? dir name = repo name |
+| drift after merge | expected ~2 | remaining: uring-kit (due 12-22, real port), percentile-kit (due 12-22) | pin-train next Monday handles if still due |
