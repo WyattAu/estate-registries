@@ -26,4 +26,24 @@ python3 -m unittest discover -s tools/metrics/tests -q
 python3 -m unittest discover -s tools/tests -q
 # Front matter lint (doc-format v1): always, both modes.
 python3 tools/lint_docs.py
+
+# Published machine surface (EP-2): stable llms.txt for the registries
+# canon — regenerated every build so links never go stale.
+cat > llms.txt <<'EOF'
+# WyattAu estate-registries
+
+The estate registry canon: extraction policy (EP-1..EP-8), incident
+registry, term ontology, estate meta-graph, DoD and lifecycle
+registries, claims inventory, cost model, velocity report, and the
+coverage-debt worklist.
+
+- Policy: https://raw.githubusercontent.com/WyattAu/estate-registries/master/policy/EXTRACTION-POLICY.md
+- Published map: https://raw.githubusercontent.com/WyattAu/estate-registries/master/graph/estate.meta.graph.json
+- Incidents: https://raw.githubusercontent.com/WyattAu/estate-registries/master/incidents/aggregate.json
+- Velocity: https://raw.githubusercontent.com/WyattAu/estate-registries/master/velocity/report.json
+- Debt worklist: https://raw.githubusercontent.com/WyattAu/estate-registries/master/worklists/coverage-debt.json
+
+Machine address (pin by commit): https://raw.githubusercontent.com/WyattAu/estate-registries/<sha>/graph/estate.meta.graph.json
+EOF
+echo "llms.txt: emitted"
 exec python3 tools/validate.py

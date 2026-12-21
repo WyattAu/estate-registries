@@ -175,3 +175,15 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | Pages projection confirmed live | done | wyattau.github.io/estate-registries deployed by another session (gen-repo-landings); raw URL stays canonical for machines | none |
 | sprint-1 conc composition | partial-landed | PR #3 estate-integration: sections 1-6 green (6/6 tests), sections 7-10 remainder (obs-queue wip on sprint1-wip; exec/uring/rt-perf next train) | next train resumes from wip branch + design doc |
 | succession test VERDICT | passed-with-asterisk | cold subagent landed 6/10 sections from docs alone (2 clean commits, dependency-ordered) before infra interruption killed it; coordinator completed push+PR. Docs sufficient; infra interruptions are the residual risk, not the handoff docs | note for program: subagent runs need interruption-resilient resumption |
+
+## proceed-all round 13 (2026-12-21, first live cycle judged)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| Monday cycle ran unattended | done | pin-train 08:01 opened PR #4 (4 correct bumps, stale-cache entry properly skipped post-fix); concept-lint 06:37; sweep 07:34; next cycle 12-28 | judge PR #4: RED on 4 quality checks = port work (algo-stream/ds API changes) — next session |
+| L0 theater lint false-positive fixed | done | compliant inc-cited prose no longer self-flags (lesson_candidate strips inc-parentheticals); 1 -> 0 after triage | — |
+| telemetry lake live | done | telemetry-ship daily 04:30, first ship verified to hosting01 /root/estate-telemetry | consume from hosting01 side when needed |
+| sccache wired | done | local RUSTC_WRAPPER via offload-build guard; hosting01 cargo install launched (verify sccache present before next offload) | verify remote install |
+| canon-compiler v0 (llms.txt) | done | build.sh emits llms.txt: registries machine surface, links stable | extend emission to other surfaces per ADR-0002 pattern |
+| loom lane | queued (kit-owner ask) | ds-ring/ds-mpmc/orset need cfg(loom) toggles in the KITS before loom runs are possible | kit owners: add loom feature |
+| PR #4 port | open | 4 quality checks red (compile after algo-stream 0.3.0 + ds bumps) | next session: port, then merge extracts |

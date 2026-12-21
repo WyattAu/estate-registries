@@ -215,7 +215,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "8a10daf2a2d0caa990afbfe01f2263218f06becbc752a7e85157d2e52a76cbab",
+    "sha256": "6545547ec77367d811921772f576b419a85641ccad3d7b07257e84a81232176f",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -271,6 +271,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-21T10:51:18Z",
+ "updated_at": "2026-12-21T11:31:26Z",
  "ver": 1
 }

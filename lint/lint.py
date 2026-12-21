@@ -26,6 +26,14 @@ PROSE_FILES = [
 ]
 LESSON_RE = re.compile(
     r"20\d\d-\d\d-\d\d|incident|silently|took it down|bypasses|reaps|kills on sight")
+
+
+def lesson_candidate(raw):
+    """A line is a prose-lesson candidate only if it still matches after
+    stripping compliant incident citations — properly cited prose
+    (EP-5) must not flag itself."""
+    stripped = re.sub(r"\([^)]*inc-[a-z0-9-]+[^)]*\)", "", raw)
+    return LESSON_RE.search(stripped)
 GRAPH_MAX_AGE_DAYS = 30
 
 
@@ -50,7 +58,7 @@ def scan_prose(candidates):
                 n = norm(raw)
                 if n:
                     seen.setdefault(n, []).append("%s:%d" % (path, no))
-                if LESSON_RE.search(raw):
+                if lesson_candidate(raw):
                     candidates.append({
                         "type": "prose-lesson", "file": path, "line": no,
                         "text": raw.strip()[:90],

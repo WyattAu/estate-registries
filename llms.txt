@@ -1,0 +1,14 @@
+# WyattAu estate-registries
+
+The estate registry canon: extraction policy (EP-1..EP-8), incident
+registry, term ontology, estate meta-graph, DoD and lifecycle
+registries, claims inventory, cost model, velocity report, and the
+coverage-debt worklist.
+
+- Policy: https://raw.githubusercontent.com/WyattAu/estate-registries/master/policy/EXTRACTION-POLICY.md
+- Published map: https://raw.githubusercontent.com/WyattAu/estate-registries/master/graph/estate.meta.graph.json
+- Incidents: https://raw.githubusercontent.com/WyattAu/estate-registries/master/incidents/aggregate.json
+- Velocity: https://raw.githubusercontent.com/WyattAu/estate-registries/master/velocity/report.json
+- Debt worklist: https://raw.githubusercontent.com/WyattAu/estate-registries/master/worklists/coverage-debt.json
+
+Machine address (pin by commit): https://raw.githubusercontent.com/WyattAu/estate-registries/<sha>/graph/estate.meta.graph.json
