@@ -25,7 +25,7 @@ python3 -m unittest discover -s tools/metrics/tests -q
 # Documentation mechanism tests (tools/tests): offline and fast.
 python3 -m unittest discover -s tools/tests -q
 # Front matter lint (doc-format v1): always, both modes.
-python3 tools/lint_docs.py
+python3 tools/lint_docs.py --strict
 
 # Published machine surface (EP-2): stable llms.txt for the registries
 # canon — regenerated every build so links never go stale.
