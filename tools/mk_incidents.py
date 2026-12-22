@@ -642,7 +642,20 @@ def main():
     agg = envelope("estate.registries.incidents", {
         "count": len(INCIDENTS),
         "invariants": dict(sorted(inv_counts.items())),
-        "records": sorted(INCIDENTS, key=lambda i: i["id"]),
+        "records": sorted(INCIDENTS, key=lambda i: i["id"    # 2026-12-22, alloc-suite: the global-st bench segfault (defect #8).
+    # A span listed both as `current` and in `available` retired via one
+    # list; its sid was recycled while the stale entry lived; the stale
+    # entry then resolved to the NEW span under the WRONG class and the
+    # chain walk used the wrong stride. The coherence heal masked it:
+    # 608,844 heals per run. Only splitting heal counters from
+    # meta-mismatch counters proved dealloc was clean and the cycle was
+    # alloc-side.
+    dict(id="inc-span-double-listing-sid-recycle", date="2026-12-22",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="bench segfault with a wild chain head; instrumented heal counters showed 608844 span/class heals per run with 0 meta-class mismatches (dealloc clean => alloc-side cycle)",
+         rule="A span id may be recycled only after every list occurrence is purged: retire purges ALL class lists and counts stale purges. Never list a current span in available (double listing is the seed). A self-healing allocator must count its heals and report them: a heal counter that is never read is a silent mask.",
+         evidence=["~/dev/src/github.com/WyattAu/alloc-suite/crates/alloc-st/src/lib.rs"]),
+]),
     })
     path = os.path.join(REPO, "incidents", "aggregate.json")
     tmp = path + ".tmp"

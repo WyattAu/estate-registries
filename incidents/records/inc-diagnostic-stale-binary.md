@@ -13,5 +13,5 @@ status: closed
 **Derived rule.** A diagnostic that runs a copied binary must verify freshness FIRST (mtime or md5 vs the build, or an embedded marker string) before any result is interpreted; stale-binary output is evidence about the old code, not the new one, and debugging it wastes whole sessions.
 
 **Evidence.**
-- `~/dev/src/arjaythedev/LEDGER.md (MMO CAMPAIGN DAY 7 CONT)`
+- `~/dev/src/arjaythedev/LEDGER.md`
 - `~/dev/src/arjaythedev/mmo-server-challenge/submissions/tidepool-uring-WyattAu/crates/server/src/udp.rs`
