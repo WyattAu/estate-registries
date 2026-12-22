@@ -20,8 +20,6 @@ if [[ "$MODE" == "build" ]]; then
     python3 tools/mk_velocity.py
     python3 tools/mk_debt.py
 fi
-# Fixture tests for the metrics pilot (tools/metrics): offline and fast.
-python3 -m unittest discover -s tools/metrics/tests -q
 # Documentation mechanism tests (tools/tests): offline and fast.
 python3 -m unittest discover -s tools/tests -q
 # Front matter lint (doc-format v1): always, both modes.

@@ -41,6 +41,7 @@ carries provenance so it is traceable back to its collector.
 | [09-docs-mechanism.md](09-docs-mechanism.md) | Documentation mechanism (front matter v1, lint, index, mapping) addressed in this repo |
 | [10-metrics-taxonomy.md](10-metrics-taxonomy.md) | Maximal measurement catalog: dimensions, sources, honesty labels, maturity tiers |
 | [11-site-ingestion.md](11-site-ingestion.md) | Per-repo landing page and docs site, generated from estate data in web-estate |
+| [12-migration-evidence.md](12-migration-evidence.md) | Python pilot to Rust port: equivalence evidence and deletion record |
 
 ## Grounding (what already exists)
 

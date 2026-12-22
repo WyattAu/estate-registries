@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 17,
+  "count": 18,
   "docs": [
    {
     "id": "ADR-0001",
@@ -55,7 +55,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "320ce4fd74c7b30994033b6526b3c7e3f30dcc2cb887e6469b94c2f40ab55d00",
+    "sha256": "29c3e38abc661c2a3cf21b7d9742db185ac1c443b6655c2d52988efbf812d4e3",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -239,6 +239,23 @@
     "version": 1
    },
    {
+    "id": "DESIGN-METRICS-12",
+    "kind": "design",
+    "oracle": "",
+    "owner": "Wyatt Au",
+    "path": "docs/estate-metrics/12-migration-evidence.md",
+    "relates_to": [
+     "DESIGN-METRICS-08",
+     "ADR-0003"
+    ],
+    "sha256": "c010420e7ee1506ddc1520961a74fdbf21cadd1f04acbcd78d4c836aa3acf040",
+    "status": "accepted",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "Migration evidence: Python pilot to Rust port",
+    "version": 1
+   },
+   {
     "id": "DESIGN-SPRINT-1-CONC",
     "kind": "design",
     "oracle": "",
@@ -271,6 +288,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-22T09:43:28Z",
+ "updated_at": "2026-12-22T10:00:19Z",
  "ver": 1
 }
