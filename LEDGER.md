@@ -207,3 +207,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | exec section | in progress | exec_macro FAILED, file_futures FAILED, mixed-workload HANGS >2.5min (deadlock suspected) | focused debug session; if root cause is in a kit, record an incident |
 | uring-kit port (due 12-22) | queued | pin-train dry: uring-kit 0.1.5 -> 0.2.6 real port (0.x major API break) | next cargo-free window |
 | percentile-kit bump (due 12-22) | queued | 1.1.0 -> 1.2.0 minor | same window |
+
+## proceed-all round 16 (2026-12-22/23, exec section settled)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| exec section | done | sprint1-wip 1ea03e4: suite 8 passed / 2 ignored / 0 failed. Mock stage_slot no-op (Ok(0) is fatal by protocol); multiset assert; 2 ignores with precise reasons | merge wip into PR #3 branch |
+| LIFO starvation finding | recorded | inc-exec-lifo-ready-queue-starvation (75 incidents): yield-spinner monopolized executor 4.5M polls, producer never polled (Treiber stack is documented M3 design) | executor-kit owner: fairness mechanism or documented non-guarantee |
+| file-futures orphan-slot leak | recorded on ignore attr | pending FileRead drop leaks mock slot (CQE never arrives); Drop aborts on poisoned mutex | exec-ops owner debugging session |
