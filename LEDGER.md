@@ -231,3 +231,10 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 |---|---|---|---|
 | repo-lease gc | done | new gc subcommand: reaps ONLY TTL-expired leases whose holder pid is dead (pid-death alone is not a criterion: agents acquire from one-shot shells). First run reaped 18 expired leases. Wired into sys-check hourly. |
 | repo-lease managed | done | was unmanaged at ~/.local/bin; now chezmoi scripts/repo-lease + symlink + ansible loop |
+
+## proceed-all round 19 (2026-12-23, uring hold declared)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| uring-kit "drift" resolved as declared hold | done | eng 25618f0: pins_held for uring-kit + estate-engine-core. The 0.1.5/0.2.1 pins are deliberate: uring-kit 0.2.4+ requires udp_return_buffers (breaks exec-driver 0.3.0); 0.1.4+ of engine-core requires udp_* (breaks uring-kit 0.2.1). Held until coherent republish. Audit drift: 0 |
+| sprint uring section | deferred | blocked by the same coherent-republish hold; the composition has no stable substrate to compose against | resume after republish |
