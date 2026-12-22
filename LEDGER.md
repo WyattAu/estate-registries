@@ -197,3 +197,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | vet + clippy gates | done | vet exemptions regenerated (11 entries, imports.lock refresh); plane suite lint-allow headers (sec/rt/obs) per repo convention | CI CLEAN before merge |
 | lease protocol honored | done | repo-lease acquire/release on estate-integration; directory-name keying learned (clone must be named after repo) | note in skill? dir name = repo name |
 | drift after merge | expected ~2 | remaining: uring-kit (due 12-22, real port), percentile-kit (due 12-22) | pin-train next Monday handles if still due |
+
+## proceed-all round 15 (2026-12-22, sprint wip resumed durably)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| durable workspace lesson | done | /tmp clone reaped by janitor -> work moved to ~/dev/worktrees/sprint1/estate-integration (named after repo for lease keying); detached builds (setsid nohup + log) survive session restarts | use for all long builds |
+| obs-queue section | done | b0a42e1 on sprint1-wip: trait-object ctx coercion, rustls PrivateKeyDer, cert clones; observed_queue test green | merge into PR #3 branch next train |
+| exec section | in progress | exec_macro FAILED, file_futures FAILED, mixed-workload HANGS >2.5min (deadlock suspected) | focused debug session; if root cause is in a kit, record an incident |
+| uring-kit port (due 12-22) | queued | pin-train dry: uring-kit 0.1.5 -> 0.2.6 real port (0.x major API break) | next cargo-free window |
+| percentile-kit bump (due 12-22) | queued | 1.1.0 -> 1.2.0 minor | same window |
