@@ -215,3 +215,12 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | exec section | done | sprint1-wip 1ea03e4: suite 8 passed / 2 ignored / 0 failed. Mock stage_slot no-op (Ok(0) is fatal by protocol); multiset assert; 2 ignores with precise reasons | merge wip into PR #3 branch |
 | LIFO starvation finding | recorded | inc-exec-lifo-ready-queue-starvation (75 incidents): yield-spinner monopolized executor 4.5M polls, producer never polled (Treiber stack is documented M3 design) | executor-kit owner: fairness mechanism or documented non-guarantee |
 | file-futures orphan-slot leak | recorded on ignore attr | pending FileRead drop leaks mock slot (CQE never arrives); Drop aborts on poisoned mutex | exec-ops owner debugging session |
+
+## proceed-all round 17 (2026-12-23, list-2 starters)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| #40 ideas registry | done | ideas/registry.json (estate.registries.ideas): 10 entries seeded (4 candidate, 2 landed, 4 landed-v0); 100-item archive backfill declared | append new ideas via tools/mk_ideas.py |
+| #28 publish-order generator | done | eng ffa7940 scripts/publish-order.py: workspace DAG topo sort, glob-aware; verified on pipe-kit (async/handoff before mpmc) | use at next release |
+| #21+#46 velocity fields | done-v0 | gate_latency_seconds + port_train_latency_days declared (sources don't exist yet; first train begins the history) | fill from next sys-check sample + train |
+| #11 mock conformance, #12 ignore-cite, #34 strangler plan | candidate | registered in the ideas registry with status | pick up per queue |

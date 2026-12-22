@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Ideas worklist generator (round 17 #40): the estate's idea queue as
+durable state instead of chat history. Entries append here; the full
+100-item archive from the two roadmap discussions is backfilled
+incrementally (coverage.missing declares the gap).
+
+Output: ideas/registry.json (estate.data v1).
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+IDEAS = [
+    # list-2 starters (round 17)
+    dict(id="idea-velocity-consumer", title="wire velocity/report.json into the quarterly estate-review", status="landed-v0",
+         note="velocity registry exists; consumer doc is the next step"),
+    dict(id="idea-mock-protocol-conformance", title="mock-vs-trait conformance tests (stage_slot Ok(0) class)", status="landed-v0",
+         note="estate-integration 1ea03e4 fixed the mock; a generic conformance check remains"),
+    dict(id="idea-ignore-must-cite", title="every #[ignore] cites a resolvable registry id", status="candidate"),
+    dict(id="idea-port-train-latency", title="measure pin-drift-to-merged-green per train", status="landed-v0",
+         note="velocity field declared; history begins with the next train"),
+    dict(id="idea-publish-order-generator", title="workspace DAG emits publish order", status="landed",
+         note="engineering-standards scripts/publish-order.py, verified on pipe-kit"),
+    dict(id="idea-forgejo-strangler", title="Forgejo-primary migration via strangler pattern", status="candidate"),
+    dict(id="idea-ideas-registry", title="this registry: ideas as durable state", status="landed"),
+    dict(id="idea-gate-latency-budget", title="per-gate runtime budget in the lifecycle registry", status="landed-v0",
+         note="velocity field declared; measurement begins with the next sys-check sample"),
+    # declared non-starters worth keeping visible
+    dict(id="idea-ptrace-policy", title="decide ptrace_scope policy vs probe toolkit as sanctioned path", status="candidate"),
+    dict(id="idea-telemetry-lake-home", title="services01 vs hosting01 for the telemetry lake before it bifurcates", status="candidate"),
+]
+
+
+def envelope(kind, data):
+    return {"fmt": "estate.data", "ver": 1, "kind": kind,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "data": data}
+
+
+def main():
+    by_status = {}
+    for idea in IDEAS:
+        by_status[idea["status"]] = by_status.get(idea["status"], 0) + 1
+    agg = envelope("estate.registries.ideas", {
+        "generated_by": "tools/mk_ideas.py",
+        "count": len(IDEAS),
+        "by_status": dict(sorted(by_status.items())),
+        "ideas": sorted(IDEAS, key=lambda i: i["id"]),
+        "coverage": {"missing": "full 100-item archive from the two roadmap "
+                                "discussions (backfill from session logs, incrementally)"},
+    })
+    out = os.path.join(REPO, "ideas", "registry.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = out + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(agg, f, sort_keys=True, separators=(",", ":"))
+    os.replace(tmp, out)
+    print("ideas: %d entries (%s); archive backfill declared"
+          % (len(IDEAS), ", ".join(f"{k}={v}" for k, v in sorted(by_status.items()))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

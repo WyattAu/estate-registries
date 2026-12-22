@@ -82,6 +82,9 @@ def main():
         "l0_pointer_est_tokens": round(l0_bytes / 4) if l0_bytes else None,
         "graph_nodes": len(graph["data"]["repos"]) if graph else None,
         "lint_candidates_open": candidates["data"]["count"] if candidates else None,
+        # Declared v0: the measurement sources for these do not exist yet.
+        "gate_latency_seconds": None,
+        "port_train_latency_days": None,
     }
     agg = envelope("estate.registries.velocity", {
         "generated_by": "tools/mk_velocity.py",

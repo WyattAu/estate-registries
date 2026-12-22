@@ -19,6 +19,7 @@ if [[ "$MODE" == "build" ]]; then
     python3 tools/mk_cost.py
     python3 tools/mk_velocity.py
     python3 tools/mk_debt.py
+    python3 tools/mk_ideas.py
 fi
 # Documentation mechanism tests (tools/tests): offline and fast.
 python3 -m unittest discover -s tools/tests -q
