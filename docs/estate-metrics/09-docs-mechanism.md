@@ -86,6 +86,24 @@ products; edit the generator, never the output, per AGENTS.md).
 8. No em-dash in any estate Markdown (DOC-STYLE character rule), as a
    lint over the same file set.
 
+## Requirement anchors
+
+Each normative rule carries a REQ id; the cited test is the enforcement
+(checked by `tools/check_req_anchors.py`).
+
+| REQ | Rule | Oracle |
+|---|---|---|
+| REQ-DOCS-FIELDS | doc-format v1 required fields present | tools/tests/test_docs.py |
+| REQ-DOCS-UNIQUE | ids unique across the estate index | tools/tests/test_docs.py |
+| REQ-DOCS-ORACLE | accepted normative doc needs oracle or No-oracle | tools/tests/test_docs.py |
+| REQ-DOCS-CHARS | no em-dash in estate Markdown | tools/tests/test_docs.py |
+| REQ-DOCS-SUPERSEDES | supersedes is bidirectional | tools/tests/test_docs.py |
+| REQ-DOCS-RELATES | relates-to resolves to a doc or term | tools/tests/test_docs.py |
+| REQ-DOCS-INDEX | committed index equals a fresh build | tools/tests/test_docs.py |
+
+Not yet enforced: the frozen append-only rule (needs git history at lint
+time); it stays documented but anchorless until implemented.
+
 ## Update and mapping semantics
 
 When a parameter changes (a doc is superseded, a term is renamed, a

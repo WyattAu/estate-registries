@@ -73,6 +73,7 @@ class DocsMechanismTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertEqual(warnings, [])
 
+    # REQ-DOCS-FIELDS
     def test_missing_required_field(self):
         self.t.write("adr/0001.md", GOOD.replace("version: 1\n", ""))
         errors, _ = self.lint()
@@ -83,12 +84,14 @@ class DocsMechanismTest(unittest.TestCase):
         errors, _ = self.lint()
         self.assertTrue(any("does not match kind" in e for e in errors))
 
+    # REQ-DOCS-UNIQUE
     def test_duplicate_id(self):
         self.t.write("adr/0001.md", GOOD)
         self.t.write("adr/0002.md", GOOD)
         errors, _ = self.lint()
         self.assertTrue(any("already used" in e for e in errors))
 
+    # REQ-DOCS-SUPERSEDES
     def test_supersedes_requires_bidirectional_integrity(self):
         old = GOOD.replace("status: accepted", "status: superseded").replace(
             "version: 1", "version: 2")
@@ -103,11 +106,13 @@ class DocsMechanismTest(unittest.TestCase):
         errors, _ = self.lint()
         self.assertEqual(errors, [])
 
+    # REQ-DOCS-CHARS
     def test_em_dash_rejected(self):
         self.t.write("adr/0001.md", GOOD + "\nSome text \u2014 with an em-dash.\n")
         errors, _ = self.lint()
         self.assertTrue(any("em-dash" in e for e in errors))
 
+    # REQ-DOCS-ORACLE
     def test_accepted_normative_needs_oracle_or_exemption(self):
         self.t.write("adr/0001.md", GOOD.replace("oracle: tools/tests\n", ""))
         errors, _ = self.lint()
@@ -116,6 +121,7 @@ class DocsMechanismTest(unittest.TestCase):
         errors, _ = self.lint()
         self.assertEqual(errors, [])
 
+    # REQ-DOCS-RELATES
     def test_relates_to_resolves_docs_and_terms(self):
         self.t.write("adr/0001.md", GOOD.replace("version: 1", "version: 1\nrelates-to: [estate.data]"))
         errors, _ = self.lint()
@@ -138,6 +144,7 @@ class CommittedIndexTest(unittest.TestCase):
     """Golden: the committed docs/index.json equals a fresh build (data
     only; updated_at is the one nondeterministic field)."""
 
+    # REQ-DOCS-INDEX
     def test_committed_index_matches_regeneration(self):
         repo = os.path.dirname(TOOLS)
         with open(os.path.join(repo, "docs", "index.json")) as fh:
