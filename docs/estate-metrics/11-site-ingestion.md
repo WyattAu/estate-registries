@@ -83,8 +83,10 @@ Access), same publication policy as README blocks.
    unregistered one is flagged.
 3. **Status block**: the metrics renderer output on each landing page
    (reads committed snapshots until the warehouse exists).
-4. **Warehouse swap**: `directory-api` serves history; the pages read
-   the API instead of files.
+4. **Warehouse swap**: `directory-api` serves history (implemented
+   2026-12-22: `/api/estate/history?repo=X[&metric=Y]` over D1, verified
+   live); landing pages may read it dynamically instead of static
+   snapshots.
 
 ## Automation
 
