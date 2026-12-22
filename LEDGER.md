@@ -224,3 +224,10 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | #28 publish-order generator | done | eng ffa7940 scripts/publish-order.py: workspace DAG topo sort, glob-aware; verified on pipe-kit (async/handoff before mpmc) | use at next release |
 | #21+#46 velocity fields | done-v0 | gate_latency_seconds + port_train_latency_days declared (sources don't exist yet; first train begins the history) | fill from next sys-check sample + train |
 | #11 mock conformance, #12 ignore-cite, #34 strangler plan | candidate | registered in the ideas registry with status | pick up per queue |
+
+## proceed-all round 18 (2026-12-23, stale-lease janitor)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| repo-lease gc | done | new gc subcommand: reaps ONLY TTL-expired leases whose holder pid is dead (pid-death alone is not a criterion: agents acquire from one-shot shells). First run reaped 18 expired leases. Wired into sys-check hourly. |
+| repo-lease managed | done | was unmanaged at ~/.local/bin; now chezmoi scripts/repo-lease + symlink + ansible loop |
