@@ -22,6 +22,19 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope
 INCIDENTS = [
+    # 2026-12-21/22, QuestHive gates: RUSTC_WRAPPER=distcc on the workstation
+    # poisoned the shared cargo target dir twice - builds failed with
+    # "extern location for tungstenite does not exist ... /build/.../out/
+    # libtungstenite-*.rmeta" and "can't find crate" for hkdf/hmac, while the
+    # same source built green elsewhere. Rebuilding with DISTCC_DISABLE=1 (or
+    # a per-repo target shard) was clean; the artifacts were stale/missing,
+    # not the code.
+    dict(id="inc-distcc-rmeta-poison", date="2026-12-22",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="cargo check fails with missing extern rmeta / can't find crate for a dependency that is present in the lock, and the same tree builds green with distcc disabled",
+         rule="A shared cargo target dir plus a compiler wrapper (distcc) can poison incremental artifacts: on a build failure naming a MISSING rmeta for an unrelated crate, retry with DISTCC_DISABLE=1 (or cargo clean -p <crate>) before debugging code; per-repo target shards bound the blast radius.",
+         evidence=["~/dev/src/forgejo.wyattau.com/QuestHive/QuestHive/QuestHive/.githooks/pre-push",
+                   "~/.local/share/chezmoi/private_dot_config/environment.d/rust-distcc.conf"]),
     # 2026-12-21, mmo-server-challenge spans debug: three sessions were spent
     # debugging a diagnostic rig whose binary predated the fix under test.
     # The count-field fix had shipped and CI was green, but the rig's copied
