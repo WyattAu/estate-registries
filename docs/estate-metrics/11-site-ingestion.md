@@ -94,3 +94,22 @@ All four phases run in web-estate CI: a scheduled build regenerates from
 the latest committed JSON; a drift gate fails when a rendered page is
 stale versus its source index (the same `--check` contract as READMEs).
 No manual page authoring at any phase.
+
+
+## Live status (2026-12-22)
+
+Phases 1 and 2 are deployed and verified. Live pages (generated from the
+committed meta-graph and docs index):
+
+| Surface | URL |
+|---|---|
+| Estate index (all repos) | https://web-estate-directory.pages.dev/estate/ |
+| Repo landing (example) | https://web-estate-directory.pages.dev/estate/fetch-kit/ |
+| Registry docs (all) | https://web-estate-docs.pages.dev/estate/ |
+| Doc page (example) | https://web-estate-docs.pages.dev/estate/adr-0003/ |
+
+Phase 3 (status blocks on landing pages) and the warehouse-backed history
+(phase 4) are implemented in code; history is served by
+`web-estate-directory-api` `/api/estate/history`. The directory build was
+blocked by a pre-existing `@est/errcode` linkage issue, resolved by a frozen
+`bun install`.
