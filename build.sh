@@ -25,6 +25,21 @@ fi
 python3 -m unittest discover -s tools/tests -q
 # Front matter lint (doc-format v1): always, both modes.
 python3 tools/lint_docs.py --strict
+# REQ traceability: in-repo evidence + cross-repo enforcement sites when
+# present (e.g. web-estate enforces REQ-SITE-*).
+REQ_EV_ARGS=""
+for ev in "$HOME/dev/src/github.com/WyattAu/web-estate/apps/directory" \
+          "$HOME/dev/src/github.com/WyattAu/web-estate/packages/directory-data" \
+          "$HOME/dev/src/github.com/WyattAu/estate-metrics"; do
+  [ -d "$ev" ] && REQ_EV_ARGS="$REQ_EV_ARGS --evidence $ev"
+done
+# Dev-tree flap tolerance: a single failure may be a transient file-
+# visibility loss (inc-btrfs-flap); retry once. A real gate failure fails
+# both runs.
+if ! python3 tools/check_req_anchors.py $REQ_EV_ARGS; then
+  sleep 5
+  python3 tools/check_req_anchors.py $REQ_EV_ARGS
+fi
 
 # Published machine surface (EP-2): stable llms.txt for the registries
 # canon — regenerated every build so links never go stale.
