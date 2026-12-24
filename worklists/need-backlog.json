@@ -1,0 +1,2288 @@
+{
+  "fmt": "estate.data",
+  "ver": 1,
+  "kind": "estate.registries.need-worklist",
+  "updated_at": "2026-12-24T00:50:11.862656881Z",
+  "data": {
+    "generated_by": "need-radar",
+    "count": 71,
+    "items": [
+      {
+        "need_id": "need-f863185a262819ab",
+        "statement": "unconsumed crate omni-md-server",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "os-core",
+            "score": 6.68,
+            "verdict": "weak",
+            "hits": [
+              "crate",
+              "omni-md-server"
+            ]
+          },
+          {
+            "repo": "signalkit",
+            "score": 0.68,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          },
+          {
+            "repo": "WyattAu",
+            "score": 0.68,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          },
+          {
+            "repo": "skillkit",
+            "score": 0.67,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          },
+          {
+            "repo": "EvergreenShims",
+            "score": 0.67,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 1.0,
+        "frequency": 7,
+        "rank": 42.0,
+        "rationale": "best match os-core score 6.7 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-49c36a8f4c3eadb8",
+        "statement": "unconsumed crate civil-date",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "civil-date",
+            "score": 10.34,
+            "verdict": "partial",
+            "hits": [
+              "crate",
+              "civil-date"
+            ]
+          },
+          {
+            "repo": "opphub",
+            "score": 6.89,
+            "verdict": "weak",
+            "hits": [
+              "crate",
+              "civil-date"
+            ]
+          },
+          {
+            "repo": "signalkit",
+            "score": 0.68,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          },
+          {
+            "repo": "WyattAu",
+            "score": 0.68,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          },
+          {
+            "repo": "skillkit",
+            "score": 0.67,
+            "verdict": "weak",
+            "hits": [
+              "crate"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend civil-date)",
+        "leverage": 6,
+        "severity": 0.7,
+        "frequency": 1,
+        "rank": 29.0,
+        "rationale": "best match civil-date score 10.3 (partial); layer l1-crate"
+      },
+      {
+        "need_id": "need-73c95ed963e7402a",
+        "statement": "every #[ignore] cites a resolvable registry id",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "metrics-kit",
+            "score": 8.83,
+            "verdict": "partial",
+            "hits": [
+              "ignore",
+              "registry"
+            ]
+          },
+          {
+            "repo": "outbox-kit",
+            "score": 8.48,
+            "verdict": "partial",
+            "hits": [
+              "ignore",
+              "registry",
+              "id"
+            ]
+          },
+          {
+            "repo": "typed-id",
+            "score": 7.24,
+            "verdict": "weak",
+            "hits": [
+              "ignore",
+              "id"
+            ]
+          },
+          {
+            "repo": "need-radar",
+            "score": 7.0,
+            "verdict": "weak",
+            "hits": [
+              "cite",
+              "registry"
+            ]
+          },
+          {
+            "repo": "spec-standards",
+            "score": 6.96,
+            "verdict": "weak",
+            "hits": [
+              "cite",
+              "registry"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend metrics-kit)",
+        "leverage": 5,
+        "severity": 0.6,
+        "frequency": 1,
+        "rank": 24.5,
+        "rationale": "best match metrics-kit score 8.8 (partial); layer l1-crate"
+      },
+      {
+        "need_id": "need-0ffe63a71e360108",
+        "statement": "local GPU for model inference",
+        "layer": "hardware",
+        "candidates": [
+          {
+            "repo": "hydrated-site",
+            "score": 10.7,
+            "verdict": "partial",
+            "hits": [
+              "gpu",
+              "model",
+              "inference"
+            ]
+          },
+          {
+            "repo": "need-radar",
+            "score": 9.5,
+            "verdict": "partial",
+            "hits": [
+              "local",
+              "gpu",
+              "model"
+            ]
+          },
+          {
+            "repo": "fresco-xbuild",
+            "score": 6.54,
+            "verdict": "weak",
+            "hits": [
+              "gpu",
+              "model"
+            ]
+          },
+          {
+            "repo": "fresco",
+            "score": 6.54,
+            "verdict": "weak",
+            "hits": [
+              "gpu",
+              "model"
+            ]
+          },
+          {
+            "repo": "provider-relay",
+            "score": 5.75,
+            "verdict": "weak",
+            "hits": [
+              "model",
+              "inference"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": true,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": {
+          "required": true,
+          "fits": true,
+          "host": "workstation",
+          "shortfall": [],
+          "suggestion": "fits on workstation (dev machine, inter-zone router); no physical extension needed; gpu present (6GB VRAM) but requirement unspecified, verify"
+        },
+        "route": "fits on workstation (dev machine, inter-zone router); no physical extension needed; gpu present (6GB VRAM) but requirement unspecified, verify",
+        "leverage": 0,
+        "severity": 0.9,
+        "frequency": 1,
+        "rank": 20.0,
+        "rationale": "best match hydrated-site score 10.7 (partial); layer hardware; physical: fits on workstation"
+      },
+      {
+        "need_id": "need-a993d7c4c48b8701",
+        "statement": "Local GPU capacity with enough VRAM for 70B-class quantized LLM inference (approx 40GB VRAM)",
+        "layer": "hardware",
+        "candidates": [
+          {
+            "repo": "hydrated-site",
+            "score": 37.24,
+            "verdict": "covered",
+            "hits": [
+              "gpu",
+              "llm",
+              "inference"
+            ]
+          },
+          {
+            "repo": "need-radar",
+            "score": 32.56,
+            "verdict": "covered",
+            "hits": [
+              "local",
+              "gpu",
+              "capacity",
+              "llm"
+            ]
+          },
+          {
+            "repo": "provider-relay",
+            "score": 21.3,
+            "verdict": "covered",
+            "hits": [
+              "llm",
+              "inference"
+            ]
+          },
+          {
+            "repo": "fresco-xbuild",
+            "score": 17.45,
+            "verdict": "covered",
+            "hits": [
+              "gpu"
+            ]
+          },
+          {
+            "repo": "fresco",
+            "score": 17.44,
+            "verdict": "covered",
+            "hits": [
+              "gpu"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": true,
+          "vram_gb": 40,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": {
+          "required": true,
+          "fits": false,
+          "host": null,
+          "shortfall": [
+            "workstation: vram 6<40"
+          ],
+          "suggestion": "extend physical layer (workstation: vram 6<40) or rent via ito-compute"
+        },
+        "route": "extend physical layer (workstation: vram 6<40) or rent via ito-compute",
+        "leverage": 0,
+        "severity": 0.85,
+        "frequency": 1,
+        "rank": 18.5,
+        "rationale": "best match hydrated-site score 37.2 (covered); layer hardware; physical: workstation: vram 6<40"
+      },
+      {
+        "need_id": "need-86917aa03abe785e",
+        "statement": "inc-accessctl-cargo-target-abs-path",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "streamformer-mcp",
+            "score": 9.46,
+            "verdict": "partial",
+            "hits": [
+              "cargo_target_dir"
+            ]
+          },
+          {
+            "repo": "rt-kit",
+            "score": 7.95,
+            "verdict": "weak",
+            "hits": [
+              "cargo_target_dir"
+            ]
+          },
+          {
+            "repo": "cryptkit",
+            "score": 7.82,
+            "verdict": "weak",
+            "hits": [
+              "cargo_target_dir"
+            ]
+          },
+          {
+            "repo": "obs-kit",
+            "score": 7.4,
+            "verdict": "weak",
+            "hits": [
+              "cargo_target_dir"
+            ]
+          },
+          {
+            "repo": "tokenkit",
+            "score": 6.47,
+            "verdict": "weak",
+            "hits": [
+              "cargo_target_dir"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend streamformer-mcp)",
+        "leverage": 0,
+        "severity": 0.45,
+        "frequency": 2,
+        "rank": 15.5,
+        "rationale": "best match streamformer-mcp score 9.5 (partial); layer l1-crate"
+      },
+      {
+        "need_id": "need-53cc0ea4045b7ae1",
+        "statement": "mcp server security",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "mcp-fleet-doctor",
+            "score": 9.05,
+            "verdict": "partial",
+            "hits": [
+              "mcp",
+              "server",
+              "security"
+            ]
+          },
+          {
+            "repo": "standards-mcp",
+            "score": 7.92,
+            "verdict": "weak",
+            "hits": [
+              "mcp",
+              "server"
+            ]
+          },
+          {
+            "repo": "memory-kit",
+            "score": 7.88,
+            "verdict": "weak",
+            "hits": [
+              "mcp",
+              "server"
+            ]
+          },
+          {
+            "repo": "duckduckgo-kit",
+            "score": 7.79,
+            "verdict": "weak",
+            "hits": [
+              "mcp",
+              "server"
+            ]
+          },
+          {
+            "repo": "detonate-mcp",
+            "score": 7.75,
+            "verdict": "weak",
+            "hits": [
+              "mcp",
+              "server"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend mcp-fleet-doctor)",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 14.0,
+        "rationale": "best match mcp-fleet-doctor score 9.1 (partial); layer l1-crate"
+      },
+      {
+        "need_id": "need-078d9d70cfa250e9",
+        "statement": "terminal coding agent",
+        "layer": "mcp-tool",
+        "candidates": [
+          {
+            "repo": "clawdius-driver",
+            "score": 7.95,
+            "verdict": "weak",
+            "hits": [
+              "terminal",
+              "coding",
+              "agent"
+            ]
+          },
+          {
+            "repo": "clawdius-maint",
+            "score": 7.95,
+            "verdict": "weak",
+            "hits": [
+              "terminal",
+              "coding",
+              "agent"
+            ]
+          },
+          {
+            "repo": "clawdius",
+            "score": 7.95,
+            "verdict": "weak",
+            "hits": [
+              "terminal",
+              "coding",
+              "agent"
+            ]
+          },
+          {
+            "repo": "dissect",
+            "score": 7.17,
+            "verdict": "weak",
+            "hits": [
+              "coding",
+              "agent"
+            ]
+          },
+          {
+            "repo": "ai-memory",
+            "score": 6.77,
+            "verdict": "weak",
+            "hits": [
+              "coding",
+              "agent"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "estate-mcp-authoring → new MCP tool",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 13.0,
+        "rationale": "best match clawdius-driver score 8.0 (weak); layer mcp-tool"
+      },
+      {
+        "need_id": "need-6a7f1a026f9476f4",
+        "statement": "browser automation agent",
+        "layer": "mcp-tool",
+        "candidates": [
+          {
+            "repo": "outrider",
+            "score": 7.74,
+            "verdict": "weak",
+            "hits": [
+              "browser",
+              "agent"
+            ]
+          },
+          {
+            "repo": "ironclaw",
+            "score": 7.19,
+            "verdict": "weak",
+            "hits": [
+              "browser",
+              "automation",
+              "agent"
+            ]
+          },
+          {
+            "repo": "hosting-dashboard",
+            "score": 6.89,
+            "verdict": "weak",
+            "hits": [
+              "browser",
+              "agent"
+            ]
+          },
+          {
+            "repo": "impeccable",
+            "score": 6.37,
+            "verdict": "weak",
+            "hits": [
+              "browser",
+              "agent"
+            ]
+          },
+          {
+            "repo": "clawdius-driver",
+            "score": 5.42,
+            "verdict": "weak",
+            "hits": [
+              "browser",
+              "automation",
+              "agent"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "estate-mcp-authoring → new MCP tool",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 13.0,
+        "rationale": "best match outrider score 7.7 (weak); layer mcp-tool"
+      },
+      {
+        "need_id": "need-7ccf4a12c31e9c3d",
+        "statement": "security scanner agent",
+        "layer": "mcp-tool",
+        "candidates": [
+          {
+            "repo": "chisel-platform",
+            "score": 7.0,
+            "verdict": "weak",
+            "hits": [
+              "scanner",
+              "agent"
+            ]
+          },
+          {
+            "repo": "mcp-fleet-doctor",
+            "score": 6.59,
+            "verdict": "weak",
+            "hits": [
+              "security",
+              "scanner",
+              "agent"
+            ]
+          },
+          {
+            "repo": "kiln-metrics",
+            "score": 6.46,
+            "verdict": "weak",
+            "hits": [
+              "security",
+              "scanner"
+            ]
+          },
+          {
+            "repo": "competitive-intel",
+            "score": 5.6,
+            "verdict": "weak",
+            "hits": [
+              "security",
+              "agent"
+            ]
+          },
+          {
+            "repo": "CivitForge",
+            "score": 5.54,
+            "verdict": "weak",
+            "hits": [
+              "security",
+              "scanner",
+              "agent"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "estate-mcp-authoring → new MCP tool",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 13.0,
+        "rationale": "best match chisel-platform score 7.0 (weak); layer mcp-tool"
+      },
+      {
+        "need_id": "need-c34ce7fa35e15dcf",
+        "statement": "llm evaluation",
+        "layer": "hardware",
+        "candidates": [
+          {
+            "repo": "policy-kit",
+            "score": 6.81,
+            "verdict": "weak",
+            "hits": [
+              "evaluation"
+            ]
+          },
+          {
+            "repo": "flagsd",
+            "score": 6.33,
+            "verdict": "weak",
+            "hits": [
+              "evaluation"
+            ]
+          },
+          {
+            "repo": "sieve-kit",
+            "score": 6.09,
+            "verdict": "weak",
+            "hits": [
+              "evaluation"
+            ]
+          },
+          {
+            "repo": "sheet-engine",
+            "score": 5.57,
+            "verdict": "weak",
+            "hits": [
+              "evaluation"
+            ]
+          },
+          {
+            "repo": "sheet-core",
+            "score": 5.21,
+            "verdict": "weak",
+            "hits": [
+              "evaluation"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": true,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": {
+          "required": true,
+          "fits": true,
+          "host": "workstation",
+          "shortfall": [],
+          "suggestion": "fits on workstation (dev machine, inter-zone router); no physical extension needed; gpu present (6GB VRAM) but requirement unspecified, verify"
+        },
+        "route": "fits on workstation (dev machine, inter-zone router); no physical extension needed; gpu present (6GB VRAM) but requirement unspecified, verify",
+        "leverage": 3,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 12.5,
+        "rationale": "best match policy-kit score 6.8 (weak); layer hardware; physical: fits on workstation"
+      },
+      {
+        "need_id": "need-f7b737d3a9287b6d",
+        "statement": "inc-cargo-target-real-dir-regression",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "tape-kit",
+            "score": 9.05,
+            "verdict": "partial",
+            "hits": [
+              "fast"
+            ]
+          },
+          {
+            "repo": "model-router",
+            "score": 8.62,
+            "verdict": "partial",
+            "hits": [
+              "fast"
+            ]
+          },
+          {
+            "repo": "tantivy-ext",
+            "score": 8.19,
+            "verdict": "partial",
+            "hits": [
+              "fast"
+            ]
+          },
+          {
+            "repo": "reggap",
+            "score": 8.11,
+            "verdict": "partial",
+            "hits": [
+              "fast"
+            ]
+          },
+          {
+            "repo": "hash-kit",
+            "score": 7.19,
+            "verdict": "weak",
+            "hits": [
+              "fast"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend tape-kit)",
+        "leverage": 1,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 12.5,
+        "rationale": "best match tape-kit score 9.1 (partial); layer l1-crate"
+      },
+      {
+        "need_id": "need-79f4af927c42c973",
+        "statement": "Forgejo-primary migration via strangler pattern",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "pattern-standards",
+            "score": 8.97,
+            "verdict": "partial",
+            "hits": [
+              "strangler",
+              "pattern"
+            ]
+          },
+          {
+            "repo": "quest-hive-app",
+            "score": 6.35,
+            "verdict": "weak",
+            "hits": [
+              "migration",
+              "pattern"
+            ]
+          },
+          {
+            "repo": "morph",
+            "score": 5.93,
+            "verdict": "weak",
+            "hits": [
+              "migration",
+              "pattern"
+            ]
+          },
+          {
+            "repo": "peptide-web",
+            "score": 4.81,
+            "verdict": "weak",
+            "hits": [
+              "migration"
+            ]
+          },
+          {
+            "repo": "healthkit",
+            "score": 4.39,
+            "verdict": "weak",
+            "hits": [
+              "migration",
+              "pattern"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.6,
+        "frequency": 1,
+        "rank": 12.0,
+        "rationale": "best match pattern-standards score 9.0 (partial); layer code-new"
+      },
+      {
+        "need_id": "need-e80fb737ba55d44c",
+        "statement": "decide ptrace_scope policy vs probe toolkit as sanctioned path",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "detonate-mcp",
+            "score": 9.79,
+            "verdict": "partial",
+            "hits": [
+              "probe",
+              "toolkit",
+              "path"
+            ]
+          },
+          {
+            "repo": "siegekit",
+            "score": 9.27,
+            "verdict": "partial",
+            "hits": [
+              "probe",
+              "toolkit",
+              "path"
+            ]
+          },
+          {
+            "repo": "audiobook-core",
+            "score": 8.96,
+            "verdict": "partial",
+            "hits": [
+              "decide",
+              "probe",
+              "path"
+            ]
+          },
+          {
+            "repo": "breaker",
+            "score": 8.58,
+            "verdict": "partial",
+            "hits": [
+              "policy",
+              "probe",
+              "path"
+            ]
+          },
+          {
+            "repo": "theme-egui",
+            "score": 7.73,
+            "verdict": "weak",
+            "hits": [
+              "vs",
+              "toolkit"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.6,
+        "frequency": 1,
+        "rank": 12.0,
+        "rationale": "best match detonate-mcp score 9.8 (partial); layer code-new"
+      },
+      {
+        "need_id": "need-048f3e2a590c677e",
+        "statement": "2026-11-23-competitor-comparison",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 10.5,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-eb1bd5f1e85b6d1a",
+        "statement": "latest-nl-da",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "market-intel",
+            "score": 6.26,
+            "verdict": "weak",
+            "hits": [
+              "latest-nl-da"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 10.5,
+        "rationale": "best match market-intel score 6.3 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-5aa88ee8e9a04e5f",
+        "statement": "fleet orchestration",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "need-radar",
+            "score": 6.26,
+            "verdict": "weak",
+            "hits": [
+              "fleet"
+            ]
+          },
+          {
+            "repo": "publish-kit",
+            "score": 6.02,
+            "verdict": "weak",
+            "hits": [
+              "orchestration"
+            ]
+          },
+          {
+            "repo": "mcp-fleet-doctor",
+            "score": 5.85,
+            "verdict": "weak",
+            "hits": [
+              "fleet"
+            ]
+          },
+          {
+            "repo": "fleet-kit",
+            "score": 5.57,
+            "verdict": "weak",
+            "hits": [
+              "fleet"
+            ]
+          },
+          {
+            "repo": "mdm-fleet",
+            "score": 5.2,
+            "verdict": "weak",
+            "hits": [
+              "fleet"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 9.0,
+        "rationale": "best match need-radar score 6.3 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-651e636db1e1f4ed",
+        "statement": "rust code search",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "leptos-map-search",
+            "score": 6.79,
+            "verdict": "weak",
+            "hits": [
+              "rust",
+              "code",
+              "search"
+            ]
+          },
+          {
+            "repo": "github-kit",
+            "score": 6.47,
+            "verdict": "weak",
+            "hits": [
+              "rust",
+              "code",
+              "search"
+            ]
+          },
+          {
+            "repo": "starlight-sites",
+            "score": 6.3,
+            "verdict": "weak",
+            "hits": [
+              "rust",
+              "code",
+              "search"
+            ]
+          },
+          {
+            "repo": "web-estate",
+            "score": 5.73,
+            "verdict": "weak",
+            "hits": [
+              "rust",
+              "code",
+              "search"
+            ]
+          },
+          {
+            "repo": "docs-core",
+            "score": 5.61,
+            "verdict": "weak",
+            "hits": [
+              "rust",
+              "code",
+              "search"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.5,
+        "frequency": 1,
+        "rank": 9.0,
+        "rationale": "best match leptos-map-search score 6.8 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-06c6e0fa8a720f08",
+        "statement": "inc-forgejo-repo-archive-pool-full",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-07d09293b7c69698",
+        "statement": "inc-rustfmt-edition-mismatch",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-150c91ae187637e9",
+        "statement": "inc-span-double-listing-sid-recycle",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-17071c743ea3e18f",
+        "statement": "inc-shared-checkout-commit-race",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-1783b2b507babe07",
+        "statement": "inc-node24-enotconn-kit-runners",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-1f9355c4faf0fd70",
+        "statement": "inc-ghidramcp-packaging-drift",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-231979fb4e063691",
+        "statement": "inc-wildcard-extract-into-repo",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-241c6e1e0fa2529d",
+        "statement": "inc-bare-cargo-fmt-workspace-sweep",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-3055fcc37c715b2e",
+        "statement": "inc-mass-sigstop-desktop-freeze",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-35062dfd746e96aa",
+        "statement": "inc-vacuous-bench-gate",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-3837154c04f6497e",
+        "statement": "inc-gpu-brush-double-premultiply",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-401d675c267b78b7",
+        "statement": "inc-exec-lifo-ready-queue-starvation",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-414583f311a07713",
+        "statement": "inc-forgejo-origin-outage-recurrence",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-440dd7b4beec7811",
+        "statement": "inc-ghidra-version-casing",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-50de390b09397de7",
+        "statement": "inc-mixed-crypto-providers-shadow-libcrypto",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-5f2c523bd285efe6",
+        "statement": "inc-cost-ledger-in-tmp",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-60470c6afd2b7574",
+        "statement": "inc-wasi-temp-dir-panic",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-6dc450b60247eae5",
+        "statement": "inc-selfhosted-runner-env-gaps",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-7274f545c0fa171f",
+        "statement": "inc-vzdump-auto-snapshot-pins",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-7555d428323bc957",
+        "statement": "inc-toml-tables-swallow-scalars",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-767468c82ed6889d",
+        "statement": "inc-gh-keyring-active-account-flip",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-7c1f32c030d99aca",
+        "statement": "inc-positional-panel-slot-mapping",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-7d93e337c3ccbef6",
+        "statement": "inc-sys-save-bypass",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "cachyos_sys_dotfiles",
+            "score": 6.74,
+            "verdict": "weak",
+            "hits": [
+              "sys-save"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match cachyos_sys_dotfiles score 6.7 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-7fb452678d5171a4",
+        "statement": "inc-r2mcp-flag-docs-drift",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-88302387cafc8e20",
+        "statement": "inc-quinn-2992-agent-authored-pr-rejected",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-8982ed18051d3b9a",
+        "statement": "inc-diagnostic-stale-binary",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-90abfa9f78e1c05b",
+        "statement": "inc-gh-fork-pr-routing",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-9505afb51b761529",
+        "statement": "inc-nas-docker-layer-store-deletion",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-95d184f36acb9fda",
+        "statement": "inc-calibration-cache-disk-fill",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-976507f604013def",
+        "statement": "inc-cmp-empty-files-identical",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-9db0b9780efe65c9",
+        "statement": "inc-openssl4-breaks-openssl-sys",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-abbc935fe3f4ad92",
+        "statement": "inc-yaml-colon-plain-scalar",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-b72de6a0bd4f2ace",
+        "statement": "inc-gh-api-rate-limit-role-failure",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-b999133fd8f56a61",
+        "statement": "inc-docker-netns-dns-dead-veth",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-bc2800d0a6bb36b0",
+        "statement": "inc-setsid-relative-cd",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-c1e69b96524b6eb2",
+        "statement": "inc-pipe-masks-exit-code",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-c32705363d76680e",
+        "statement": "inc-writeall-double-submit",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-c6e4afb8202854d1",
+        "statement": "inc-pool-hdd-full-ci-outage",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-ca56f326d54c3ba8",
+        "statement": "inc-loom-model-mirrors-implementation-livelock",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-ce41af7a15413fa6",
+        "statement": "inc-zone-move-ip-purge-incomplete",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-d79923d61b858f66",
+        "statement": "inc-shared-target-reap-kills-detached-job",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-d9d6d5d349657ce8",
+        "statement": "inc-token-layout-mismatch",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-da64dd59b3d51815",
+        "statement": "inc-manifest-parallel-registration-collision",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "fleet-kit",
+            "score": 7.47,
+            "verdict": "weak",
+            "hits": [
+              "inc-manifest-parallel-registration-collision"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match fleet-kit score 7.5 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-e0ade5723ce33c11",
+        "statement": "inc-observability-stub-ships",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-e570d77c43320608",
+        "statement": "inc-public-tunnel-double-backend",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-ee270677e78a285c",
+        "statement": "inc-wasm-bindgen-schema-mismatch",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-f67dacd3535b2d78",
+        "statement": "inc-semver-baseline-ecosystem-rot",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-f68ec339fe5036cc",
+        "statement": "inc-uring-kit-engine-core-drift",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "publish-kit",
+            "score": 7.89,
+            "verdict": "weak",
+            "hits": [
+              "inc-uring-kit-engine-core-drift"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match publish-kit score 7.9 (weak); layer code-new"
+      },
+      {
+        "need_id": "need-faa02d4e6250b4d9",
+        "statement": "inc-git-dep-lock-drift",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-fd21ce6ebcc00ae2",
+        "statement": "inc-docker-ghost-endpoint-nas",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-fef603388461c7c3",
+        "statement": "inc-kit-tag-predates-inputs",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-ff3ef5a66ac21b44",
+        "statement": "inc-btrfs-invisible-windows",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      },
+      {
+        "need_id": "need-ffe49c4062cab913",
+        "statement": "inc-damage-merge-touching-rects",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 6.0,
+        "rationale": "best match no estate match; layer code-new"
+      }
+    ]
+  }
+}
