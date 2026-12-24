@@ -88,8 +88,7 @@ def main(argv):
             doc_paths.append(a)
     if not doc_paths:
         doc_paths = DEFAULT_DOCS
-    if not evidence_paths:
-        evidence_paths = list(DEFAULT_EVIDENCE)
+    evidence_paths = list(DEFAULT_EVIDENCE) + evidence_paths
 
     docs = scan_req_ids(walk_files(root, doc_paths), root)
     evidence = scan_req_ids(walk_files(root, evidence_paths), root)
