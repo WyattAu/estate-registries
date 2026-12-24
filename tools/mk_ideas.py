@@ -28,6 +28,18 @@ IDEAS = [
     dict(id="idea-ideas-registry", title="this registry: ideas as durable state", status="landed"),
     dict(id="idea-gate-latency-budget", title="per-gate runtime budget in the lifecycle registry", status="landed-v0",
          note="velocity field declared; measurement begins with the next sys-check sample"),
+    # monetization pipeline (need-radar/notes/monetization-pipeline/DESIGN.md)
+    dict(id="idea-monetization-pipeline", title="umbrella: demand→diagnosis→fix pipeline with stage-gated revenue", status="candidate",
+         note="design doc at need-radar/notes/monetization-pipeline/DESIGN.md"),
+    dict(id="idea-demand-feed-pack", title="external demand-feed pack: reggap/trendkit/opphub/policylens digests into intel/", status="candidate",
+         note="digest writers normalize source outputs into one-signal-per-file intel/*.md; need-radar intel_globs consumes unchanged"),
+    dict(id="idea-opportunity-scorer", title="rank by evidence × time-to-money × risk on top of coverage cost", status="candidate",
+         note="extends [rank] in need-radar; eval_top5 ≥ 0.7 gate must hold"),
+    dict(id="idea-revenue-tagging", title="product dimension in double-entry postings; weekly what-paid report feeding radar multipliers", status="candidate"),
+    dict(id="idea-x402-endpoint-wrapper", title="x402 per-call paid endpoints for S1 digests/audits on Base, settling into the estate ledger", status="candidate",
+         note="spec at need-radar/notes/monetization-pipeline/x402-wrapper.md; the one new surface"),
+    dict(id="idea-company-problem-miner", title="company-problem miner: job postings, complaint threads, policy defects → need-radar digests", status="candidate",
+         note="spec at need-radar/notes/monetization-pipeline/problem-miner.md; reuses opphub/contact-miner machinery"),
     # declared non-starters worth keeping visible
     dict(id="idea-ptrace-policy", title="decide ptrace_scope policy vs probe toolkit as sanctioned path", status="candidate"),
     dict(id="idea-telemetry-lake-home", title="services01 vs hosting01 for the telemetry lake before it bifurcates", status="candidate"),
