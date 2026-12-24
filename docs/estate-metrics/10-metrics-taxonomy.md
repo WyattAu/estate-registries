@@ -155,6 +155,8 @@ fields (readme.toml purpose, ADR text) and are never rendered as data.
 
 ## Consumer rule
 
-Every metric above must name its consumer before a collector is written.
-The default consumers are: the README block (display), a gate threshold
-(regression), or a site view (analysis). A metric with none is dropped.
+REQ-METRICS-CONSUMER: every metric above must name its consumer before a
+collector is written. The default consumers are: the README block
+(display), a gate threshold (regression), or a site view (analysis). A
+metric with none is dropped. Enforced in review; the collector
+anti-patterns list in 03-collectors is the checklist.

@@ -215,7 +215,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "6545547ec77367d811921772f576b419a85641ccad3d7b07257e84a81232176f",
+    "sha256": "2fae4ce0e1ea8d2524da0ba5edc8ec92f00566b65cc463c2eab1205ba2e3fdc3",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -231,7 +231,7 @@
     "relates_to": [
      "ADR-0003"
     ],
-    "sha256": "9d5b2eee0c0e2a9ab3f60d2b450257b9d024368dbe35511ada812001529a63e1",
+    "sha256": "cb169ea408e014518c49e62dd037a958e0145862b709b91928f6ff41018fc2f9",
     "status": "proposed",
     "superseded_by": "",
     "supersedes": [],
@@ -288,6 +288,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-23T03:42:48Z",
+ "updated_at": "2026-12-23T03:46:06Z",
  "ver": 1
 }

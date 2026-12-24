@@ -95,6 +95,13 @@ the latest committed JSON; a drift gate fails when a rendered page is
 stale versus its source index (the same `--check` contract as READMEs).
 No manual page authoring at any phase.
 
+REQ-SITE-SYNC: the committed snapshots (meta-graph, docs index, pilot
+metrics) must equal the canon sources; enforced by
+`packages/directory-data/scripts/sync-estate.mjs --check`, wired into
+the web-estate build. REQ-SITE-SPARK: landing pages render trend
+sparklines from the warehouse history API at build time
+(`src/lib/history.ts`, verified on fetch-kit's page).
+
 
 ## Live status (2026-12-22)
 
