@@ -2,7 +2,7 @@
   "fmt": "estate.data",
   "ver": 1,
   "kind": "estate.registries.need-worklist",
-  "updated_at": "2026-12-24T00:50:11.862656881Z",
+  "updated_at": "2026-12-24T00:54:30.435121809Z",
   "data": {
     "generated_by": "need-radar",
     "count": 71,
@@ -169,7 +169,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 7.0,
+            "score": 6.99,
             "verdict": "weak",
             "hits": [
               "cite",
@@ -219,7 +219,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 9.5,
+            "score": 9.49,
             "verdict": "partial",
             "hits": [
               "local",
@@ -294,7 +294,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 32.56,
+            "score": 32.53,
             "verdict": "covered",
             "hits": [
               "local",
