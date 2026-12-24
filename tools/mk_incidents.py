@@ -627,6 +627,19 @@ INCIDENTS = [
          evidence=["~/dev/src/github.com/WyattAu/contribution-standards/CONTRIBUTION-CORE.md",
                    "~/dev/src/github.com/WyattAu/contribution-standards/docs/adr/0001-founding-incident-quinn-2992-agent-authored-pr-rejected.md",
                    "~/dev/src/github.com/WyattAu/contribution-standards/docs/UPSTREAM-LEDGER.md"]),
+    # 2026-12-24, services01 (VM 165 on hosting01): traefik hit its
+    # container memcg cap under hosting01 memory contention (3 parallel
+    # kit-rust cargo builds on the same physical host) — kernel OOM
+    # killed traefik at 05:53:47 UTC and a mass stop followed (~05:56):
+    # all user docker networks stale + 76 containers exited
+    # estate-wide. Recovery: per-stack `docker compose up -d` restored
+    # 63 containers; forgejo needed external networks (data_net,
+    # backend_net) recreated by hand first.
+    dict(id="inc-services01-oom-mass-stop", date="2026-12-24",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="all services01 containers exit within minutes of each other; kernel log shows Memory cgroup out of memory killing the edge proxy (traefik) inside its container memcg; tini FATAL forwarding-signal errors across containers",
+         rule="Memory-cgroup OOM in one container under host memory contention must not cascade: size edge-proxy memcg caps with headroom, stagger heavy CI builds on hosts that also run VMs, keep per-stack compose files so one pass of `docker compose up -d` restores the whole host (63 containers restored this way), and recreate external docker networks before compose (forgejo needed data_net/backend_net by hand).",
+         evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/ops/hosting/incidents/2026-12-24-services01-oom-mass-stop.md"]),
 ]
 
 RECORD_TMPL = """---

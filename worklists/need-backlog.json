@@ -2,11 +2,144 @@
   "fmt": "estate.data",
   "ver": 1,
   "kind": "estate.registries.need-worklist",
-  "updated_at": "2026-12-24T00:54:30.435121809Z",
+  "updated_at": "2026-12-24T14:47:01.559870963Z",
   "data": {
     "generated_by": "need-radar",
-    "count": 71,
+    "count": 73,
     "items": [
+      {
+        "need_id": "need-ac18416963b31467",
+        "statement": "Grafana Labs — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "kiln-metrics",
+            "score": 9.63,
+            "verdict": "partial",
+            "hits": [
+              "lab",
+              "manual"
+            ]
+          },
+          {
+            "repo": "observability-assets",
+            "score": 7.08,
+            "verdict": "weak",
+            "hits": [
+              "grafana"
+            ]
+          },
+          {
+            "repo": "otelkit",
+            "score": 7.04,
+            "verdict": "weak",
+            "hits": [
+              "grafana",
+              "manual"
+            ]
+          },
+          {
+            "repo": "SimpleInfrastructureStack",
+            "score": 6.95,
+            "verdict": "weak",
+            "hits": [
+              "grafana",
+              "manual"
+            ]
+          },
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 1.0,
+        "frequency": 15,
+        "rank": 24.48,
+        "rationale": "best match kiln-metrics score 9.6 (partial); layer code-new",
+        "evidence": 0.6,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-13bc23de5d35b4ac",
+        "statement": "Formalized day-rate domestic cleaning micro-enterprises (diarista pattern)",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "vat-return",
+            "score": 8.06,
+            "verdict": "partial",
+            "hits": [
+              "domestic"
+            ]
+          },
+          {
+            "repo": "accounting-spec",
+            "score": 6.48,
+            "verdict": "weak",
+            "hits": [
+              "formalized"
+            ]
+          },
+          {
+            "repo": "sec-kit",
+            "score": 5.01,
+            "verdict": "weak",
+            "hits": [
+              "formalized"
+            ]
+          },
+          {
+            "repo": "pgrust-fork",
+            "score": 4.28,
+            "verdict": "weak",
+            "hits": [
+              "cleaning"
+            ]
+          },
+          {
+            "repo": "pgrust",
+            "score": 4.28,
+            "verdict": "weak",
+            "hits": [
+              "cleaning"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend vat-return)",
+        "leverage": 3,
+        "severity": 0.8,
+        "frequency": 6,
+        "rank": 13.39,
+        "rationale": "best match vat-return score 8.1 (partial); layer l1-crate",
+        "evidence": 0.7,
+        "time_to_money": 0.9,
+        "risk": 0.5
+      },
       {
         "need_id": "need-f863185a262819ab",
         "statement": "unconsumed crate omni-md-server",
@@ -14,7 +147,7 @@
         "candidates": [
           {
             "repo": "os-core",
-            "score": 6.68,
+            "score": 6.71,
             "verdict": "weak",
             "hits": [
               "crate",
@@ -23,7 +156,7 @@
           },
           {
             "repo": "signalkit",
-            "score": 0.68,
+            "score": 0.69,
             "verdict": "weak",
             "hits": [
               "crate"
@@ -31,7 +164,7 @@
           },
           {
             "repo": "WyattAu",
-            "score": 0.68,
+            "score": 0.69,
             "verdict": "weak",
             "hits": [
               "crate"
@@ -39,7 +172,7 @@
           },
           {
             "repo": "skillkit",
-            "score": 0.67,
+            "score": 0.68,
             "verdict": "weak",
             "hits": [
               "crate"
@@ -67,51 +200,56 @@
         "leverage": 0,
         "severity": 1.0,
         "frequency": 7,
-        "rank": 42.0,
-        "rationale": "best match os-core score 6.7 (weak); layer code-new"
+        "rank": 8.4,
+        "rationale": "best match os-core score 6.7 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
-        "need_id": "need-49c36a8f4c3eadb8",
-        "statement": "unconsumed crate civil-date",
+        "need_id": "need-05dc59f3b24ab47c",
+        "statement": "unconsumed crate atomic-write-kit",
         "layer": "l1-crate",
         "candidates": [
           {
-            "repo": "civil-date",
-            "score": 10.34,
+            "repo": "atomic-write-kit",
+            "score": 8.84,
             "verdict": "partial",
             "hits": [
               "crate",
-              "civil-date"
+              "atomic-write-kit"
+            ]
+          },
+          {
+            "repo": "alloc-suite",
+            "score": 6.72,
+            "verdict": "weak",
+            "hits": [
+              "crate",
+              "atomic-write-kit"
+            ]
+          },
+          {
+            "repo": "estate-data-kit",
+            "score": 6.39,
+            "verdict": "weak",
+            "hits": [
+              "crate",
+              "atomic-write-kit"
             ]
           },
           {
             "repo": "opphub",
-            "score": 6.89,
+            "score": 6.2,
             "verdict": "weak",
             "hits": [
               "crate",
-              "civil-date"
+              "atomic-write-kit"
             ]
           },
           {
             "repo": "signalkit",
-            "score": 0.68,
-            "verdict": "weak",
-            "hits": [
-              "crate"
-            ]
-          },
-          {
-            "repo": "WyattAu",
-            "score": 0.68,
-            "verdict": "weak",
-            "hits": [
-              "crate"
-            ]
-          },
-          {
-            "repo": "skillkit",
-            "score": 0.67,
+            "score": 0.69,
             "verdict": "weak",
             "hits": [
               "crate"
@@ -127,12 +265,15 @@
           "notes": []
         },
         "physical": null,
-        "route": "blueprint → orch-add-feature (extend civil-date)",
+        "route": "blueprint → orch-add-feature (extend atomic-write-kit)",
         "leverage": 6,
-        "severity": 0.7,
-        "frequency": 1,
-        "rank": 29.0,
-        "rationale": "best match civil-date score 10.3 (partial); layer l1-crate"
+        "severity": 0.7999999999999999,
+        "frequency": 3,
+        "rank": 7.6,
+        "rationale": "best match atomic-write-kit score 8.8 (partial); layer l1-crate",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-73c95ed963e7402a",
@@ -141,7 +282,7 @@
         "candidates": [
           {
             "repo": "metrics-kit",
-            "score": 8.83,
+            "score": 8.86,
             "verdict": "partial",
             "hits": [
               "ignore",
@@ -150,7 +291,7 @@
           },
           {
             "repo": "outbox-kit",
-            "score": 8.48,
+            "score": 8.47,
             "verdict": "partial",
             "hits": [
               "ignore",
@@ -160,7 +301,7 @@
           },
           {
             "repo": "typed-id",
-            "score": 7.24,
+            "score": 7.21,
             "verdict": "weak",
             "hits": [
               "ignore",
@@ -169,7 +310,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 6.99,
+            "score": 7.02,
             "verdict": "weak",
             "hits": [
               "cite",
@@ -178,7 +319,7 @@
           },
           {
             "repo": "spec-standards",
-            "score": 6.96,
+            "score": 6.99,
             "verdict": "weak",
             "hits": [
               "cite",
@@ -199,8 +340,11 @@
         "leverage": 5,
         "severity": 0.6,
         "frequency": 1,
-        "rank": 24.5,
-        "rationale": "best match metrics-kit score 8.8 (partial); layer l1-crate"
+        "rank": 4.9,
+        "rationale": "best match metrics-kit score 8.9 (partial); layer l1-crate",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-0ffe63a71e360108",
@@ -209,7 +353,7 @@
         "candidates": [
           {
             "repo": "hydrated-site",
-            "score": 10.7,
+            "score": 10.74,
             "verdict": "partial",
             "hits": [
               "gpu",
@@ -219,7 +363,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 9.49,
+            "score": 9.53,
             "verdict": "partial",
             "hits": [
               "local",
@@ -229,7 +373,7 @@
           },
           {
             "repo": "fresco-xbuild",
-            "score": 6.54,
+            "score": 6.57,
             "verdict": "weak",
             "hits": [
               "gpu",
@@ -238,7 +382,7 @@
           },
           {
             "repo": "fresco",
-            "score": 6.54,
+            "score": 6.57,
             "verdict": "weak",
             "hits": [
               "gpu",
@@ -247,7 +391,7 @@
           },
           {
             "repo": "provider-relay",
-            "score": 5.75,
+            "score": 5.78,
             "verdict": "weak",
             "hits": [
               "model",
@@ -274,8 +418,11 @@
         "leverage": 0,
         "severity": 0.9,
         "frequency": 1,
-        "rank": 20.0,
-        "rationale": "best match hydrated-site score 10.7 (partial); layer hardware; physical: fits on workstation"
+        "rank": 4.0,
+        "rationale": "best match hydrated-site score 10.7 (partial); layer hardware; physical: fits on workstation",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-a993d7c4c48b8701",
@@ -284,7 +431,7 @@
         "candidates": [
           {
             "repo": "hydrated-site",
-            "score": 37.24,
+            "score": 37.26,
             "verdict": "covered",
             "hits": [
               "gpu",
@@ -294,7 +441,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 32.53,
+            "score": 32.55,
             "verdict": "covered",
             "hits": [
               "local",
@@ -305,7 +452,7 @@
           },
           {
             "repo": "provider-relay",
-            "score": 21.3,
+            "score": 21.27,
             "verdict": "covered",
             "hits": [
               "llm",
@@ -314,7 +461,7 @@
           },
           {
             "repo": "fresco-xbuild",
-            "score": 17.45,
+            "score": 17.5,
             "verdict": "covered",
             "hits": [
               "gpu"
@@ -322,7 +469,7 @@
           },
           {
             "repo": "fresco",
-            "score": 17.44,
+            "score": 17.5,
             "verdict": "covered",
             "hits": [
               "gpu"
@@ -350,8 +497,11 @@
         "leverage": 0,
         "severity": 0.85,
         "frequency": 1,
-        "rank": 18.5,
-        "rationale": "best match hydrated-site score 37.2 (covered); layer hardware; physical: workstation: vram 6<40"
+        "rank": 3.7,
+        "rationale": "best match hydrated-site score 37.3 (covered); layer hardware; physical: workstation: vram 6<40",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-86917aa03abe785e",
@@ -360,7 +510,7 @@
         "candidates": [
           {
             "repo": "streamformer-mcp",
-            "score": 9.46,
+            "score": 9.49,
             "verdict": "partial",
             "hits": [
               "cargo_target_dir"
@@ -368,7 +518,7 @@
           },
           {
             "repo": "rt-kit",
-            "score": 7.95,
+            "score": 7.99,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -376,7 +526,7 @@
           },
           {
             "repo": "cryptkit",
-            "score": 7.82,
+            "score": 7.86,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -384,7 +534,7 @@
           },
           {
             "repo": "obs-kit",
-            "score": 7.4,
+            "score": 7.43,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -392,7 +542,7 @@
           },
           {
             "repo": "tokenkit",
-            "score": 6.47,
+            "score": 6.5,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -412,8 +562,11 @@
         "leverage": 0,
         "severity": 0.45,
         "frequency": 2,
-        "rank": 15.5,
-        "rationale": "best match streamformer-mcp score 9.5 (partial); layer l1-crate"
+        "rank": 3.1,
+        "rationale": "best match streamformer-mcp score 9.5 (partial); layer l1-crate",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-53cc0ea4045b7ae1",
@@ -422,7 +575,7 @@
         "candidates": [
           {
             "repo": "mcp-fleet-doctor",
-            "score": 9.05,
+            "score": 9.06,
             "verdict": "partial",
             "hits": [
               "mcp",
@@ -432,7 +585,7 @@
           },
           {
             "repo": "standards-mcp",
-            "score": 7.92,
+            "score": 7.95,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -441,7 +594,7 @@
           },
           {
             "repo": "memory-kit",
-            "score": 7.88,
+            "score": 7.91,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -450,7 +603,7 @@
           },
           {
             "repo": "duckduckgo-kit",
-            "score": 7.79,
+            "score": 7.82,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -459,7 +612,7 @@
           },
           {
             "repo": "detonate-mcp",
-            "score": 7.75,
+            "score": 7.78,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -480,8 +633,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 14.0,
-        "rationale": "best match mcp-fleet-doctor score 9.1 (partial); layer l1-crate"
+        "rank": 2.8,
+        "rationale": "best match mcp-fleet-doctor score 9.1 (partial); layer l1-crate",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-078d9d70cfa250e9",
@@ -490,7 +646,7 @@
         "candidates": [
           {
             "repo": "clawdius-driver",
-            "score": 7.95,
+            "score": 7.98,
             "verdict": "weak",
             "hits": [
               "terminal",
@@ -500,7 +656,7 @@
           },
           {
             "repo": "clawdius-maint",
-            "score": 7.95,
+            "score": 7.98,
             "verdict": "weak",
             "hits": [
               "terminal",
@@ -510,7 +666,7 @@
           },
           {
             "repo": "clawdius",
-            "score": 7.95,
+            "score": 7.98,
             "verdict": "weak",
             "hits": [
               "terminal",
@@ -529,7 +685,7 @@
           },
           {
             "repo": "ai-memory",
-            "score": 6.77,
+            "score": 6.78,
             "verdict": "weak",
             "hits": [
               "coding",
@@ -550,8 +706,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 13.0,
-        "rationale": "best match clawdius-driver score 8.0 (weak); layer mcp-tool"
+        "rank": 2.6,
+        "rationale": "best match clawdius-driver score 8.0 (weak); layer mcp-tool",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-6a7f1a026f9476f4",
@@ -560,7 +719,7 @@
         "candidates": [
           {
             "repo": "outrider",
-            "score": 7.74,
+            "score": 7.75,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -569,7 +728,7 @@
           },
           {
             "repo": "ironclaw",
-            "score": 7.19,
+            "score": 7.21,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -597,7 +756,7 @@
           },
           {
             "repo": "clawdius-driver",
-            "score": 5.42,
+            "score": 5.44,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -619,8 +778,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 13.0,
-        "rationale": "best match outrider score 7.7 (weak); layer mcp-tool"
+        "rank": 2.6,
+        "rationale": "best match outrider score 7.8 (weak); layer mcp-tool",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7ccf4a12c31e9c3d",
@@ -629,7 +791,7 @@
         "candidates": [
           {
             "repo": "chisel-platform",
-            "score": 7.0,
+            "score": 7.01,
             "verdict": "weak",
             "hits": [
               "scanner",
@@ -638,7 +800,7 @@
           },
           {
             "repo": "mcp-fleet-doctor",
-            "score": 6.59,
+            "score": 6.58,
             "verdict": "weak",
             "hits": [
               "security",
@@ -657,7 +819,7 @@
           },
           {
             "repo": "competitive-intel",
-            "score": 5.6,
+            "score": 5.56,
             "verdict": "weak",
             "hits": [
               "security",
@@ -688,8 +850,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 13.0,
-        "rationale": "best match chisel-platform score 7.0 (weak); layer mcp-tool"
+        "rank": 2.6,
+        "rationale": "best match chisel-platform score 7.0 (weak); layer mcp-tool",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-c34ce7fa35e15dcf",
@@ -698,7 +863,7 @@
         "candidates": [
           {
             "repo": "policy-kit",
-            "score": 6.81,
+            "score": 6.83,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -706,7 +871,7 @@
           },
           {
             "repo": "flagsd",
-            "score": 6.33,
+            "score": 6.34,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -714,7 +879,7 @@
           },
           {
             "repo": "sieve-kit",
-            "score": 6.09,
+            "score": 6.11,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -722,7 +887,7 @@
           },
           {
             "repo": "sheet-engine",
-            "score": 5.57,
+            "score": 5.59,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -730,7 +895,7 @@
           },
           {
             "repo": "sheet-core",
-            "score": 5.21,
+            "score": 5.23,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -756,8 +921,11 @@
         "leverage": 3,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 12.5,
-        "rationale": "best match policy-kit score 6.8 (weak); layer hardware; physical: fits on workstation"
+        "rank": 2.5,
+        "rationale": "best match policy-kit score 6.8 (weak); layer hardware; physical: fits on workstation",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-f7b737d3a9287b6d",
@@ -766,7 +934,7 @@
         "candidates": [
           {
             "repo": "tape-kit",
-            "score": 9.05,
+            "score": 8.9,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -774,7 +942,7 @@
           },
           {
             "repo": "model-router",
-            "score": 8.62,
+            "score": 8.66,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -782,7 +950,7 @@
           },
           {
             "repo": "tantivy-ext",
-            "score": 8.19,
+            "score": 8.22,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -790,7 +958,7 @@
           },
           {
             "repo": "reggap",
-            "score": 8.11,
+            "score": 8.14,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -798,7 +966,7 @@
           },
           {
             "repo": "hash-kit",
-            "score": 7.19,
+            "score": 7.22,
             "verdict": "weak",
             "hits": [
               "fast"
@@ -818,8 +986,11 @@
         "leverage": 1,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 12.5,
-        "rationale": "best match tape-kit score 9.1 (partial); layer l1-crate"
+        "rank": 2.5,
+        "rationale": "best match tape-kit score 8.9 (partial); layer l1-crate",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-79f4af927c42c973",
@@ -828,7 +999,7 @@
         "candidates": [
           {
             "repo": "pattern-standards",
-            "score": 8.97,
+            "score": 8.98,
             "verdict": "partial",
             "hits": [
               "strangler",
@@ -837,7 +1008,7 @@
           },
           {
             "repo": "quest-hive-app",
-            "score": 6.35,
+            "score": 6.31,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -846,7 +1017,7 @@
           },
           {
             "repo": "morph",
-            "score": 5.93,
+            "score": 5.89,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -855,7 +1026,7 @@
           },
           {
             "repo": "peptide-web",
-            "score": 4.81,
+            "score": 4.76,
             "verdict": "weak",
             "hits": [
               "migration"
@@ -863,7 +1034,7 @@
           },
           {
             "repo": "healthkit",
-            "score": 4.39,
+            "score": 4.35,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -884,8 +1055,11 @@
         "leverage": 0,
         "severity": 0.6,
         "frequency": 1,
-        "rank": 12.0,
-        "rationale": "best match pattern-standards score 9.0 (partial); layer code-new"
+        "rank": 2.4,
+        "rationale": "best match pattern-standards score 9.0 (partial); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-e80fb737ba55d44c",
@@ -894,7 +1068,7 @@
         "candidates": [
           {
             "repo": "detonate-mcp",
-            "score": 9.79,
+            "score": 9.82,
             "verdict": "partial",
             "hits": [
               "probe",
@@ -904,7 +1078,7 @@
           },
           {
             "repo": "siegekit",
-            "score": 9.27,
+            "score": 9.3,
             "verdict": "partial",
             "hits": [
               "probe",
@@ -914,7 +1088,7 @@
           },
           {
             "repo": "audiobook-core",
-            "score": 8.96,
+            "score": 8.99,
             "verdict": "partial",
             "hits": [
               "decide",
@@ -924,7 +1098,7 @@
           },
           {
             "repo": "breaker",
-            "score": 8.58,
+            "score": 8.62,
             "verdict": "partial",
             "hits": [
               "policy",
@@ -934,7 +1108,7 @@
           },
           {
             "repo": "theme-egui",
-            "score": 7.73,
+            "score": 7.74,
             "verdict": "weak",
             "hits": [
               "vs",
@@ -955,8 +1129,11 @@
         "leverage": 0,
         "severity": 0.6,
         "frequency": 1,
-        "rank": 12.0,
-        "rationale": "best match detonate-mcp score 9.8 (partial); layer code-new"
+        "rank": 2.4,
+        "rationale": "best match detonate-mcp score 9.8 (partial); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-048f3e2a590c677e",
@@ -976,8 +1153,11 @@
         "leverage": 0,
         "severity": 0.55,
         "frequency": 1,
-        "rank": 10.5,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 2.1,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-eb1bd5f1e85b6d1a",
@@ -986,7 +1166,7 @@
         "candidates": [
           {
             "repo": "market-intel",
-            "score": 6.26,
+            "score": 6.27,
             "verdict": "weak",
             "hits": [
               "latest-nl-da"
@@ -1006,8 +1186,11 @@
         "leverage": 0,
         "severity": 0.55,
         "frequency": 1,
-        "rank": 10.5,
-        "rationale": "best match market-intel score 6.3 (weak); layer code-new"
+        "rank": 2.1,
+        "rationale": "best match market-intel score 6.3 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-5aa88ee8e9a04e5f",
@@ -1016,7 +1199,7 @@
         "candidates": [
           {
             "repo": "need-radar",
-            "score": 6.26,
+            "score": 6.28,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1024,7 +1207,7 @@
           },
           {
             "repo": "publish-kit",
-            "score": 6.02,
+            "score": 6.03,
             "verdict": "weak",
             "hits": [
               "orchestration"
@@ -1032,7 +1215,7 @@
           },
           {
             "repo": "mcp-fleet-doctor",
-            "score": 5.85,
+            "score": 5.87,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1040,7 +1223,7 @@
           },
           {
             "repo": "fleet-kit",
-            "score": 5.57,
+            "score": 5.59,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1048,7 +1231,7 @@
           },
           {
             "repo": "mdm-fleet",
-            "score": 5.2,
+            "score": 5.21,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1068,8 +1251,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 9.0,
-        "rationale": "best match need-radar score 6.3 (weak); layer code-new"
+        "rank": 1.8,
+        "rationale": "best match need-radar score 6.3 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-651e636db1e1f4ed",
@@ -1078,7 +1264,7 @@
         "candidates": [
           {
             "repo": "leptos-map-search",
-            "score": 6.79,
+            "score": 6.82,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1088,7 +1274,7 @@
           },
           {
             "repo": "github-kit",
-            "score": 6.47,
+            "score": 6.49,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1098,7 +1284,7 @@
           },
           {
             "repo": "starlight-sites",
-            "score": 6.3,
+            "score": 6.33,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1108,7 +1294,7 @@
           },
           {
             "repo": "web-estate",
-            "score": 5.73,
+            "score": 5.76,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1118,7 +1304,7 @@
           },
           {
             "repo": "docs-core",
-            "score": 5.61,
+            "score": 5.64,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1140,8 +1326,11 @@
         "leverage": 0,
         "severity": 0.5,
         "frequency": 1,
-        "rank": 9.0,
-        "rationale": "best match leptos-map-search score 6.8 (weak); layer code-new"
+        "rank": 1.8,
+        "rationale": "best match leptos-map-search score 6.8 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-06c6e0fa8a720f08",
@@ -1161,8 +1350,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-07d09293b7c69698",
@@ -1182,8 +1374,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-150c91ae187637e9",
@@ -1203,8 +1398,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-17071c743ea3e18f",
@@ -1224,8 +1422,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-1783b2b507babe07",
@@ -1245,8 +1446,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-1f9355c4faf0fd70",
@@ -1266,8 +1470,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-231979fb4e063691",
@@ -1287,8 +1494,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-241c6e1e0fa2529d",
@@ -1308,8 +1518,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-3055fcc37c715b2e",
@@ -1329,8 +1542,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-35062dfd746e96aa",
@@ -1350,8 +1566,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-3837154c04f6497e",
@@ -1371,8 +1590,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-401d675c267b78b7",
@@ -1392,8 +1614,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-414583f311a07713",
@@ -1413,8 +1638,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-440dd7b4beec7811",
@@ -1434,8 +1662,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-50de390b09397de7",
@@ -1455,8 +1686,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-5f2c523bd285efe6",
@@ -1476,8 +1710,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-60470c6afd2b7574",
@@ -1497,8 +1734,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-6dc450b60247eae5",
@@ -1518,8 +1758,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7274f545c0fa171f",
@@ -1539,8 +1782,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7555d428323bc957",
@@ -1560,8 +1806,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-767468c82ed6889d",
@@ -1581,8 +1830,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7c1f32c030d99aca",
@@ -1602,8 +1854,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7d93e337c3ccbef6",
@@ -1612,7 +1867,7 @@
         "candidates": [
           {
             "repo": "cachyos_sys_dotfiles",
-            "score": 6.74,
+            "score": 6.77,
             "verdict": "weak",
             "hits": [
               "sys-save"
@@ -1632,8 +1887,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match cachyos_sys_dotfiles score 6.7 (weak); layer code-new"
+        "rank": 1.2,
+        "rationale": "best match cachyos_sys_dotfiles score 6.8 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-7fb452678d5171a4",
@@ -1653,8 +1911,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-88302387cafc8e20",
@@ -1674,8 +1935,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-8982ed18051d3b9a",
@@ -1695,8 +1959,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-90abfa9f78e1c05b",
@@ -1716,8 +1983,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-9505afb51b761529",
@@ -1737,8 +2007,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-95d184f36acb9fda",
@@ -1758,8 +2031,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-976507f604013def",
@@ -1779,8 +2055,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-9db0b9780efe65c9",
@@ -1800,8 +2079,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-abbc935fe3f4ad92",
@@ -1821,8 +2103,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-b72de6a0bd4f2ace",
@@ -1842,8 +2127,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-b999133fd8f56a61",
@@ -1863,8 +2151,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-bc2800d0a6bb36b0",
@@ -1884,8 +2175,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-c1e69b96524b6eb2",
@@ -1905,8 +2199,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-c32705363d76680e",
@@ -1926,8 +2223,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-c6e4afb8202854d1",
@@ -1947,8 +2247,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-ca56f326d54c3ba8",
@@ -1968,8 +2271,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-ce41af7a15413fa6",
@@ -1989,8 +2295,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-d79923d61b858f66",
@@ -2010,8 +2319,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-d9d6d5d349657ce8",
@@ -2031,8 +2343,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-da64dd59b3d51815",
@@ -2041,7 +2356,7 @@
         "candidates": [
           {
             "repo": "fleet-kit",
-            "score": 7.47,
+            "score": 7.48,
             "verdict": "weak",
             "hits": [
               "inc-manifest-parallel-registration-collision"
@@ -2061,8 +2376,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match fleet-kit score 7.5 (weak); layer code-new"
+        "rank": 1.2,
+        "rationale": "best match fleet-kit score 7.5 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-e0ade5723ce33c11",
@@ -2082,8 +2400,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-e570d77c43320608",
@@ -2103,8 +2424,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-ee270677e78a285c",
@@ -2124,8 +2448,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-f67dacd3535b2d78",
@@ -2145,8 +2472,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-f68ec339fe5036cc",
@@ -2155,7 +2485,7 @@
         "candidates": [
           {
             "repo": "publish-kit",
-            "score": 7.89,
+            "score": 7.91,
             "verdict": "weak",
             "hits": [
               "inc-uring-kit-engine-core-drift"
@@ -2175,8 +2505,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match publish-kit score 7.9 (weak); layer code-new"
+        "rank": 1.2,
+        "rationale": "best match publish-kit score 7.9 (weak); layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-faa02d4e6250b4d9",
@@ -2196,8 +2529,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-fd21ce6ebcc00ae2",
@@ -2217,8 +2553,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-fef603388461c7c3",
@@ -2238,8 +2577,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-ff3ef5a66ac21b44",
@@ -2259,8 +2601,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       },
       {
         "need_id": "need-ffe49c4062cab913",
@@ -2280,8 +2625,11 @@
         "leverage": 0,
         "severity": 0.4,
         "frequency": 1,
-        "rank": 6.0,
-        "rationale": "best match no estate match; layer code-new"
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
       }
     ]
   }
