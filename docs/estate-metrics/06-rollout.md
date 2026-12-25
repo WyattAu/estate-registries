@@ -69,3 +69,12 @@ at Phase 0 and the ADR is marked Superseded.
   over 58 runs, 6 open advisories; civil-date 40 % over 10; tape-kit 23.8 %
   over 21, 0 advisories. The low pass rates and advisory counts are the kind
   of drift this system exists to surface.
+
+## Phase 0.5: ecosystem bench (designed, scaffold committed)
+
+The ecosystem comparison bench in `fetch-kit/benches/ecosystem.rs` compares
+fetch-kit (middleware stack) vs raw reqwest for JSON GET against a loopback
+fixture server. The scaffold compiles and the fixture server works; the
+criterion runner output needs debugging (the bench binary runs but the
+criterion metrics are not visible in stdout). Designed next slice: verify
+criterion runs and produces numbers, then wire into CI as a regression gate.
