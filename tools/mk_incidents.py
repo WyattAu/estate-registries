@@ -640,6 +640,18 @@ INCIDENTS = [
          detection="all services01 containers exit within minutes of each other; kernel log shows Memory cgroup out of memory killing the edge proxy (traefik) inside its container memcg; tini FATAL forwarding-signal errors across containers",
          rule="Memory-cgroup OOM in one container under host memory contention must not cascade: size edge-proxy memcg caps with headroom, stagger heavy CI builds on hosts that also run VMs, keep per-stack compose files so one pass of `docker compose up -d` restores the whole host (63 containers restored this way), and recreate external docker networks before compose (forgejo needed data_net/backend_net by hand).",
          evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/ops/hosting/incidents/2026-12-24-services01-oom-mass-stop.md"]),
+    # 2026-12-26, TrueNAS pool_HDD_x2: scrub (2026-12-21) repaired 415M
+    # with 1 unrepairable block in snapshot @auto-2026-12-20_01-00 of
+    # wyattdesk-backups; mirror ONLINE, sdb showed 1 READ + 6.05K CKSUM
+    # errors while SMART overall PASSED (0 reallocated, 0 pending,
+    # CRC count 2, normalized scores aged to 100). Live file already
+    # rotated away and snapshot held no holds, so the snapshot was
+    # destroyed and the pool cleared to 'No known data errors'.
+    dict(id="inc-nas-pool-snapshot-block-loss", date="2026-12-26",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="zpool status pool_HDD_x2 reports a permanent data error (ZFS-8000-8A) confined to one auto-snapshot block; mirror stays ONLINE and SMART passes on both members while one member accumulates READ/CKSUM errors",
+         rule="Snapshot-only unrepairable blocks on a healthy mirrored pool: confirm the live file is gone and the snapshot has no holds, destroy that single snapshot, then zpool clear; treat rising CKSUM counts plus falling SMART normalized scores on an aging mirror member as a replace-at-next-window signal even while overall-health passes.",
+         evidence=["~/.local/share/chezmoi/scripts/sys-check:664"]),
 ]
 
 RECORD_TMPL = """---
