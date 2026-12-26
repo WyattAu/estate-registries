@@ -238,3 +238,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 |---|---|---|---|
 | uring-kit "drift" resolved as declared hold | done | eng 25618f0: pins_held for uring-kit + estate-engine-core. The 0.1.5/0.2.1 pins are deliberate: uring-kit 0.2.4+ requires udp_return_buffers (breaks exec-driver 0.3.0); 0.1.4+ of engine-core requires udp_* (breaks uring-kit 0.2.1). Held until coherent republish. Audit drift: 0 |
 | sprint uring section | deferred | blocked by the same coherent-republish hold; the composition has no stable substrate to compose against | resume after republish |
+
+## proceed-all round 20 (2026-12-26, evidence sweep)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| 3 fresh audit errors triaged | done | email-lint x2 = stale offline cache (registered+published today, fresh online audit clears); maison-730 registered (money/support); outreach cluster registered (diarista/embedded/problem-miner/reply-watcher/x402-gate — another session's active program); errors 5 -> 1 -> 0 | manifest reverse-check reruns in every audit |
+| L0 precise measurement | done | tiktoken o200k: TOTAL 5,739 tok (budget 6,000 — HOLDS); per-file: AGENTS-global 2,431 (grew +292 from mass-freeze section), registries 354, fleet-rules 731, io-lanes 486, context-economy 301, AGENTS-home 1,436 | quarterly re-measure; venv at state/venvs/tokmeasure |
+| clawdius envelope | closed-with-precision | orphan = bare FleetState shape, correctly ignored by deployed eager migration (Persisted-shape fallback mismatch); replaced in envelope form on first mutating fleet verb; incident record updated with final evidence | operator fleet verb (optional) |
+| percentile-kit bump | in test | pin 1.1.0 -> 1.2.0; percentile_report gate running | land on green |
+| PR #3 update | pending | sprint1-wip (obs-queue+exec sections, 8/2/0 green) merges into PR #3 branch after percentile | next train |
