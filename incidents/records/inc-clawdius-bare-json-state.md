@@ -8,7 +8,7 @@ status: closed
 
 # inc-clawdius-bare-json-state
 
-**Detection.** ~/.local/share/clawdius/fleet-state.json is bare JSON: no fmt/kind/ver envelope (OMNI-CORE review blocker); resolved-by-diagnosis 2026-12-16: orphan dump (last write 2026-11-25) from a retired writer — no reader/writer of that path exists in the current clawdius tree
+**Detection.** ~/.local/share/clawdius/fleet-state.json is bare JSON (FINAL 2026-12-26: orphan dump, last write 2026-11-25, retired writer; shape = bare FleetState {gate_policy,registry,router}, NOT the gateway Persisted{state,review} — so the deployed eager migration correctly ignores it; file is replaced in envelope form on the first mutating fleet verb, or archives as stale November data
 
 **Derived rule.** Durable component state carries the estate.data envelope; the gateway's own state path is env-configured and envelope-compliant since clawdius 844e1a2/516dd53 (datafmt save/load, atomic, eager legacy migration).
 

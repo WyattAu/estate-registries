@@ -2,11 +2,277 @@
   "fmt": "estate.data",
   "ver": 1,
   "kind": "estate.registries.need-worklist",
-  "updated_at": "2026-12-24T14:47:01.559870963Z",
+  "updated_at": "2026-12-26T20:24:24.55079287Z",
   "data": {
     "generated_by": "need-radar",
-    "count": 73,
+    "count": 93,
     "items": [
+      {
+        "need_id": "need-13bc23de5d35b4ac",
+        "statement": "Formalized day-rate domestic cleaning micro-enterprises (diarista pattern)",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "vat-return",
+            "score": 8.07,
+            "verdict": "partial",
+            "hits": [
+              "domestic"
+            ]
+          },
+          {
+            "repo": "accounting-spec",
+            "score": 6.49,
+            "verdict": "weak",
+            "hits": [
+              "formalized"
+            ]
+          },
+          {
+            "repo": "sec-kit",
+            "score": 5.03,
+            "verdict": "weak",
+            "hits": [
+              "formalized"
+            ]
+          },
+          {
+            "repo": "pgrust-fork",
+            "score": 4.3,
+            "verdict": "weak",
+            "hits": [
+              "cleaning"
+            ]
+          },
+          {
+            "repo": "pgrust",
+            "score": 4.3,
+            "verdict": "weak",
+            "hits": [
+              "cleaning"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend vat-return)",
+        "leverage": 3,
+        "severity": 1.0,
+        "frequency": 20,
+        "rank": 21.17,
+        "rationale": "best match vat-return score 8.1 (partial); layer l1-crate",
+        "evidence": 0.7,
+        "time_to_money": 1.0,
+        "risk": 0.5
+      },
+      {
+        "need_id": "need-923200f33ce17fe3",
+        "statement": "The Challenge Academy Trust — tender: cleaning services",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "webauthn-kit",
+            "score": 9.68,
+            "verdict": "partial",
+            "hits": [
+              "challenge",
+              "trust"
+            ]
+          },
+          {
+            "repo": "uring-http-kit",
+            "score": 7.38,
+            "verdict": "weak",
+            "hits": [
+              "challenge"
+            ]
+          },
+          {
+            "repo": "sec-kit",
+            "score": 6.87,
+            "verdict": "weak",
+            "hits": [
+              "trust",
+              "service"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 6.79,
+            "verdict": "weak",
+            "hits": [
+              "challenge"
+            ]
+          },
+          {
+            "repo": "SimpleInfrastructureStack",
+            "score": 6.37,
+            "verdict": "weak",
+            "hits": [
+              "challenge",
+              "service"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend webauthn-kit)",
+        "leverage": 3,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 12.8,
+        "rationale": "best match webauthn-kit score 9.7 (partial); layer l1-crate",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-580a7681cae3ea57",
+        "statement": "Nextcloud — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 3.65,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "tantivy-ext",
+            "score": 3.17,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "webhookkit",
+            "score": 3.16,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.8500000000000001,
+        "frequency": 7,
+        "rank": 12.0,
+        "rationale": "best match nightjar score 6.8 (weak); layer code-new",
+        "evidence": 0.4,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-00ef3b28a891bab9",
+        "statement": "Element — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "OmniLaTeX-coverletter",
+            "score": 6.14,
+            "verdict": "weak",
+            "hits": [
+              "element",
+              "manual"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "SimpleInfrastructureStack",
+            "score": 5.2,
+            "verdict": "weak",
+            "hits": [
+              "element",
+              "manual"
+            ]
+          },
+          {
+            "repo": "impeccable",
+            "score": 4.68,
+            "verdict": "weak",
+            "hits": [
+              "element",
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.8,
+        "frequency": 6,
+        "rank": 10.56,
+        "rationale": "best match nightjar score 6.8 (weak); layer code-new",
+        "evidence": 0.4,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
       {
         "need_id": "need-ac18416963b31467",
         "statement": "Grafana Labs — manual workaround described",
@@ -31,7 +297,7 @@
           },
           {
             "repo": "otelkit",
-            "score": 7.04,
+            "score": 7.05,
             "verdict": "weak",
             "hits": [
               "grafana",
@@ -40,7 +306,7 @@
           },
           {
             "repo": "SimpleInfrastructureStack",
-            "score": 6.95,
+            "score": 6.96,
             "verdict": "weak",
             "hits": [
               "grafana",
@@ -67,57 +333,60 @@
         "physical": null,
         "route": "blueprint → orch-build-mvp (new repo)",
         "leverage": 0,
-        "severity": 1.0,
-        "frequency": 15,
-        "rank": 24.48,
+        "severity": 0.9000000000000001,
+        "frequency": 8,
+        "rank": 10.08,
         "rationale": "best match kiln-metrics score 9.6 (partial); layer code-new",
-        "evidence": 0.6,
+        "evidence": 0.3,
         "time_to_money": 1.0,
         "risk": 0.2
       },
       {
-        "need_id": "need-13bc23de5d35b4ac",
-        "statement": "Formalized day-rate domestic cleaning micro-enterprises (diarista pattern)",
-        "layer": "l1-crate",
+        "need_id": "need-57cd6940bd57b041",
+        "statement": "UNITE PROCUREMENT UK LIMITED — tender: building/grounds maintenance",
+        "layer": "code-new",
         "candidates": [
           {
-            "repo": "vat-return",
-            "score": 8.06,
-            "verdict": "partial",
+            "repo": "tauri",
+            "score": 7.3,
+            "verdict": "weak",
             "hits": [
-              "domestic"
+              "limited",
+              "building"
             ]
           },
           {
-            "repo": "accounting-spec",
-            "score": 6.48,
+            "repo": "conan-center-index",
+            "score": 6.66,
             "verdict": "weak",
             "hits": [
-              "formalized"
+              "building",
+              "maintenance"
             ]
           },
           {
-            "repo": "sec-kit",
-            "score": 5.01,
+            "repo": "santa-2026",
+            "score": 6.64,
             "verdict": "weak",
             "hits": [
-              "formalized"
+              "ground"
             ]
           },
           {
-            "repo": "pgrust-fork",
-            "score": 4.28,
+            "repo": "OmniLaTeX-CV",
+            "score": 6.6,
             "verdict": "weak",
             "hits": [
-              "cleaning"
+              "uk",
+              "building"
             ]
           },
           {
-            "repo": "pgrust",
-            "score": 4.28,
+            "repo": "reggap",
+            "score": 6.53,
             "verdict": "weak",
             "hits": [
-              "cleaning"
+              "uk"
             ]
           }
         ],
@@ -130,60 +399,262 @@
           "notes": []
         },
         "physical": null,
-        "route": "blueprint → orch-add-feature (extend vat-return)",
-        "leverage": 3,
-        "severity": 0.8,
-        "frequency": 6,
-        "rank": 13.39,
-        "rationale": "best match vat-return score 8.1 (partial); layer l1-crate",
-        "evidence": 0.7,
-        "time_to_money": 0.9,
-        "risk": 0.5
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 2,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 8.64,
+        "rationale": "best match tauri score 7.3 (weak); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
       },
       {
-        "need_id": "need-f863185a262819ab",
-        "statement": "unconsumed crate omni-md-server",
+        "need_id": "need-57cd6940bd57b041",
+        "statement": "UNITE PROCUREMENT UK LIMITED — tender: building/grounds maintenance",
         "layer": "code-new",
         "candidates": [
           {
-            "repo": "os-core",
-            "score": 6.71,
+            "repo": "tauri",
+            "score": 7.3,
             "verdict": "weak",
             "hits": [
-              "crate",
-              "omni-md-server"
+              "limited",
+              "building"
             ]
           },
           {
-            "repo": "signalkit",
-            "score": 0.69,
+            "repo": "conan-center-index",
+            "score": 6.66,
             "verdict": "weak",
             "hits": [
-              "crate"
+              "building",
+              "maintenance"
             ]
           },
           {
-            "repo": "WyattAu",
-            "score": 0.69,
+            "repo": "santa-2026",
+            "score": 6.64,
             "verdict": "weak",
             "hits": [
-              "crate"
+              "ground"
             ]
           },
           {
-            "repo": "skillkit",
-            "score": 0.68,
+            "repo": "OmniLaTeX-CV",
+            "score": 6.6,
             "verdict": "weak",
             "hits": [
-              "crate"
+              "uk",
+              "building"
             ]
           },
           {
-            "repo": "EvergreenShims",
-            "score": 0.67,
+            "repo": "reggap",
+            "score": 6.53,
             "verdict": "weak",
             "hits": [
-              "crate"
+              "uk"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 2,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 8.64,
+        "rationale": "best match tauri score 7.3 (weak); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-a5cd4d6fd9cffee8",
+        "statement": "Sizewell C Limited — tender: building/grounds maintenance",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "tauri",
+            "score": 7.3,
+            "verdict": "weak",
+            "hits": [
+              "limited",
+              "building"
+            ]
+          },
+          {
+            "repo": "conan-center-index",
+            "score": 6.66,
+            "verdict": "weak",
+            "hits": [
+              "building",
+              "maintenance"
+            ]
+          },
+          {
+            "repo": "santa-2026",
+            "score": 6.64,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          },
+          {
+            "repo": "warploom-game",
+            "score": 5.73,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          },
+          {
+            "repo": "beat-list",
+            "score": 5.17,
+            "verdict": "weak",
+            "hits": [
+              "maintenance"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 2,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 8.64,
+        "rationale": "best match tauri score 7.3 (weak); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-f312a2ad86949c00",
+        "statement": "Bedford College — tender: robotics/automation",
+        "layer": "service",
+        "candidates": [
+          {
+            "repo": "competitions",
+            "score": 6.62,
+            "verdict": "weak",
+            "hits": [
+              "robotic"
+            ]
+          },
+          {
+            "repo": "starlight-dse-test",
+            "score": 4.26,
+            "verdict": "weak",
+            "hits": [
+              "automation"
+            ]
+          },
+          {
+            "repo": "estate-workers",
+            "score": 4.2,
+            "verdict": "weak",
+            "hits": [
+              "automation"
+            ]
+          },
+          {
+            "repo": "forgeyard",
+            "score": 4.2,
+            "verdict": "weak",
+            "hits": [
+              "automation"
+            ]
+          },
+          {
+            "repo": "sensors_rpi_pico",
+            "score": 4.01,
+            "verdict": "weak",
+            "hits": [
+              "automation"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "dotfiles host_vars → sys-sync --dry-run → sys-check",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 8.0,
+        "rationale": "best match competitions score 6.6 (weak); layer service",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-517facedf705df1e",
+        "statement": "Sidekick Labs — internal tooling gap",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "uofg_r_mono",
+            "score": 7.74,
+            "verdict": "weak",
+            "hits": [
+              "lab",
+              "internal"
+            ]
+          },
+          {
+            "repo": "kiln-metrics",
+            "score": 7.24,
+            "verdict": "weak",
+            "hits": [
+              "lab"
+            ]
+          },
+          {
+            "repo": "warploom-game",
+            "score": 7.07,
+            "verdict": "weak",
+            "hits": [
+              "internal",
+              "gap"
+            ]
+          },
+          {
+            "repo": "reggap",
+            "score": 6.05,
+            "verdict": "weak",
+            "hits": [
+              "gap"
+            ]
+          },
+          {
+            "repo": "fidan",
+            "score": 5.91,
+            "verdict": "weak",
+            "hits": [
+              "internal",
+              "tooling"
             ]
           }
         ],
@@ -198,61 +669,58 @@
         "physical": null,
         "route": "blueprint → orch-build-mvp (new repo)",
         "leverage": 0,
-        "severity": 1.0,
-        "frequency": 7,
-        "rank": 8.4,
-        "rationale": "best match os-core score 6.7 (weak); layer code-new",
-        "evidence": null,
-        "time_to_money": null,
-        "risk": null
+        "severity": 0.75,
+        "frequency": 5,
+        "rank": 6.84,
+        "rationale": "best match uofg_r_mono score 7.7 (weak); layer code-new",
+        "evidence": 0.3,
+        "time_to_money": 1.0,
+        "risk": 0.2
       },
       {
-        "need_id": "need-05dc59f3b24ab47c",
-        "statement": "unconsumed crate atomic-write-kit",
-        "layer": "l1-crate",
+        "need_id": "need-2e1ba5c7a19d33ed",
+        "statement": "UNIVERSITY OF SHEFFIELD — tender: building/grounds maintenance",
+        "layer": "code-new",
         "candidates": [
           {
-            "repo": "atomic-write-kit",
-            "score": 8.84,
-            "verdict": "partial",
+            "repo": "conan-center-index",
+            "score": 6.66,
+            "verdict": "weak",
             "hits": [
-              "crate",
-              "atomic-write-kit"
+              "building",
+              "maintenance"
             ]
           },
           {
-            "repo": "alloc-suite",
-            "score": 6.72,
+            "repo": "santa-2026",
+            "score": 6.64,
             "verdict": "weak",
             "hits": [
-              "crate",
-              "atomic-write-kit"
+              "ground"
             ]
           },
           {
-            "repo": "estate-data-kit",
-            "score": 6.39,
+            "repo": "WyattsNotes",
+            "score": 6.21,
             "verdict": "weak",
             "hits": [
-              "crate",
-              "atomic-write-kit"
+              "university"
             ]
           },
           {
-            "repo": "opphub",
-            "score": 6.2,
+            "repo": "uofg_robonexus_sumo_docs",
+            "score": 5.83,
             "verdict": "weak",
             "hits": [
-              "crate",
-              "atomic-write-kit"
+              "university"
             ]
           },
           {
-            "repo": "signalkit",
-            "score": 0.69,
+            "repo": "warploom-game",
+            "score": 5.73,
             "verdict": "weak",
             "hits": [
-              "crate"
+              "ground"
             ]
           }
         ],
@@ -265,15 +733,148 @@
           "notes": []
         },
         "physical": null,
-        "route": "blueprint → orch-add-feature (extend atomic-write-kit)",
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 6.72,
+        "rationale": "best match conan-center-index score 6.7 (weak); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-9eb3353c610caf4a",
+        "statement": "KBS Maritime Ltd — tender: building/grounds maintenance",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "clyde-costing-verified",
+            "score": 9.34,
+            "verdict": "partial",
+            "hits": [
+              "ltd",
+              "maintenance"
+            ]
+          },
+          {
+            "repo": "kilnplatform-site",
+            "score": 7.38,
+            "verdict": "weak",
+            "hits": [
+              "ltd"
+            ]
+          },
+          {
+            "repo": "conan-center-index",
+            "score": 6.66,
+            "verdict": "weak",
+            "hits": [
+              "building",
+              "maintenance"
+            ]
+          },
+          {
+            "repo": "santa-2026",
+            "score": 6.64,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          },
+          {
+            "repo": "warploom-game",
+            "score": 5.73,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 6.72,
+        "rationale": "best match clyde-costing-verified score 9.3 (partial); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 1.0,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-f7a9612c978cdaba",
+        "statement": "Sentry — manual workaround described",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "otelkit",
+            "score": 11.6,
+            "verdict": "partial",
+            "hits": [
+              "sentry",
+              "manual"
+            ]
+          },
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "graphify",
+            "score": 3.78,
+            "verdict": "weak",
+            "hits": [
+              "sentry"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 3.65,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend otelkit)",
         "leverage": 6,
-        "severity": 0.7999999999999999,
-        "frequency": 3,
-        "rank": 7.6,
-        "rationale": "best match atomic-write-kit score 8.8 (partial); layer l1-crate",
-        "evidence": null,
-        "time_to_money": null,
-        "risk": null
+        "severity": 0.8,
+        "frequency": 6,
+        "rank": 5.64,
+        "rationale": "best match otelkit score 11.6 (partial); layer l1-crate",
+        "evidence": 0.3,
+        "time_to_money": 0.5,
+        "risk": 0.2
       },
       {
         "need_id": "need-73c95ed963e7402a",
@@ -282,7 +883,7 @@
         "candidates": [
           {
             "repo": "metrics-kit",
-            "score": 8.86,
+            "score": 8.84,
             "verdict": "partial",
             "hits": [
               "ignore",
@@ -291,7 +892,7 @@
           },
           {
             "repo": "outbox-kit",
-            "score": 8.47,
+            "score": 8.52,
             "verdict": "partial",
             "hits": [
               "ignore",
@@ -301,7 +902,7 @@
           },
           {
             "repo": "typed-id",
-            "score": 7.21,
+            "score": 7.26,
             "verdict": "weak",
             "hits": [
               "ignore",
@@ -310,7 +911,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 7.02,
+            "score": 7.19,
             "verdict": "weak",
             "hits": [
               "cite",
@@ -319,7 +920,7 @@
           },
           {
             "repo": "spec-standards",
-            "score": 6.99,
+            "score": 7.1,
             "verdict": "weak",
             "hits": [
               "cite",
@@ -341,7 +942,7 @@
         "severity": 0.6,
         "frequency": 1,
         "rank": 4.9,
-        "rationale": "best match metrics-kit score 8.9 (partial); layer l1-crate",
+        "rationale": "best match metrics-kit score 8.8 (partial); layer l1-crate",
         "evidence": null,
         "time_to_money": null,
         "risk": null
@@ -353,7 +954,7 @@
         "candidates": [
           {
             "repo": "hydrated-site",
-            "score": 10.74,
+            "score": 10.76,
             "verdict": "partial",
             "hits": [
               "gpu",
@@ -363,7 +964,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 9.53,
+            "score": 9.56,
             "verdict": "partial",
             "hits": [
               "local",
@@ -373,7 +974,7 @@
           },
           {
             "repo": "fresco-xbuild",
-            "score": 6.57,
+            "score": 6.58,
             "verdict": "weak",
             "hits": [
               "gpu",
@@ -382,7 +983,7 @@
           },
           {
             "repo": "fresco",
-            "score": 6.57,
+            "score": 6.58,
             "verdict": "weak",
             "hits": [
               "gpu",
@@ -391,7 +992,7 @@
           },
           {
             "repo": "provider-relay",
-            "score": 5.78,
+            "score": 5.79,
             "verdict": "weak",
             "hits": [
               "model",
@@ -419,10 +1020,75 @@
         "severity": 0.9,
         "frequency": 1,
         "rank": 4.0,
-        "rationale": "best match hydrated-site score 10.7 (partial); layer hardware; physical: fits on workstation",
+        "rationale": "best match hydrated-site score 10.8 (partial); layer hardware; physical: fits on workstation",
         "evidence": null,
         "time_to_money": null,
         "risk": null
+      },
+      {
+        "need_id": "need-5b2f55abdad2575d",
+        "statement": "PostHog — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 3.65,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "tantivy-ext",
+            "score": 3.17,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "webhookkit",
+            "score": 3.16,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.7000000000000001,
+        "frequency": 4,
+        "rank": 3.84,
+        "rationale": "best match nightjar score 6.8 (weak); layer code-new",
+        "evidence": 0.4,
+        "time_to_money": 0.5,
+        "risk": 0.2
       },
       {
         "need_id": "need-a993d7c4c48b8701",
@@ -431,7 +1097,7 @@
         "candidates": [
           {
             "repo": "hydrated-site",
-            "score": 37.26,
+            "score": 37.39,
             "verdict": "covered",
             "hits": [
               "gpu",
@@ -441,7 +1107,7 @@
           },
           {
             "repo": "need-radar",
-            "score": 32.55,
+            "score": 32.77,
             "verdict": "covered",
             "hits": [
               "local",
@@ -452,7 +1118,7 @@
           },
           {
             "repo": "provider-relay",
-            "score": 21.27,
+            "score": 21.26,
             "verdict": "covered",
             "hits": [
               "llm",
@@ -498,10 +1164,77 @@
         "severity": 0.85,
         "frequency": 1,
         "rank": 3.7,
-        "rationale": "best match hydrated-site score 37.3 (covered); layer hardware; physical: workstation: vram 6<40",
+        "rationale": "best match hydrated-site score 37.4 (covered); layer hardware; physical: workstation: vram 6<40",
         "evidence": null,
         "time_to_money": null,
         "risk": null
+      },
+      {
+        "need_id": "need-312e386943faf119",
+        "statement": "Brockworth Parish Council — tender: building/grounds maintenance",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "conan-center-index",
+            "score": 6.66,
+            "verdict": "weak",
+            "hits": [
+              "building",
+              "maintenance"
+            ]
+          },
+          {
+            "repo": "santa-2026",
+            "score": 6.64,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          },
+          {
+            "repo": "warploom-game",
+            "score": 5.73,
+            "verdict": "weak",
+            "hits": [
+              "ground"
+            ]
+          },
+          {
+            "repo": "beat-list",
+            "score": 5.17,
+            "verdict": "weak",
+            "hits": [
+              "maintenance"
+            ]
+          },
+          {
+            "repo": "OmniR-template",
+            "score": 4.95,
+            "verdict": "weak",
+            "hits": [
+              "building",
+              "maintenance"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 3.36,
+        "rationale": "best match conan-center-index score 6.7 (weak); layer code-new",
+        "evidence": 0.8,
+        "time_to_money": 0.5,
+        "risk": 0.2
       },
       {
         "need_id": "need-86917aa03abe785e",
@@ -510,7 +1243,7 @@
         "candidates": [
           {
             "repo": "streamformer-mcp",
-            "score": 9.49,
+            "score": 9.5,
             "verdict": "partial",
             "hits": [
               "cargo_target_dir"
@@ -518,15 +1251,15 @@
           },
           {
             "repo": "rt-kit",
-            "score": 7.99,
-            "verdict": "weak",
+            "score": 8.01,
+            "verdict": "partial",
             "hits": [
               "cargo_target_dir"
             ]
           },
           {
             "repo": "cryptkit",
-            "score": 7.86,
+            "score": 7.88,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -534,7 +1267,7 @@
           },
           {
             "repo": "obs-kit",
-            "score": 7.43,
+            "score": 7.46,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -542,7 +1275,7 @@
           },
           {
             "repo": "tokenkit",
-            "score": 6.5,
+            "score": 6.53,
             "verdict": "weak",
             "hits": [
               "cargo_target_dir"
@@ -575,7 +1308,7 @@
         "candidates": [
           {
             "repo": "mcp-fleet-doctor",
-            "score": 9.06,
+            "score": 8.94,
             "verdict": "partial",
             "hits": [
               "mcp",
@@ -585,7 +1318,7 @@
           },
           {
             "repo": "standards-mcp",
-            "score": 7.95,
+            "score": 7.92,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -594,7 +1327,7 @@
           },
           {
             "repo": "memory-kit",
-            "score": 7.91,
+            "score": 7.88,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -603,7 +1336,7 @@
           },
           {
             "repo": "duckduckgo-kit",
-            "score": 7.82,
+            "score": 7.78,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -612,7 +1345,7 @@
           },
           {
             "repo": "detonate-mcp",
-            "score": 7.78,
+            "score": 7.75,
             "verdict": "weak",
             "hits": [
               "mcp",
@@ -634,7 +1367,7 @@
         "severity": 0.5,
         "frequency": 1,
         "rank": 2.8,
-        "rationale": "best match mcp-fleet-doctor score 9.1 (partial); layer l1-crate",
+        "rationale": "best match mcp-fleet-doctor score 8.9 (partial); layer l1-crate",
         "evidence": null,
         "time_to_money": null,
         "risk": null
@@ -646,8 +1379,8 @@
         "candidates": [
           {
             "repo": "clawdius-driver",
-            "score": 7.98,
-            "verdict": "weak",
+            "score": 8.02,
+            "verdict": "partial",
             "hits": [
               "terminal",
               "coding",
@@ -656,8 +1389,8 @@
           },
           {
             "repo": "clawdius-maint",
-            "score": 7.98,
-            "verdict": "weak",
+            "score": 8.02,
+            "verdict": "partial",
             "hits": [
               "terminal",
               "coding",
@@ -666,8 +1399,8 @@
           },
           {
             "repo": "clawdius",
-            "score": 7.98,
-            "verdict": "weak",
+            "score": 8.01,
+            "verdict": "partial",
             "hits": [
               "terminal",
               "coding",
@@ -676,7 +1409,7 @@
           },
           {
             "repo": "dissect",
-            "score": 7.17,
+            "score": 7.21,
             "verdict": "weak",
             "hits": [
               "coding",
@@ -685,7 +1418,7 @@
           },
           {
             "repo": "ai-memory",
-            "score": 6.78,
+            "score": 6.83,
             "verdict": "weak",
             "hits": [
               "coding",
@@ -707,7 +1440,7 @@
         "severity": 0.5,
         "frequency": 1,
         "rank": 2.6,
-        "rationale": "best match clawdius-driver score 8.0 (weak); layer mcp-tool",
+        "rationale": "best match clawdius-driver score 8.0 (partial); layer mcp-tool",
         "evidence": null,
         "time_to_money": null,
         "risk": null
@@ -719,7 +1452,7 @@
         "candidates": [
           {
             "repo": "outrider",
-            "score": 7.75,
+            "score": 7.78,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -728,7 +1461,7 @@
           },
           {
             "repo": "ironclaw",
-            "score": 7.21,
+            "score": 7.25,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -738,7 +1471,7 @@
           },
           {
             "repo": "hosting-dashboard",
-            "score": 6.89,
+            "score": 6.92,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -747,7 +1480,7 @@
           },
           {
             "repo": "impeccable",
-            "score": 6.37,
+            "score": 6.42,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -756,7 +1489,7 @@
           },
           {
             "repo": "clawdius-driver",
-            "score": 5.44,
+            "score": 5.48,
             "verdict": "weak",
             "hits": [
               "browser",
@@ -791,7 +1524,7 @@
         "candidates": [
           {
             "repo": "chisel-platform",
-            "score": 7.01,
+            "score": 7.05,
             "verdict": "weak",
             "hits": [
               "scanner",
@@ -800,7 +1533,7 @@
           },
           {
             "repo": "mcp-fleet-doctor",
-            "score": 6.58,
+            "score": 6.52,
             "verdict": "weak",
             "hits": [
               "security",
@@ -810,7 +1543,7 @@
           },
           {
             "repo": "kiln-metrics",
-            "score": 6.46,
+            "score": 6.33,
             "verdict": "weak",
             "hits": [
               "security",
@@ -818,21 +1551,21 @@
             ]
           },
           {
-            "repo": "competitive-intel",
-            "score": 5.56,
-            "verdict": "weak",
-            "hits": [
-              "security",
-              "agent"
-            ]
-          },
-          {
             "repo": "CivitForge",
-            "score": 5.54,
+            "score": 5.46,
             "verdict": "weak",
             "hits": [
               "security",
               "scanner",
+              "agent"
+            ]
+          },
+          {
+            "repo": "hosting-dashboard",
+            "score": 4.93,
+            "verdict": "weak",
+            "hits": [
+              "security",
               "agent"
             ]
           }
@@ -863,7 +1596,7 @@
         "candidates": [
           {
             "repo": "policy-kit",
-            "score": 6.83,
+            "score": 6.82,
             "verdict": "weak",
             "hits": [
               "evaluation"
@@ -934,7 +1667,7 @@
         "candidates": [
           {
             "repo": "tape-kit",
-            "score": 8.9,
+            "score": 8.88,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -942,7 +1675,7 @@
           },
           {
             "repo": "model-router",
-            "score": 8.66,
+            "score": 8.63,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -950,7 +1683,7 @@
           },
           {
             "repo": "tantivy-ext",
-            "score": 8.22,
+            "score": 8.2,
             "verdict": "partial",
             "hits": [
               "fast"
@@ -958,15 +1691,15 @@
           },
           {
             "repo": "reggap",
-            "score": 8.14,
-            "verdict": "partial",
+            "score": 7.89,
+            "verdict": "weak",
             "hits": [
               "fast"
             ]
           },
           {
             "repo": "hash-kit",
-            "score": 7.22,
+            "score": 7.19,
             "verdict": "weak",
             "hits": [
               "fast"
@@ -993,13 +1726,148 @@
         "risk": null
       },
       {
+        "need_id": "need-a4a4099b6e8765c4",
+        "statement": "Ghost — feature request cluster",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "vane",
+            "score": 9.13,
+            "verdict": "partial",
+            "hits": [
+              "feature",
+              "request",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "ui-text-edit",
+            "score": 7.46,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "EvergreenShims",
+            "score": 6.67,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "input-kit",
+            "score": 6.64,
+            "verdict": "weak",
+            "hits": [
+              "cluster"
+            ]
+          },
+          {
+            "repo": "metrics-kit",
+            "score": 5.55,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "request"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend vane)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 2.48,
+        "rationale": "best match vane score 9.1 (partial); layer l1-crate",
+        "evidence": 0.4,
+        "time_to_money": 0.5,
+        "risk": 0.2
+      },
+      {
+        "need_id": "need-092f6622eba05de1",
+        "statement": "n8n — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 3.65,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "tantivy-ext",
+            "score": 3.17,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "webhookkit",
+            "score": 3.16,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.6000000000000001,
+        "frequency": 2,
+        "rank": 2.4,
+        "rationale": "best match nightjar score 6.8 (weak); layer code-new",
+        "evidence": 0.4,
+        "time_to_money": 0.5,
+        "risk": 0.2
+      },
+      {
         "need_id": "need-79f4af927c42c973",
         "statement": "Forgejo-primary migration via strangler pattern",
         "layer": "code-new",
         "candidates": [
           {
             "repo": "pattern-standards",
-            "score": 8.98,
+            "score": 9.05,
             "verdict": "partial",
             "hits": [
               "strangler",
@@ -1008,7 +1876,7 @@
           },
           {
             "repo": "quest-hive-app",
-            "score": 6.31,
+            "score": 6.36,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -1017,7 +1885,7 @@
           },
           {
             "repo": "morph",
-            "score": 5.89,
+            "score": 5.93,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -1034,7 +1902,7 @@
           },
           {
             "repo": "healthkit",
-            "score": 4.35,
+            "score": 4.38,
             "verdict": "weak",
             "hits": [
               "migration",
@@ -1056,10 +1924,80 @@
         "severity": 0.6,
         "frequency": 1,
         "rank": 2.4,
-        "rationale": "best match pattern-standards score 9.0 (partial); layer code-new",
+        "rationale": "best match pattern-standards score 9.1 (partial); layer code-new",
         "evidence": null,
         "time_to_money": null,
         "risk": null
+      },
+      {
+        "need_id": "need-d1285168d9b9b38d",
+        "statement": "Mattermost — feature request cluster",
+        "layer": "l1-crate",
+        "candidates": [
+          {
+            "repo": "vane",
+            "score": 9.13,
+            "verdict": "partial",
+            "hits": [
+              "feature",
+              "request",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "ui-text-edit",
+            "score": 7.46,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "EvergreenShims",
+            "score": 6.67,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "input-kit",
+            "score": 6.64,
+            "verdict": "weak",
+            "hits": [
+              "cluster"
+            ]
+          },
+          {
+            "repo": "metrics-kit",
+            "score": 5.55,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "request"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-add-feature (extend vane)",
+        "leverage": 0,
+        "severity": 0.6000000000000001,
+        "frequency": 2,
+        "rank": 2.4,
+        "rationale": "best match vane score 9.1 (partial); layer l1-crate",
+        "evidence": 0.3,
+        "time_to_money": 0.5,
+        "risk": 0.2
       },
       {
         "need_id": "need-e80fb737ba55d44c",
@@ -1068,7 +2006,7 @@
         "candidates": [
           {
             "repo": "detonate-mcp",
-            "score": 9.82,
+            "score": 9.81,
             "verdict": "partial",
             "hits": [
               "probe",
@@ -1088,7 +2026,7 @@
           },
           {
             "repo": "audiobook-core",
-            "score": 8.99,
+            "score": 9.05,
             "verdict": "partial",
             "hits": [
               "decide",
@@ -1108,7 +2046,7 @@
           },
           {
             "repo": "theme-egui",
-            "score": 7.74,
+            "score": 7.77,
             "verdict": "weak",
             "hits": [
               "vs",
@@ -1134,6 +2072,71 @@
         "evidence": null,
         "time_to_money": null,
         "risk": null
+      },
+      {
+        "need_id": "need-465950917c0e41a3",
+        "statement": "Metabase — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 6.76,
+            "verdict": "weak",
+            "hits": [
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 5.67,
+            "verdict": "weak",
+            "hits": [
+              "described"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 3.65,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "tantivy-ext",
+            "score": 3.17,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          },
+          {
+            "repo": "webhookkit",
+            "score": 3.16,
+            "verdict": "weak",
+            "hits": [
+              "manual"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.75,
+        "frequency": 5,
+        "rank": 2.28,
+        "rationale": "best match nightjar score 6.8 (weak); layer code-new",
+        "evidence": 0.2,
+        "time_to_money": 0.5,
+        "risk": 0.2
       },
       {
         "need_id": "need-048f3e2a590c677e",
@@ -1163,13 +2166,69 @@
         "need_id": "need-eb1bd5f1e85b6d1a",
         "statement": "latest-nl-da",
         "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 2.1,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
+      },
+      {
+        "need_id": "need-7a9cc3eedf704605",
+        "statement": "competitive-intel: code-quality grades for 6 companies",
+        "layer": "code-new",
         "candidates": [
           {
-            "repo": "market-intel",
-            "score": 6.27,
+            "repo": "kilnplatform-site",
+            "score": 6.89,
             "verdict": "weak",
             "hits": [
-              "latest-nl-da"
+              "company"
+            ]
+          },
+          {
+            "repo": "reggap",
+            "score": 6.86,
+            "verdict": "weak",
+            "hits": [
+              "company"
+            ]
+          },
+          {
+            "repo": "policylens",
+            "score": 6.62,
+            "verdict": "weak",
+            "hits": [
+              "company"
+            ]
+          },
+          {
+            "repo": "outreachkit",
+            "score": 6.22,
+            "verdict": "weak",
+            "hits": [
+              "company"
+            ]
+          },
+          {
+            "repo": "kiln-metrics",
+            "score": 6.0,
+            "verdict": "weak",
+            "hits": [
+              "grade"
             ]
           }
         ],
@@ -1186,11 +2245,11 @@
         "leverage": 0,
         "severity": 0.55,
         "frequency": 1,
-        "rank": 2.1,
-        "rationale": "best match market-intel score 6.3 (weak); layer code-new",
-        "evidence": null,
-        "time_to_money": null,
-        "risk": null
+        "rank": 2.06,
+        "rationale": "best match kilnplatform-site score 6.9 (weak); layer code-new",
+        "evidence": 0.7,
+        "time_to_money": 0.4,
+        "risk": 0.3
       },
       {
         "need_id": "need-5aa88ee8e9a04e5f",
@@ -1199,7 +2258,7 @@
         "candidates": [
           {
             "repo": "need-radar",
-            "score": 6.28,
+            "score": 6.4,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1207,7 +2266,7 @@
           },
           {
             "repo": "publish-kit",
-            "score": 6.03,
+            "score": 6.17,
             "verdict": "weak",
             "hits": [
               "orchestration"
@@ -1215,7 +2274,7 @@
           },
           {
             "repo": "mcp-fleet-doctor",
-            "score": 5.87,
+            "score": 5.99,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1223,7 +2282,7 @@
           },
           {
             "repo": "fleet-kit",
-            "score": 5.59,
+            "score": 5.7,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1231,7 +2290,7 @@
           },
           {
             "repo": "mdm-fleet",
-            "score": 5.21,
+            "score": 5.33,
             "verdict": "weak",
             "hits": [
               "fleet"
@@ -1252,7 +2311,7 @@
         "severity": 0.5,
         "frequency": 1,
         "rank": 1.8,
-        "rationale": "best match need-radar score 6.3 (weak); layer code-new",
+        "rationale": "best match need-radar score 6.4 (weak); layer code-new",
         "evidence": null,
         "time_to_money": null,
         "risk": null
@@ -1264,7 +2323,7 @@
         "candidates": [
           {
             "repo": "leptos-map-search",
-            "score": 6.82,
+            "score": 6.84,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1274,7 +2333,7 @@
           },
           {
             "repo": "github-kit",
-            "score": 6.49,
+            "score": 6.51,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1284,7 +2343,7 @@
           },
           {
             "repo": "starlight-sites",
-            "score": 6.33,
+            "score": 6.36,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1294,7 +2353,7 @@
           },
           {
             "repo": "web-estate",
-            "score": 5.76,
+            "score": 5.78,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1304,7 +2363,7 @@
           },
           {
             "repo": "docs-core",
-            "score": 5.64,
+            "score": 5.66,
             "verdict": "weak",
             "hits": [
               "rust",
@@ -1333,6 +2392,76 @@
         "risk": null
       },
       {
+        "need_id": "need-65f04724608c6804",
+        "statement": "Cal.com — manual workaround described",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "nightjar",
+            "score": 7.4,
+            "verdict": "weak",
+            "hits": [
+              "com",
+              "workaround"
+            ]
+          },
+          {
+            "repo": "1brc-rust",
+            "score": 6.5,
+            "verdict": "weak",
+            "hits": [
+              "com",
+              "described"
+            ]
+          },
+          {
+            "repo": "xcp-core",
+            "score": 6.04,
+            "verdict": "weak",
+            "hits": [
+              "cal",
+              "com"
+            ]
+          },
+          {
+            "repo": "graceful",
+            "score": 4.38,
+            "verdict": "weak",
+            "hits": [
+              "com",
+              "manual"
+            ]
+          },
+          {
+            "repo": "OmniR-template",
+            "score": 3.84,
+            "verdict": "weak",
+            "hits": [
+              "com",
+              "workaround"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.65,
+        "frequency": 3,
+        "rank": 1.56,
+        "rationale": "best match nightjar score 7.4 (weak); layer code-new",
+        "evidence": 0.2,
+        "time_to_money": 0.5,
+        "risk": 0.2
+      },
+      {
         "need_id": "need-06c6e0fa8a720f08",
         "statement": "inc-forgejo-repo-archive-pool-full",
         "layer": "code-new",
@@ -1359,6 +2488,30 @@
       {
         "need_id": "need-07d09293b7c69698",
         "statement": "inc-rustfmt-edition-mismatch",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
+      },
+      {
+        "need_id": "need-1269aa4dcf742d99",
+        "statement": "inc-nas-pool-snapshot-block-loss",
         "layer": "code-new",
         "candidates": [],
         "demand": {
@@ -1527,6 +2680,30 @@
       {
         "need_id": "need-3055fcc37c715b2e",
         "statement": "inc-mass-sigstop-desktop-freeze",
+        "layer": "code-new",
+        "candidates": [],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.4,
+        "frequency": 1,
+        "rank": 1.2,
+        "rationale": "best match no estate match; layer code-new",
+        "evidence": null,
+        "time_to_money": null,
+        "risk": null
+      },
+      {
+        "need_id": "need-30ceb1be7b5f7594",
+        "statement": "inc-services01-oom-mass-stop",
         "layer": "code-new",
         "candidates": [],
         "demand": {
@@ -1867,7 +3044,7 @@
         "candidates": [
           {
             "repo": "cachyos_sys_dotfiles",
-            "score": 6.77,
+            "score": 6.81,
             "verdict": "weak",
             "hits": [
               "sys-save"
@@ -2356,7 +3533,7 @@
         "candidates": [
           {
             "repo": "fleet-kit",
-            "score": 7.48,
+            "score": 7.49,
             "verdict": "weak",
             "hits": [
               "inc-manifest-parallel-registration-collision"
@@ -2485,7 +3662,7 @@
         "candidates": [
           {
             "repo": "publish-kit",
-            "score": 7.91,
+            "score": 7.92,
             "verdict": "weak",
             "hits": [
               "inc-uring-kit-engine-core-drift"
@@ -2630,6 +3807,77 @@
         "evidence": null,
         "time_to_money": null,
         "risk": null
+      },
+      {
+        "need_id": "need-7a8a77a3831d42ed",
+        "statement": "Supabase — feature request cluster",
+        "layer": "code-new",
+        "candidates": [
+          {
+            "repo": "quest-hive-app",
+            "score": 10.88,
+            "verdict": "partial",
+            "hits": [
+              "supabase",
+              "feature",
+              "request"
+            ]
+          },
+          {
+            "repo": "vane",
+            "score": 9.13,
+            "verdict": "partial",
+            "hits": [
+              "feature",
+              "request",
+              "cluster"
+            ]
+          },
+          {
+            "repo": "FlutterFolio",
+            "score": 8.53,
+            "verdict": "partial",
+            "hits": [
+              "supabase"
+            ]
+          },
+          {
+            "repo": "rankhub_app",
+            "score": 8.49,
+            "verdict": "partial",
+            "hits": [
+              "supabase",
+              "request"
+            ]
+          },
+          {
+            "repo": "ui-text-edit",
+            "score": 7.46,
+            "verdict": "weak",
+            "hits": [
+              "feature",
+              "cluster"
+            ]
+          }
+        ],
+        "demand": {
+          "gpu": false,
+          "vram_gb": null,
+          "ram_gb": null,
+          "disk_gb": null,
+          "cpu_threads": null,
+          "notes": []
+        },
+        "physical": null,
+        "route": "blueprint → orch-build-mvp (new repo)",
+        "leverage": 0,
+        "severity": 0.55,
+        "frequency": 1,
+        "rank": 0.84,
+        "rationale": "best match quest-hive-app score 10.9 (partial); layer code-new",
+        "evidence": 0.2,
+        "time_to_money": 0.5,
+        "risk": 0.2
       }
     ]
   }
