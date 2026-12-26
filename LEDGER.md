@@ -248,3 +248,14 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | clawdius envelope | closed-with-precision | orphan = bare FleetState shape, correctly ignored by deployed eager migration (Persisted-shape fallback mismatch); replaced in envelope form on first mutating fleet verb; incident record updated with final evidence | operator fleet verb (optional) |
 | percentile-kit bump | in test | pin 1.1.0 -> 1.2.0; percentile_report gate running | land on green |
 | PR #3 update | pending | sprint1-wip (obs-queue+exec sections, 8/2/0 green) merges into PR #3 branch after percentile | next train |
+
+## proceed-all round 21 (2026-12-26, the fleet drained its own queues)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| uring-kit hold RESOLVED by fleet | done | coherent set published (uring-kit 0.2.7 + estate-engine-core 0.1.5); consumer pins =0.2.7; pins_held emptied by fleet 2026-12-24 | sprint uring section UNBLOCKED (was deferred on this hold) |
+| percentile-kit + oauth-toolkit bumps | done by fleet | pin-train a8d57b9 (percentile 1.2.0, oauth 0.5.0) — converged with my verified 5/5 gate | — |
+| coverage debt burn started | done by fleet | "coverage: direct suites for loop-retry, breaker, tokenkit" (060ef49) — 3 crates composed | debt 61, sprints continue |
+| decimal-money 2.0.0 + x402 USDC | done by fleet | major bump "USDC opt-in" ties the money lane to x402-gate | x402 security review still queued (starter #31) |
+| estate.yml self-correction | observed | fleet emptied my stale pins_held (held pins no longer in consumer Cargo.toml) — the audit-vs-manifest loop self-corrected | — |
+| sprint uring + rt-perf sections | unblocked | substrate coherent; design doc section 9-10 executable | next train |
