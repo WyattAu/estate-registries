@@ -23,6 +23,20 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # config-single-source | tooling-reality | fleet-sync | target-hygiene |
 # envelope | money-path
 INCIDENTS = [
+    # 2026-12-27, crawlkit run-trace landing (modularity push round 3):
+    # the run-trace emission commit (22addf7d) was pushed with a message
+    # claiming "clippy lib+bins 0 errors" while the verification log
+    # (/tmp/opencode/ck-det.log) contained 2 E0308 errors in the same
+    # bin — the scan accumulator assigned a DateTime into an Instant.
+    # The claim was asserted from the intent to run the gate, not from
+    # reading the gate's output; main's cli bin was uncompilable for
+    # one commit. Caught one commit later when the detectors commit's
+    # own clippy surfaced the same errors.
+    dict(id="inc-gate-claim-cited-unread-log", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="the follow-up commit's clippy surfaced the same E0308s the earlier claim said were absent; grepping the cited log file showed the errors the claim denied",
+         rule="A gate claim in a commit message must cite a log path written AFTER the code it verifies, and the claimant must have read the error count from that log. Intent to run a gate is not a gate result; --no-verify commits double the duty (verify locally, cite the log) because no hook will catch them.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit/src/cli/crawl.rs:652", "/tmp/opencode/ck-det.log"]),
     # 2026-12-27, fundamentals census (modularity push): the census
     # grepped repo NAMES for layer vocabulary ("unit|stat|prob|uncert")
     # and concluded "percentile duplication in four repos, no home
