@@ -23,6 +23,23 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # config-single-source | tooling-reality | fleet-sync | target-hygiene |
 # envelope | money-path
 INCIDENTS = [
+    # 2026-12-27, fundamentals census (modularity push): the census
+    # grepped repo NAMES for layer vocabulary ("unit|stat|prob|uncert")
+    # and concluded "percentile duplication in four repos, no home
+    # crate" — then stats-kit shipped a type-7 quantile module. Hours
+    # later the first consumer integration surfaced percentile-kit
+    # (published 2026-12-15, consumed by crawlkit-budget-check, active
+    # through 2026-12-24): a live estate home for nearest-rank
+    # percentile work that the census never saw. stats-kit's quantile
+    # turned out to be a DIFFERENT definition (type-7 interpolation)
+    # rather than a duplicate, so the repair was boundary documentation,
+    # not retraction — but the miss was real: census by name-grep alone
+    # undercounts the estate's own surfaces.
+    dict(id="inc-census-name-grep-missed-percentile-kit", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="first-consumer integration reached for the percentile surface and the estate home was found by accident (crawlkit-budget-check's percentile-kit link), not by the census that justified the new crate",
+         rule="Estate census searches must span FUNCTION vocabulary (rg for the API surface: percentile|quantile|nearest_rank|estimator names), not just repo-name substrings, and must diff the new artifact against every search hit before declaring a gap. Name greps miss live crates whose names differ from their domain (percentile-kit has no 'stat' in its name).",
+         evidence=["https://crates.io/api/v1/crates/percentile-kit", "crawlkit/crates/crawlkit-budget-check/src/main.rs:12", "https://github.com/WyattAu/stats-kit stats-kit/crates/stats-kit/src/lib.rs"]),
     # 2026-12-27, omniosk B2 gate: every persist cycle reported diag 0xB8
     # ("all sectors written AND verified") and a tick count, yet a
     # boundary-safe whole-disk search of the 256 GB SN720 found ZERO

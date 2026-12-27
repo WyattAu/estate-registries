@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 37,
+  "count": 40,
   "generated_by": "tools/mk_kinds.py",
   "kinds": [
    {
@@ -369,7 +369,40 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.noise-floor",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.site-stamps",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.stats-discipline",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.threshold-calibration",
     "repo_count": 1,
     "repos": [
      "skygauge"
@@ -415,6 +448,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.registries.kinds",
- "updated_at": "2026-12-27T07:51:39Z",
+ "updated_at": "2026-12-27T12:45:06Z",
  "ver": 1
 }

@@ -37,7 +37,10 @@ One address for every envelope kind (EP-6).
 | `skygauge.lag-structure` | 1 | 1 | 1 |
 | `skygauge.mde-analysis` | 1 | 1 | 1 |
 | `skygauge.noise-climatology` | 1 | 1 | 1 |
+| `skygauge.noise-floor` | 1 | 1 | 1 |
 | `skygauge.site-stamps` | 1 | 1 | 1 |
+| `skygauge.stats-discipline` | 1 | 1 | 1 |
+| `skygauge.threshold-calibration` | 1 | 1 | 1 |
 | `skygauge.weather-regression` | 1 | 1 | 1 |
 | `wyatt.seo.ddg-citations` | 1 | 1 | 1 |
 | `wyatt.seo.gsc-queries` | 1 | 1 | 1 |
