@@ -20,7 +20,7 @@ FLEET_RULES = os.path.expanduser("~/.config/opencode/instructions/fleet-rules.md
 SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
-# fleet-sync | target-hygiene | state-envelope
+# fleet-sync | target-hygiene | state-envelope | security
 INCIDENTS = [
     # 2026-12-21/22, QuestHive gates: RUSTC_WRAPPER=distcc on the workstation
     # poisoned the shared cargo target dir twice - builds failed with
@@ -351,6 +351,33 @@ INCIDENTS = [
          rule="Yielding tasks must not assume fairness on exec-core; backpressure/spin patterns need a fair wait primitive or a batch limit in drive(). Composition tests should assert multisets, not scheduler order.",
          evidence=["/home/wyatt/dev/src/github.com/WyattAu/executor-kit/crates/exec-core/src/task.rs:4",
                    "/home/wyatt/dev/src/github.com/WyattAu/executor-kit/crates/exec-core/src/lib.rs:311"]),
+    dict(id="inc-x402-verify-amount-self-compare", date="2026-12-21",
+         klass="security", invariant="inv-money-path",
+         detection="security review: the REQ-2 price check compares catalog price to the gate's own quote (amount_minor copied from requirements) — the control is vacuous; a lax facilitator lets buyers underpay",
+         rule="VerifiedPayment must carry a facilitator-ATTESTED amount (or parsed signed payload); price comparisons reference attested value, never self-derived values.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:131",
+                   "/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/ordering.rs:323"]),
+    dict(id="inc-x402-settle-payload-divergence", date="2026-12-21",
+         klass="security", invariant="inv-money-path",
+         detection="security review: settle sends a reconstructed snake_case payload (no signature, pay_to:'', asset:'', timeout 0) diverging from the verified requirements — correct routing depends wholly on facilitator statefulness",
+         rule="Settle forwards the original verified requirements and raw payment payload intact.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:141"]),
+    dict(id="inc-x402-payer-spoof-budget", date="2026-12-21",
+         klass="security", invariant="inv-money-path",
+         detection="security review: payer falls back to buyer-controlled payment.parsed.payer (only non-empty checked) — fresh payer per request resets the 30/min+500/day budget, and the limiter BTreeMap never evicts (unbounded memory)",
+         rule="Payer identity must be facilitator-attested (fail closed on absent attestation); rate-limiter keys are capped/evicted.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:130",
+                   "/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/ratelimit.rs:109"]),
+    dict(id="inc-x402-health-never-written", date="2026-12-21",
+         klass="security", invariant="inv-money-path",
+         detection="security review: the health snapshot initializes Unknown/Unknown and is never written (health RwLock has only a reader) — /healthz returns permanent 503 and the watchdog restart-loops the stack, wiping in-memory rate-limit buckets every cycle",
+         rule="Paid-path services wire a real periodic health probe (or make the watchdog check match reality); restart loops must not reset security-relevant in-memory state.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/main.rs:223"]),
+    dict(id="inc-x402-no-outbound-timeout", date="2026-12-21",
+         klass="security", invariant="inv-money-path",
+         detection="security review: the facilitator reqwest client has no timeout/connect-timeout — a hung facilitator hangs handlers indefinitely on the paid path (resource exhaustion)",
+         rule="Outbound calls on the paid path carry explicit connect+total timeouts.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:47"]),
     dict(id="inc-orphan-flock-runaway", date="unrecorded",
          klass="fleet-sync", invariant="inv-fleet-sync",
          detection="15-process orphan flock starved agent builds (>24h old, >=50% CPU)",

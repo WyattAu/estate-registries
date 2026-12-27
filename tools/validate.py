@@ -25,7 +25,7 @@ KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.ideas",
          "estate.docs.index")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene",
-           "state-envelope")
+           "state-envelope", "security")
 STATUSES = ("ok", "ambiguous")
 ENVELOPES = ("incidents/aggregate.json", "ontology/terms.json",
              "graph/estate.meta.graph.json", "lint/candidates.json")
