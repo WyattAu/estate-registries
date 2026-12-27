@@ -259,3 +259,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | decimal-money 2.0.0 + x402 USDC | done by fleet | major bump "USDC opt-in" ties the money lane to x402-gate | x402 security review still queued (starter #31) |
 | estate.yml self-correction | observed | fleet emptied my stale pins_held (held pins no longer in consumer Cargo.toml) — the audit-vs-manifest loop self-corrected | — |
 | sprint uring + rt-perf sections | unblocked | substrate coherent; design doc section 9-10 executable | next train |
+
+## proceed-all round 22 (2026-12-27, full estate rescan)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| estate rescan | done | graph regenerated (439 nodes, 3 roots scanned incl forgejo.wyattau.com — fleet added multi-root awareness); reconcile: manifest 442, 13 in-graph-not-manifest, 6 manifest-not-graph (registered, not cloned — legitimate) | weekly rescan cadence justified |
+| 13 divergences dispositioned | done | 10 registered in estate.yml (fetchkit pre-rename active, streamformer-mcp, control-plane, wasm family x4, tachyon-plugins, estate-spread-audit, web-astro); 3 opaque scratch (apps/docs/src) -> audit EXCLUDED with reasons; units-kit errors belong to its in-flight session (registered, publish pending) | ADR-0043 remainder fully executed |
+| audit list-externalization | observed | gh list --limit 1000 widened the visible estate: every unregistered repo now surfaces within one audit loop; 7+ hand-registrations this week = register-on-sight generator (list-3 #1) formally justified by evidence | promote to starter |
