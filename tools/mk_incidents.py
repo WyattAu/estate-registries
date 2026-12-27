@@ -22,6 +22,21 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope | security
 INCIDENTS = [
+    # 2026-12-27 ~05:18, hosting01 (R730 PVE) rebooted unexplained: found at
+    # "up 2 min, load 6.94" while investigating why the x402-gate docker
+    # build died mid-run. services01 (VM 165) and docker01/tenant VMs were
+    # unreachable (100% packet loss) during the reboot; forgejo + traefik +
+    # monitoring + the whole /opt/stacks estate went down with the host.
+    # VMs autostarted with the boot storm; staged deploy state (keys,
+    # gate.toml, repo rsync) survived on the VM disk. Cause of the reboot
+    # was not determined from this workstation (host was already back up;
+    # no console/journal access taken).
+    dict(id="inc-hosting01-unexplained-reboot", date="2026-12-27",
+         klass="fleet-sync", invariant="inv-fleet-sync",
+         detection="a fleet host stops answering entirely (100% packet loss, 'no route to host') while same-zone neighbors still ping; on recovery the host reports a fresh uptime matching the outage window",
+         rule="When a fleet host flaps, check uptime FIRST before diagnosing the workload: a fresh boot explains every downstream symptom at once. Work running on that host (builds, deploys) must be assumed dead and re-run only after the boot storm settles (load falling); staged on-disk state survives, in-flight processes do not.",
+         evidence=["~/dev/src/github.com/WyattAu/need-radar/notes/monetization-pipeline/LEDGER.md",
+                   "~/.config/opencode/AGENTS.md"]),
     # 2026-12-21/22, QuestHive gates: RUSTC_WRAPPER=distcc on the workstation
     # poisoned the shared cargo target dir twice - builds failed with
     # "extern location for tungstenite does not exist ... /build/.../out/
