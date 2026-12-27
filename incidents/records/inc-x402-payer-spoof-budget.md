@@ -13,5 +13,5 @@ status: closed
 **Derived rule.** Payer identity must be facilitator-attested (fail closed on absent attestation); rate-limiter keys are capped/evicted.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:130`
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/ratelimit.rs:109`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/facilitator_roundhouse.rs:130`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/ratelimit.rs:109`

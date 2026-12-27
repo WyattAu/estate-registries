@@ -13,4 +13,4 @@ status: closed
 **Derived rule.** Outbound calls on the paid path carry explicit connect+total timeouts.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:47`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/facilitator_roundhouse.rs:47`

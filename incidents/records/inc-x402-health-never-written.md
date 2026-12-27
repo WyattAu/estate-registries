@@ -13,4 +13,4 @@ status: closed
 **Derived rule.** Paid-path services wire a real periodic health probe (or make the watchdog check match reality); restart loops must not reset security-relevant in-memory state.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/main.rs:223`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate/src/main.rs:223`

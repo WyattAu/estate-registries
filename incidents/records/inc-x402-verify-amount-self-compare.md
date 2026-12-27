@@ -13,5 +13,5 @@ status: closed
 **Derived rule.** VerifiedPayment must carry a facilitator-ATTESTED amount (or parsed signed payload); price comparisons reference attested value, never self-derived values.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:131`
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/ordering.rs:323`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/flow.rs:45`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/flow.rs:151`

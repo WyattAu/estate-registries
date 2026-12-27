@@ -13,4 +13,4 @@ status: closed
 **Derived rule.** Settle forwards the original verified requirements and raw payment payload intact.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/src/facilitator_roundhouse.rs:141`
+- `/home/wyatt/dev/src/github.com/WyattAu/x402-gate/crates/x402-gate-core/src/facilitator_roundhouse.rs:157`
