@@ -18,6 +18,7 @@ from datetime import datetime
 CI = "--ci" in sys.argv
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("estate.registries.incidents", "estate.registries.ontology",
+         "estate.registries.kinds",
          "estate.registries.meta-graph", "estate.registries.lint-candidates",
          "estate.registries.dod", "estate.registries.lifecycle",
          "estate.registries.claims", "estate.registries.cost",
@@ -28,9 +29,11 @@ CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygi
            "state-envelope", "security")
 STATUSES = ("ok", "ambiguous")
 ENVELOPES = ("incidents/aggregate.json", "ontology/terms.json",
-             "graph/estate.meta.graph.json", "lint/candidates.json")
+             "graph/estate.meta.graph.json", "lint/candidates.json",
+             "kinds/registry.json")
 SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
            "ontology/terms.json": "tools/mk_ontology.py",
+           "kinds/registry.json": "tools/mk_kinds.py",
            "dod/registry.json": "tools/mk_dod.py",
            "lifecycle/registry.json": "tools/mk_lifecycle.py",
            "claims/registry.json": "tools/mk_claims.py",

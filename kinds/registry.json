@@ -1,0 +1,398 @@
+{
+ "data": {
+  "count": 35,
+  "generated_by": "tools/mk_kinds.py",
+  "kinds": [
+   {
+    "files": 4,
+    "kind": "bench-hub.result",
+    "repo_count": 1,
+    "repos": [
+     "alloc-suite"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "competitive-intel.index",
+    "repo_count": 1,
+    "repos": [
+     "competitive-intel"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "competitors.index",
+    "repo_count": 1,
+    "repos": [
+     "clawdius-driver"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "estate.registries.need-worklist",
+    "repo_count": 1,
+    "repos": [
+     "estate-registries"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "kiln.design-dna-matrix",
+    "repo_count": 1,
+    "repos": [
+     "kiln-metrics"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "kiln.design-matrix",
+    "repo_count": 1,
+    "repos": [
+     "kiln-metrics"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "kiln.experiments",
+    "repo_count": 1,
+    "repos": [
+     "kiln-metrics"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "kiln.metrics",
+    "repo_count": 1,
+    "repos": [
+     "kiln-metrics"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "kp.seo.gsc-inspect",
+    "repo_count": 1,
+    "repos": [
+     "engineering-standards"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.capacity",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.coverage",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.needs",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.proposals",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.public-feed",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "needradar.signals",
+    "repo_count": 1,
+    "repos": [
+     "need-radar"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "paykit.whatpaid.v1",
+    "repo_count": 1,
+    "repos": [
+     "pay-kit"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 31,
+    "kind": "policylens.golden",
+    "repo_count": 1,
+    "repos": [
+     "policylens"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 31,
+    "kind": "policylens.policydoc",
+    "repo_count": 1,
+    "repos": [
+     "policylens"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "problemminer.crawl-state.v1",
+    "repo_count": 1,
+    "repos": [
+     "problem-miner"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "problemminer.findings-index.v1",
+    "repo_count": 1,
+    "repos": [
+     "problem-miner"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "quant.catalog.v1",
+    "repo_count": 1,
+    "repos": [
+     "tape-kit"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "quant.ff-factors.v1",
+    "repo_count": 1,
+    "repos": [
+     "hydrated-personal-site"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 24,
+    "kind": "quant.fixture.v1",
+    "repo_count": 1,
+    "repos": [
+     "analytics-kit"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 13,
+    "kind": "quant.tape.v1",
+    "repo_count": 2,
+    "repos": [
+     "analytics-kit",
+     "tape-kit"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "reply-watcher.state",
+    "repo_count": 1,
+    "repos": [
+     "reply-watcher"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "sec-reach.reachability-record",
+    "repo_count": 1,
+    "repos": [
+     "hdwallet"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "sg-ingest.series-catalog",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 2,
+    "kind": "sg-score.gate-verdict",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 2,
+    "kind": "skygauge.archive-manifest",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.cushing-anchor",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.lag-structure",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.noise-climatology",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.site-stamps",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "wyatt.seo.ddg-citations",
+    "repo_count": 1,
+    "repos": [
+     "hydrated-personal-site"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "wyatt.seo.gsc-queries",
+    "repo_count": 1,
+    "repos": [
+     "hydrated-personal-site"
+    ],
+    "vers": [
+     1
+    ]
+   }
+  ]
+ },
+ "fmt": "estate.data",
+ "kind": "estate.registries.kinds",
+ "updated_at": "2026-12-27T06:51:03Z",
+ "ver": 1
+}
