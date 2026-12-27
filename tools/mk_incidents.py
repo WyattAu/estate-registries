@@ -22,6 +22,23 @@ SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 # invariant vocabulary (EP-4): config-single-source | tooling-reality |
 # fleet-sync | target-hygiene | state-envelope | security
 INCIDENTS = [
+    # 2026-12-27, omniosk B2 gate: every persist cycle reported diag 0xB8
+    # ("all sectors written AND verified") and a tick count, yet a
+    # boundary-safe whole-disk search of the 256 GB SN720 found ZERO
+    # OMPERSIST/OMTICK/OMNVMEOK magics, and LBA 1 still held "EFI PART"
+    # although the init smoke test wrote a pattern to LBA 1 on every run.
+    # Root cause: the driver never issued NVMe FLUSH — the drive's volatile
+    # write cache accepted every write, answered the read-back verify from
+    # cache (honest-pass, media-never), and the post-run reboot discarded
+    # everything. The scan/parse evidence that DID look real was cache-
+    # consistent, which made the failure invisible from inside the kernel.
+    dict(id="inc-nvme-volatile-cache-ghost-verify", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a write-then-read-back verify passes but an offline whole-device search finds none of the written magic bytes; metadata sectors unchanged after runs that 'verified' writes to them",
+         rule="A block driver's read-back verify is only as durable as the flush behind it: consumer NVMe drives answer reads from a volatile write cache, so write->read->compare passes while nothing reaches NAND, and a reset discards it all. Every persist path must issue FLUSH (opcode 0x00) BEFORE its verify (making the read-back a media check, not a cache check); smoke tests must never target metadata sectors (LBA 1 = the GPT header) that any later flush would commit garbage over.",
+         evidence=["~/dev/src/github.com/WyattAu/os-core/kernels/omniosk-kernel/src/nvme.rs",
+                   "~/dev/src/github.com/WyattAu/os-core/docs/goals/roadmap-5y-sprints.md",
+                   "~/dev/src/github.com/WyattAu/os-core/kernels/omniosk-kernel/src/main.rs"]),
     # 2026-12-27 ~05:18, hosting01 (R730 PVE) rebooted unexplained: found at
     # "up 2 min, load 6.94" while investigating why the x402-gate docker
     # build died mid-run. services01 (VM 165) and docker01/tenant VMs were
