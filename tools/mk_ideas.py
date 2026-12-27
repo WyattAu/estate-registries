@@ -44,8 +44,8 @@ IDEAS = [
     dict(id="idea-ptrace-policy", title="decide ptrace_scope policy vs probe toolkit as sanctioned path", status="candidate"),
     dict(id="idea-telemetry-lake-home", title="services01 vs hosting01 for the telemetry lake before it bifurcates", status="candidate"),
     # modularity push (2026-12-26 session, proceed-all directive)
-    dict(id="idea-units-kit-adoption-sweep", title="migrate ~400 unit-literal sites to units-kit (units::bytes / units::time)", status="candidate",
-         note="2026-12-26 survey: ferro 58, ai-memory 52, Tachyon 38, ironclaw 35, pdfcraft 34, chisel-doc 31, CivitForge 22, clawdius* 21×3, aether-core 21, impeccable 20, QuestHive 18, suture 17 src sites; lint const-dup candidates is the worklist; start with ferro/ai-memory/ironclaw/pdfcraft exemplars"),
+    dict(id="idea-units-kit-adoption-sweep", title="migrate ~400 unit-literal sites to units-kit (units::bytes / units::time)", status="landed-v0",
+         note="units-kit 0.2.0 published on crates.io 2026-12-27 (limits:: usize mirrors added for limit sites); exemplar clusters migrated with gates green: ferro wasm-host, ai-memory workstream 11 sites, pdfcraft xtask 5 sites, ironclaw in flight; lint const-dup queue retains the 56-repo list for the continuing sweep"),
     dict(id="idea-physical-constants-tier", title="add a measured-constants tier to units-kit when ≥3 consumers exist", status="candidate",
          note="EP-3 gate: 2026-12-26 rg survey of *.rs found zero duplication of c/h/k_B/N_A/g literals — no tier until real consumers; extraction is earned, not speculative"),
     dict(id="idea-workflow-schemas", title="workflow phases as validated estate.data (orch/clawdius/crawlkit phase contracts)", status="candidate",
@@ -54,8 +54,8 @@ IDEAS = [
          note="envelope carries fmt/ver/kind but no schema; wasm/lean/python consumers validate against published schemas instead of re-reading Rust; kind owners publish, lint checks presence"),
     dict(id="idea-skill-trigger-evals", title="per-skill trigger evals + cost budgets in standards-dist projections", status="candidate",
          note="skills are canon-projected with SC-11 staleness gates; trigger fixtures (prompt → expected skill) would eval projections the way route.py --eval gates the pattern router"),
-    dict(id="idea-pattern-node-gaps", title="11 incident classes no decision-graph node covers — operator triage for new nodes", status="candidate",
-         note="2026-12-26 incident-grounding run (27 incidents → nodes, 71/71 eval): durable-state placement/envelope, cache capacity bounding, wire-contract compat audit, evidence freshness, backup completion proof, alert-paired remediation, snapshot-pin retention, runtime-native GC, derived-artifact tracking; EP-8: operator decides which become canon nodes"),
+    dict(id="idea-pattern-node-gaps", title="11 incident classes no decision-graph node covers — operator triage for new nodes", status="landed-v0",
+         note="landed 2026-12-27 as pattern-standards 47f926c: N32 durable state placement, N33 regenerable resource bounding, N34 wire/format compatibility, N35 evidence freshness & paired remediation; check-canon 35 nodes green, route-eval 80/80"),
 ]
 
 
