@@ -63,6 +63,7 @@ INCIDENTS = [
          # because reboots happen. Root-cause ownership sits with the
          # trade-tester domain, not this pipeline; the pipeline's own
          # exposure is only deploy-time (re-run after boot storm settles).
+         ),
     # 2026-12-21/22, QuestHive gates: RUSTC_WRAPPER=distcc on the workstation
     # poisoned the shared cargo target dir twice - builds failed with
     # "extern location for tungstenite does not exist ... /build/.../out/

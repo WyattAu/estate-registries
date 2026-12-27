@@ -276,7 +276,7 @@
     "owner": "Wyatt Au",
     "path": "policy/EXTRACTION-POLICY.md",
     "relates_to": [],
-    "sha256": "7356d6875b3c4ff4ab4da2d79762a0719d5b216e2f42692cd153182a1c2e3522",
+    "sha256": "73a587482df65055515c6201ab1c91cddf68e5c8e0c1e03eaeed7ae564f765d4",
     "status": "accepted",
     "superseded_by": "",
     "supersedes": [],
@@ -288,6 +288,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-27T06:21:16Z",
+ "updated_at": "2026-12-27T07:47:11Z",
  "ver": 1
 }
