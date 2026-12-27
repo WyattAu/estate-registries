@@ -10,6 +10,8 @@ Deterministic checks, each seeded by a policy rule:
   const-dup   — unit-scale literals re-derived in estate src (EP-3: ≥3
                consumers → adopt units-kit; proposal only, never a
                mechanical migration)
+  schema-gap  — estate.data kinds with no published JSON Schema in
+               schemas/kinds/ (track E: language-neutral validation)
 Output: lint/candidates.json (estate.data) + stdout summary ≤12 lines.
 Exit 0 unless the linter itself errors; candidates are not failures.
 """
@@ -158,12 +160,46 @@ def scan_graph(candidates):
             })
 
 
+def scan_schema_gaps(candidates):
+    """Kinds present in this canon's registries but lacking a published
+    schema in schemas/kinds/ -> proposal (track E)."""
+    kinds_dir = os.path.join(REPO, "schemas", "kinds")
+    covered = set()
+    if os.path.isdir(kinds_dir):
+        for fn in os.listdir(kinds_dir):
+            if fn.endswith(".schema.json"):
+                covered.add(fn[: -len(".schema.json")])
+    registry_dir = os.path.join(REPO)
+    for dirpath, _, filenames in os.walk(registry_dir):
+        if any(seg in dirpath for seg in ("/schemas", "/tools", "/.git")):
+            continue
+        for fn in filenames:
+            if not fn.endswith(".json"):
+                continue
+            path = os.path.join(dirpath, fn)
+            try:
+                with open(path) as f:
+                    doc = json.load(f)
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(doc, dict) and doc.get("fmt") == "estate.data":
+                kind = doc.get("kind", "")
+                if kind and kind not in covered:
+                    candidates.append({
+                        "type": "schema-gap", "kind": kind,
+                        "file": os.path.relpath(path, REPO),
+                        "rule": "track E: publish a JSON Schema in schemas/kinds/%s.schema.json so non-Rust consumers can validate" % kind,
+                    })
+                    break  # one candidate per kind is enough
+
+
 def main():
     candidates = []
     scan_prose(candidates)
     scan_ontology(candidates)
     scan_graph(candidates)
     scan_constants(candidates)
+    scan_schema_gaps(candidates)
     agg = envelope("estate.registries.lint-candidates", {
         "generated_by": "lint/lint.py",
         "count": len(candidates),

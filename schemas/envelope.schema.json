@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/WyattAu/estate-registries/main/schemas/envelope.schema.json",
+  "title": "estate.data envelope v1",
+  "description": "The estate data standard (OMNI-CORE): every durable JSON state file is wrapped in this envelope. Loaders validate kind and reject unknown versions. Schema registry seed (track E, 2026-12-27): per-kind schemas live in schemas/kinds/.",
+  "type": "object",
+  "required": ["fmt", "ver", "kind", "updated_at", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "fmt": {"const": "estate.data"},
+    "ver": {"const": 1},
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+      "description": "Namespaced identifier: <crate>.<purpose>. A file of one kind is never loaded as another."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 UTC timestamp of the last generation."
+    },
+    "data": {"type": "object"}
+  }
+}
