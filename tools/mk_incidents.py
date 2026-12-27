@@ -39,7 +39,7 @@ INCIDENTS = [
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="first-consumer integration reached for the percentile surface and the estate home was found by accident (crawlkit-budget-check's percentile-kit link), not by the census that justified the new crate",
          rule="Estate census searches must span FUNCTION vocabulary (rg for the API surface: percentile|quantile|nearest_rank|estimator names), not just repo-name substrings, and must diff the new artifact against every search hit before declaring a gap. Name greps miss live crates whose names differ from their domain (percentile-kit has no 'stat' in its name).",
-         evidence=["https://crates.io/api/v1/crates/percentile-kit", "crawlkit/crates/crawlkit-budget-check/src/main.rs:12", "https://github.com/WyattAu/stats-kit stats-kit/crates/stats-kit/src/lib.rs"]),
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit-budget-check/src/main.rs:12", "/home/wyatt/dev/src/github.com/WyattAu/percentile-kit/src/lib.rs:51", "/home/wyatt/dev/src/github.com/WyattAu/stats-kit/crates/stats-kit/src/quantile.rs:12"]),
     # 2026-12-27, omniosk B2 gate: every persist cycle reported diag 0xB8
     # ("all sectors written AND verified") and a tick count, yet a
     # boundary-safe whole-disk search of the 256 GB SN720 found ZERO

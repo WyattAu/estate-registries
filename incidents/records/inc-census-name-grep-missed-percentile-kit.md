@@ -13,6 +13,6 @@ status: closed
 **Derived rule.** Estate census searches must span FUNCTION vocabulary (rg for the API surface: percentile|quantile|nearest_rank|estimator names), not just repo-name substrings, and must diff the new artifact against every search hit before declaring a gap. Name greps miss live crates whose names differ from their domain (percentile-kit has no 'stat' in its name).
 
 **Evidence.**
-- `https://crates.io/api/v1/crates/percentile-kit`
-- `crawlkit/crates/crawlkit-budget-check/src/main.rs:12`
-- `https://github.com/WyattAu/stats-kit stats-kit/crates/stats-kit/src/lib.rs`
+- `/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit-budget-check/src/main.rs:12`
+- `/home/wyatt/dev/src/github.com/WyattAu/percentile-kit/src/lib.rs:51`
+- `/home/wyatt/dev/src/github.com/WyattAu/stats-kit/crates/stats-kit/src/quantile.rs:12`
