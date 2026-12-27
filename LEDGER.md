@@ -267,3 +267,12 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | estate rescan | done | graph regenerated (439 nodes, 3 roots scanned incl forgejo.wyattau.com — fleet added multi-root awareness); reconcile: manifest 442, 13 in-graph-not-manifest, 6 manifest-not-graph (registered, not cloned — legitimate) | weekly rescan cadence justified |
 | 13 divergences dispositioned | done | 10 registered in estate.yml (fetchkit pre-rename active, streamformer-mcp, control-plane, wasm family x4, tachyon-plugins, estate-spread-audit, web-astro); 3 opaque scratch (apps/docs/src) -> audit EXCLUDED with reasons; units-kit errors belong to its in-flight session (registered, publish pending) | ADR-0043 remainder fully executed |
 | audit list-externalization | observed | gh list --limit 1000 widened the visible estate: every unregistered repo now surfaces within one audit loop; 7+ hand-registrations this week = register-on-sight generator (list-3 #1) formally justified by evidence | promote to starter |
+
+## proceed-all round 23 (2026-12-27, sprint complete on PR branch)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| sprint sections 9-11 landed | done | subagent's uring (pure+kernel legs) + rt-perf sections recovered from interrupted run, u64 casts fixed, gate green 11/0/2 on the merged PR branch | PR #3 CI; merge extracts sections 1-11 |
+| PR #3 branch synced | done | sprint1-wip merged into sprint1-conc-composition (clean merge), pushed — PR #3 now carries the full 11-section suite | CI green -> merge extracts; version unification (wip hold-pins vs master 0.2.7) resolved at merge time |
+| units-kit publish verified | done | crates.io units-kit 0.2.0 live — the last 2 audit errors clear on next online audit | fleet's units-kit session continues |
+| clawdius envelope | steady-pending | still bare: converts on first mutating fleet verb (operator telegram) or archives as stale-orphan | operator trigger |
