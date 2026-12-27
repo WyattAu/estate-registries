@@ -54,7 +54,15 @@ INCIDENTS = [
          detection="a fleet host stops answering entirely (100% packet loss, 'no route to host') while same-zone neighbors still ping; on recovery the host reports a fresh uptime matching the outage window",
          rule="When a fleet host flaps, check uptime FIRST before diagnosing the workload: a fresh boot explains every downstream symptom at once. Work running on that host (builds, deploys) must be assumed dead and re-run only after the boot storm settles (load falling); staged on-disk state survives, in-flight processes do not.",
          evidence=["~/dev/src/github.com/WyattAu/need-radar/notes/monetization-pipeline/LEDGER.md",
-                   "~/.config/opencode/AGENTS.md"]),
+                   "~/.config/opencode/AGENTS.md"],
+         # 2026-12-27 follow-up: the reboot is RECURRING (last -x: crashes
+         # Dec 22, Dec 25, Dec 27 00:39 + 05:18 — ~48h cadence) and the
+         # trade-tester fleet already treats it as expected: its Dec-26
+         # 'reboot-storm migration' (gen_recorder_units.py) compiled the
+         # supervisor while-loops into boot-enabled units specifically
+         # because reboots happen. Root-cause ownership sits with the
+         # trade-tester domain, not this pipeline; the pipeline's own
+         # exposure is only deploy-time (re-run after boot storm settles).
     # 2026-12-21/22, QuestHive gates: RUSTC_WRAPPER=distcc on the workstation
     # poisoned the shared cargo target dir twice - builds failed with
     # "extern location for tungstenite does not exist ... /build/.../out/
