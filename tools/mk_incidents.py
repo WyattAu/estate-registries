@@ -19,8 +19,9 @@ AGENTS_HOME = os.path.expanduser("~/AGENTS.md")
 FLEET_RULES = os.path.expanduser("~/.config/opencode/instructions/fleet-rules.md")
 SYS_CHECK = os.path.expanduser("~/.local/share/chezmoi/scripts/sys-check")
 
-# invariant vocabulary (EP-4): config-single-source | tooling-reality |
-# fleet-sync | target-hygiene | state-envelope | security
+# invariant vocabulary (EP-4, registered in policy/EXTRACTION-POLICY.md):
+# config-single-source | tooling-reality | fleet-sync | target-hygiene |
+# envelope | money-path
 INCIDENTS = [
     # 2026-12-27, omniosk B2 gate: every persist cycle reported diag 0xB8
     # ("all sectors written AND verified") and a tick count, yet a
@@ -711,6 +712,90 @@ INCIDENTS = [
          detection="zpool status pool_HDD_x2 reports a permanent data error (ZFS-8000-8A) confined to one auto-snapshot block; mirror stays ONLINE and SMART passes on both members while one member accumulates READ/CKSUM errors",
          rule="Snapshot-only unrepairable blocks on a healthy mirrored pool: confirm the live file is gone and the snapshot has no holds, destroy that single snapshot, then zpool clear; treat rising CKSUM counts plus falling SMART normalized scores on an aging mirror member as a replace-at-next-window signal even while overall-health passes.",
          evidence=["~/.local/share/chezmoi/scripts/sys-check:664"]),
+    # 2026-12-27, bench-metrics CI: a new workflow copied its dtolnay
+    # rust-toolchain pin (with a "1.85.0" version comment) from an older
+    # repo workflow instead of the rust-kit canon; estate code now uses
+    # let-chains, so every bench job died with E0658 ("let expressions
+    # in this position are unstable") before running a single bench.
+    # The pin SHA itself was valid - it pinned a Rust version too old
+    # for the code. Fix: copy pins from rust-kit.yml (the canon), whose
+    # SHA tracks stable; version comments on action SHAs rot silently.
+    dict(id="inc-bench-ci-stale-toolchain-pin", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a freshly added workflow fails with E0658 let-chain errors in code that builds green on the workstation",
+         rule="New GitHub workflows MUST copy action pins from rust-kit.yml (the CI-CORE canon), not from other repos' workflow files: the same action appears with different SHAs across repos, and a stale pin silently downgrades the language version. Verify a new workflow with a workflow_dispatch run before trusting its schedule.",
+         evidence=["~/dev/src/github.com/WyattAu/fetch-kit/.github/workflows/bench-metrics.yml",
+                   "~/dev/src/github.com/WyattAu/engineering-standards/.github/workflows/rust-kit.yml"]),
+    # 2026-12-27, bench-metrics CI: uring-kit and aperture-vault bench
+    # jobs failed on the runner because their crates reference sibling
+    # estate repos via [patch.crates-io] path = "../engine-core" and
+    # path = "../../../mp4-core" - actions/checkout only fetches the
+    # triggering repo, so the patched crates' manifests could not load.
+    # Fix: explicit sibling clone steps before cargo bench.
+    dict(id="inc-bench-ci-sibling-path-deps", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a cargo command fails on CI with 'failed to load manifest for workspace member' or 'patch location ... does not contain packages matching', naming a path outside the checkout",
+         rule="Any repo with path dependencies or [patch] entries pointing OUTSIDE the repo root (the estate sibling-checkout pattern) needs explicit git clone steps for those siblings in every CI job that runs cargo. Locate the siblings by scanning crate manifests for path dependencies that resolve outside the repo root.",
+         evidence=["~/dev/src/github.com/WyattAu/uring-kit/Cargo.toml",
+                   "~/dev/src/github.com/WyattAu/aperture-vault/crates/probe/Cargo.toml",
+                   "~/dev/src/github.com/WyattAu/uring-kit/.github/workflows/bench-metrics.yml"]),
+    # 2026-12-27, estate-metrics: `estate-metrics collect all --repo .`
+    # recorded snapshots under the repo name "." - Path::new(".").file_name()
+    # is None, so the fallback used the raw path. The bogus row made
+    # /repos/./ resolve 404 and crashed report generation. Purged from D1;
+    # report fetch hardened; the CLI should reject relative-dot repo paths.
+    dict(id="inc-metrics-repo-dot-path", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-envelope",
+         detection="a metrics report or API call 404s on a repo whose name is punctuation ('.') while the warehouse lists it in /repos",
+         rule="Metric collectors MUST derive repo identity from --slug or an absolute path: Path::file_name('.') returns None, so passing '.' (or any trailing-slash-relative path) silently writes a bogus repo row into durable state. Validate at the CLI boundary; prefer the slug argument everywhere.",
+         evidence=["~/dev/src/github.com/WyattAu/estate-metrics/crates/metrics-cli/src/collectors/all.rs",
+                   "~/dev/src/github.com/WyattAu/estate-metrics/crates/metrics-cli/src/report.rs"]),
+    # 2026-12-27, advisory triage: three successive sweeps of
+    # `cargo tree -i <pkg>` produced wrong PHANTOM verdicts before a
+    # control test caught the instrument. Failure modes: (1) the
+    # --workspace variant errors on single-package crates while plain
+    # -i succeeds; (2) stderr was discarded, hiding both the real error
+    # and the live-resolution noise; (3) the loop never cd'd into the
+    # repo, so cargo ran in the estate root. A control case (serde_json
+    # in a repo that certainly uses it) exposed all three.
+    dict(id="inc-cargo-tree-instrument-control", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a batch classification tool marks nearly everything one way (all PHANTOM or all INSTRUMENT-ERR), including entries that cannot be",
+         rule="Before trusting a new batch classification instrument, run it against a known-positive control (a package that is certainly in the graph) and a known-negative; never discard stderr for triage tools; per-repo commands must set the working directory (or use --manifest-path). A uniform verdict is a red flag for a broken instrument, not a clean estate.",
+         evidence=["~/.local/state/hydrated-personal-site-ledger.md"]),
+    # 2026-12-27, advisory tooling: blobkit gitignores Cargo.lock, so
+    # cargo audit reads whatever lock happens to exist locally and
+    # advisory fixes cannot be shipped or verified per-commit (the
+    # quinn bump has no commit to land in). Advisory coverage for the
+    # repo is advisory-only until the lock is committed.
+    dict(id="inc-lockfile-gitignored-audit-gap", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="cargo audit reports N vulnerabilities for a repo but `git ls-files Cargo.lock` is empty - the counted state is not reviewable or shippable",
+         rule="Every repo whose advisories are tracked MUST commit Cargo.lock (workspace apps and any audited crate). Repos that deliberately omit it must be excluded from estate advisory counts or flagged as reduced-guarantee in the report, never silently averaged in.",
+         evidence=["~/dev/src/github.com/WyattAu/blobkit/.gitignore"]),
+    # 2026-12-27, web-estate deploys: `bun run build 2>&1 | tail -2 &&
+    # wrangler pages deploy` shipped stale dist twice (docs site, then
+    # directory) because the pipeline's exit status is tail's 0 - the
+    # build failure was invisible and the deploy proceeded. Fix: check
+    # PIPESTATUS or run the build without a pipe before deploying.
+    dict(id="inc-piped-build-hides-exit", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="a deploy succeeds and the artifact is older than the source changes; the build step's failure only shows up in the piped tail output",
+         rule="Never chain a deploy (or any downstream step) onto a piped build command: `cmd 2>&1 | tail` returns tail's exit code. Use PIPESTATUS[0], capture to a file and check $?, or run the build unpiped. A successful deploy of a stale artifact is worse than a failed deploy.",
+         evidence=["~/dev/src/github.com/WyattAu/web-estate/apps/directory/package.json"]),
+    # 2026-12-27, advisory triage: cargo audit counts every package in
+    # Cargo.lock, including optional-dep packages behind features no
+    # default build enables (accessctl's rsa chain sits behind the
+    # non-default `tokenkit` feature; 5 of auditlog's 6 are
+    # feature-gated). The lockfile-wide count is the conservative upper
+    # bound; the default-graph count (cargo tree --locked -i) is what
+    # default builds actually carry. Both are real; only the
+    # classification makes the queue prioritizable.
+    dict(id="inc-advisory-reachability-two-tier", date="2026-12-27",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="an estate-wide advisory total does not match the sum of packages reachable in default builds; triage by count alone over- or under-prioritizes repos",
+         rule="Advisory triage MUST classify reachability before prioritizing: `cargo audit --json` for the list, then `cargo tree --locked -i <pkg>` per package for default-graph reachability. Record the audit count as the upper bound; a future warehouse refinement records both. Remediation priority follows the default-graph tier.",
+         evidence=["~/dev/src/github.com/WyattAu/estate-metrics/reports/advisory-remediation.md"]),
 ]
 
 RECORD_TMPL = """---
