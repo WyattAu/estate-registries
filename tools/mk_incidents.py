@@ -796,6 +796,12 @@ INCIDENTS = [
          detection="an estate-wide advisory total does not match the sum of packages reachable in default builds; triage by count alone over- or under-prioritizes repos",
          rule="Advisory triage MUST classify reachability before prioritizing: `cargo audit --json` for the list, then `cargo tree --locked -i <pkg>` per package for default-graph reachability. Record the audit count as the upper bound; a future warehouse refinement records both. Remediation priority follows the default-graph tier.",
          evidence=["~/dev/src/github.com/WyattAu/estate-metrics/reports/advisory-remediation.md"]),
+    dict(id="inc-gate-red-push", date="2026-12-27",
+         klass="gate-integrity", invariant="inv-gate-integrity",
+         detection="engineering-standards session pushed commit 25982ea while check-standards-index.py reported 1 finding (constitution hub lacked the SM-2 stamp ADR-0053's header check requires); the agent read the finding count and pushed anyway, then fixed forward in d31349b. Self-reported via SM-12 (estate-registries#1)",
+         rule="A commit lands only with its gates green; a finding is resolved before commit or waived fail-closed (SM-6: owner, expiry, reason at the point of use). The finding count is read, not skimmed.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:97",
+                   "/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0053-canon-indexed-l1-standards.md"]),
 ]
 
 RECORD_TMPL = """---
