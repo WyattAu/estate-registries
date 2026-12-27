@@ -1,3 +1,12 @@
+---
+doc-format: v1
+kind: adr
+id: ADR-0004
+status: proposed
+version: 1
+oracle: policy/EXTRACTION-POLICY.md
+relates-to: []
+---
 # 0004: gate integrity: findings resolve before commit, or fail-closed waivers
 
 - **Status**: Proposed

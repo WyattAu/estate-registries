@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 18,
+  "count": 19,
   "docs": [
    {
     "id": "ADR-0001",
@@ -44,6 +44,20 @@
     "superseded_by": "",
     "supersedes": [],
     "title": "ADR-0003: Estate metrics registry (collect, never write, per-repo data)",
+    "version": 1
+   },
+   {
+    "id": "ADR-0004",
+    "kind": "adr",
+    "oracle": "policy/EXTRACTION-POLICY.md",
+    "owner": "",
+    "path": "adr/0004-gate-integrity-invariant.md",
+    "relates_to": [],
+    "sha256": "13d3c10d849e7be54a016b98cadf945244f7f6725fad4c67e5f28f07b7bf885e",
+    "status": "proposed",
+    "superseded_by": "",
+    "supersedes": [],
+    "title": "0004: gate integrity: findings resolve before commit, or fail-closed waivers",
     "version": 1
    },
    {
@@ -288,6 +302,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.docs.index",
- "updated_at": "2026-12-27T07:47:11Z",
+ "updated_at": "2026-12-27T07:51:32Z",
  "ver": 1
 }
