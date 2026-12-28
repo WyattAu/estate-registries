@@ -842,6 +842,12 @@ INCIDENTS = [
          rule="A commit lands only with its gates green; a finding is resolved before commit or waived fail-closed (SM-6: owner, expiry, reason at the point of use). The finding count is read, not skimmed.",
          evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:97",
                    "/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0053-canon-indexed-l1-standards.md"]),
+    dict(id="inc-warploom-wrong-pr-merge", date="2026-12-28",
+         klass="gate-integrity", invariant="inv-gate-integrity",
+         detection="campaign merge-pass agent (batch 15a) retried a failed merge with a stale PR number and merged warploom's unrelated dependabot PR #1 (action-gh-release 2->3, CI failing on main); CI went red within minutes",
+         rule="Merge-pass agents must re-resolve the PR number from the repo's open-PR list immediately before every merge attempt (never reuse a parsed number across repos); an erroneous merge is reverted first (UO-5), then recorded.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/UPDATE-OPS-STANDARD.md",
+                   "/home/wyatt/dev/src/github.com/WyattAu/warploom/.github/workflows/release.yml"]),
 ]
 
 RECORD_TMPL = """---
