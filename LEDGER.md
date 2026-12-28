@@ -276,3 +276,13 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | PR #3 branch synced | done | sprint1-wip merged into sprint1-conc-composition (clean merge), pushed — PR #3 now carries the full 11-section suite | CI green -> merge extracts; version unification (wip hold-pins vs master 0.2.7) resolved at merge time |
 | units-kit publish verified | done | crates.io units-kit 0.2.0 live — the last 2 audit errors clear on next online audit | fleet's units-kit session continues |
 | clawdius envelope | steady-pending | still bare: converts on first mutating fleet verb (operator telegram) or archives as stale-orphan | operator trigger |
+
+## proceed-all round 24 (2026-12-28, first double-cycle judged)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| Monday cycle 2 judged | done | pin-train opened PR #6 (money-family: double-entry/invoice-kit/ledger-pg/pay-kit — found drift beyond my predictions, cooldown math correct); concept-lint ran | PR #6 CI gates; merge extracts |
+| PR #4 verified MERGED | done | the full dispatcher->red-CI->port->merge cycle completed end-to-end by the fleet | pattern proven for all future trains |
+| PR #3 | pending CI | branch carries all 11 sections (11/0/2 local); merge-time item: version unification (branch hold-pins 0.2.1/0.1.1 vs master coherent 0.2.7/0.1.5) | resolve at merge |
+| candidate surge classified | done | 68 = 56 const-dup (units-kit sprint input) + 12 schema-gap (NEW fleet detector — maps to list-3 #41 schema registry; 12 gaps = its worklist) | schema-registry build promoted: has evidence now |
+| queue-drain trigger | tripped | candidates 0->56->68, debt 48->61, nodes 399->439 in one week — drain capacity is the constraint | sprint lanes + dispatchers = the response, per doctrine |
