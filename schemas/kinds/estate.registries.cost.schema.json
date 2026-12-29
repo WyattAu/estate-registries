@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "data": {
+   "type": "object"
+  },
+  "fmt": {
+   "const": "estate.data"
+  },
+  "kind": {
+   "const": "estate.registries.cost"
+  },
+  "updated_at": {
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+   "type": "string"
+  },
+  "ver": {
+   "const": 1
+  }
+ },
+ "required": [
+  "fmt",
+  "ver",
+  "kind",
+  "updated_at",
+  "data"
+ ],
+ "title": "estate.registries.cost",
+ "type": "object"
+}

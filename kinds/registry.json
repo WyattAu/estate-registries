@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 40,
+  "count": 41,
   "generated_by": "tools/mk_kinds.py",
   "kinds": [
    {
@@ -358,6 +358,17 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.noise-attribution",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.noise-climatology",
     "repo_count": 1,
     "repos": [
@@ -448,6 +459,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.registries.kinds",
- "updated_at": "2026-12-27T13:17:49Z",
+ "updated_at": "2026-12-29T11:57:04Z",
  "ver": 1
 }
