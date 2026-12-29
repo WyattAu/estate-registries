@@ -714,7 +714,7 @@ INCIDENTS = [
          detection="NAS pool full twice within 24h although archives had been pruned: zfs list -t snapshot showed vzdump@auto-* snapshots pinning 68G and 28.7G of already-deleted archive blocks; the nightly recursive snapshot task captured pool_HDD_x2/vzdump.",
          rule="A prune frees nothing while a snapshot pins the deleted blocks: exclude backup-target datasets from the recursive snapshot task and destroy stale @auto-* snapshots after every prune; alert on any snapshot holding >5G.",
          evidence=["~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/plans/nas-services-migration.md"]),
-    dict(id="inc-mass-sigstop-desktop-freeze", date="2026-12-18",
+    dict(id="inc-sigstop-desktop-freeze-dec18", date="2026-12-18",
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="the whole desktop session froze twice after SIGSTOP-ing processes by nice class: on this workstation the legacy -4 population IS the desktop, not batch compute",
          rule="Never freeze processes by nice value. Identify batch work by worker binary (rustc, miri, lake); for low-impact background work use ionice -c3 instead of stopping anything. A stopped process cannot log or finish, so prefer every reversible lever over SIGSTOP.",

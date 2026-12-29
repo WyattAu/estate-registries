@@ -1,6 +1,6 @@
 ---
 id: inc-mass-sigstop-desktop-freeze
-date: 2026-12-18
+date: 2026-12-27
 class: tooling-reality
 invariant: inv-tooling-reality
 status: closed
@@ -8,9 +8,9 @@ status: closed
 
 # inc-mass-sigstop-desktop-freeze
 
-**Detection.** the whole desktop session froze twice after SIGSTOP-ing processes by nice class: on this workstation the legacy -4 population IS the desktop, not batch compute
+**Detection.** SIGSTOP-ing processes by nice class froze the entire desktop session twice: on this box the legacy -4 population is the whole desktop (terminals, apps, portals), not batch compute
 
-**Derived rule.** Never freeze processes by nice value. Identify batch work by worker binary (rustc, miri, lake); for low-impact background work use ionice -c3 instead of stopping anything. A stopped process cannot log or finish, so prefer every reversible lever over SIGSTOP.
+**Derived rule.** Batch work is identified by worker binary (rustc/miri/lake), never by nice value; low-impact ops use ionice -c3 (idle IO class) instead of freezing.
 
 **Evidence.**
-- `~/dev/src/github.com/WyattAu/SimpleInfrastructureStack/docs/incident-2026-12-18-mass-sigstop-desktop-freeze.md`
+- `/home/wyatt/.config/opencode/AGENTS.md:168`
