@@ -304,3 +304,22 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | PR #3 MERGED | done | squash into estate-integration main (12-29): 11-section conc composition suite on the coherent 0.2.7 substrate; version unification resolved (hold pins retired) | conc family debt findings close on next audit run |
 | money-family chain complete | done | PR #6 merged (pipe/ap/report/vat/group/ledger chain, double-entry =0.1.2 estate-wide) | — |
 | coverage-debt net movement | observed | 61 -> 66: growth-driven new-repo debt outpaced the conc closure in the same window — drain capacity remains the constraint (list-3 lane pattern) | family sprints continue: net 13, data 9 |
+
+## proceed-all round 27 (2026-12-29, neglect audit — every item dispositioned)
+
+| Item | Disposition | Evidence |
+|---|---|---|
+| 3 fresh audit errors (12-26) | cleared: email-lint = stale cache (registered+published same day); maison-730 + outreach cluster + x402-gate registered | estate.yml, audit errors 5->0 |
+| conc family (12 crates) | CLOSED via PR #3 merge (11-section suite on master, coherent 0.2.7) | audit debt 66->54 after merge-era scan |
+| PR #4 money train | MERGED (fleet ported the breakage; loop completed end-to-end) | PR #4 MERGED |
+| PR #6 money train | MERGED (cascade completed: vat-mtd 0.1.8 + accounting-api 0.2.0 released; vet 16 entries; 413 checks pass) | squash 12-29T03:45 |
+| rt-perf drift | ANOMALY recorded: audit attributes a =0.1.0 pin to estate-integration but grep finds NO rt-perf pin anywhere in the repo — estate-audit owner investigation (attribution accuracy) | grep evidence in round-27 session |
+| tokenkit 2.0.0 drift | cooldown-pending (major; 11d calendar governs; not overdue without publish-date evidence) | drift finding |
+| uring-http debt (31d, zero consumers) | worklist: net-family composition candidate (sprint-1 composed uring-kit; uring-http-kit is the adjacent server crate) | debt finding |
+| clawdius envelope | steady-pending: converts on first mutating fleet verb (operator telegram); deployed eager migration correct (shape mismatch diagnosed) | incident final evidence |
+| NAS scope | operator one-time confirm | — |
+| fire drill | Jan 15 | scheduled |
+| L0 | measured 5,739 under 6,000 budget (tiktoken) | round 20 |
+| x402 review | handed off (docs in repo, 5 inv-money-path incidents) | owner: top-3 before deploy |
+| units-kit 56 const-dup | fleet's sprint (units-kit 0.2.0 published; adoption = kit owners) | worklist durable |
+| coverage debt 54 | net 13, data 9, conc CLOSED (11-section suite merged) | audit + sprint doc |
