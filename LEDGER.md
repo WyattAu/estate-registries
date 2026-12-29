@@ -296,3 +296,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | x402 security review | delivered + handed off | registry: 5 inv-money-path incidents; x402-gate docs/SECURITY-REVIEW-2026-12-21.md (08c7450) | owner: top-3 fixes BEFORE deploy prep goes live (deployment prep observed in-flight) |
 | money-family chain complete | done by fleet + verified | double-entry 0.1.2, ap-kit 0.1.6, report-kit 0.2.4, vat-return 0.1.13, group-kit 0.2.5, pipe-kit 0.1.1-set, invoice-kit 2.0.1 — all published, all coherent (double-entry =0.1.2 across) | — |
 | fleet self-correction observed | done | fleet emptied stale pins_held; multi-root graph landed; audit widened to 1000 (list truncation bug fixed by fleet) | — |
+
+## proceed-all round 26 (2026-12-29, PR #3 MERGED — sprint 1 complete)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| PR #3 MERGED | done | squash into estate-integration main (12-29): 11-section conc composition suite on the coherent 0.2.7 substrate; version unification resolved (hold pins retired) | conc family debt findings close on next audit run |
+| money-family chain complete | done | PR #6 merged (pipe/ap/report/vat/group/ledger chain, double-entry =0.1.2 estate-wide) | — |
+| coverage-debt net movement | observed | 61 -> 66: growth-driven new-repo debt outpaced the conc closure in the same window — drain capacity remains the constraint (list-3 lane pattern) | family sprints continue: net 13, data 9 |
