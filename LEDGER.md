@@ -323,3 +323,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | x402 review | handed off (docs in repo, 5 inv-money-path incidents) | owner: top-3 before deploy |
 | units-kit 56 const-dup | fleet's sprint (units-kit 0.2.0 published; adoption = kit owners) | worklist durable |
 | coverage debt 54 | net 13, data 9, conc CLOSED (11-section suite merged) | audit + sprint doc |
+
+## proceed-all round 28 (2026-12-29, task-queue registry landed — the last infrastructure piece)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| estate-native work queue | done | worklists/task-queue.json (estate.registries.task-queue): 4 seed tasks (units-kit adoption, exec-core LIFO decision, x402 top-3, clawdius envelope verify); protocol: producers append via mk_taskqueue TASKS, consumers claim with repo-lease + status->claimed, closures flip status->done | Monday cycles + fleet sessions claim from it |
+| schemas complete | done | 15 kinds (fleet's need-worklist/kinds/docs.index + my task-queue/ideas); schema-gap 0 | — |
+| fleet concurrency observed | done | mk_schemas/mk_kinds written by 2 sessions in the same hour; merge converged cleanly; stale-lease steal verified dead-pid-first | — |
