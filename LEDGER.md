@@ -287,3 +287,12 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | candidate surge classified | done | 68 = 56 const-dup (units-kit sprint input) + 12 schema-gap (NEW fleet detector — maps to list-3 #41 schema registry; 12 gaps = its worklist) | schema-registry build promoted: has evidence now |
 | queue-drain trigger | tripped | candidates 0->56->68, debt 48->61, nodes 399->439 in one week — drain capacity is the constraint | sprint lanes + dispatchers = the response, per doctrine |
 | PR #6 chain completed | done | released vat-mtd 0.1.8 (vat-return =0.1.13) + accounting-api 0.2.0 (ledger-pg =0.2.3, vat-mtd =0.1.8, double-entry 0.1.2 product-dim port, obs-export git-dep→crates.io =0.1.0); resolver clean, full suite 84 bins EXIT=0; CI success (only allowed-fail features-matrix red); PR #6 squash-merged 2026-12-29T03:45Z | estate-wide: stale vet exemptions (pre-existing on branch) + obs-kit comment drift — next train should prune |
+
+## proceed-all round 25 (2026-12-29, sprint complete + PR #3 handoff)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| sprint suite complete + pushed | done | sprint1-conc-composition @ 2446855 on GitHub: 11 sections, 11/0/2 local (5 consecutive greens incl kernel io_uring leg), clippy clean, vet fixed (21 exemptions + config fmt), 2 harness races fixed | PR #3 merge: main moving faster than the cycle (racing fleet sessions) — the active session completes it |
+| x402 security review | delivered + handed off | registry: 5 inv-money-path incidents; x402-gate docs/SECURITY-REVIEW-2026-12-21.md (08c7450) | owner: top-3 fixes BEFORE deploy prep goes live (deployment prep observed in-flight) |
+| money-family chain complete | done by fleet + verified | double-entry 0.1.2, ap-kit 0.1.6, report-kit 0.2.4, vat-return 0.1.13, group-kit 0.2.5, pipe-kit 0.1.1-set, invoice-kit 2.0.1 — all published, all coherent (double-entry =0.1.2 across) | — |
+| fleet self-correction observed | done | fleet emptied stale pins_held; multi-root graph landed; audit widened to 1000 (list truncation bug fixed by fleet) | — |
