@@ -24,6 +24,7 @@ KINDS = ("estate.registries.incidents", "estate.registries.ontology",
          "estate.registries.claims", "estate.registries.cost",
          "estate.registries.velocity", "estate.registries.debt-worklist",
          "estate.registries.ideas",
+         "estate.registries.task-queue",
          "estate.docs.index")
 CLASSES = ("config-single-source", "tooling-reality", "fleet-sync", "target-hygiene",
            "state-envelope", "security", "gate-integrity")
@@ -41,6 +42,8 @@ SOURCES = {"incidents/aggregate.json": "tools/mk_incidents.py",
            "velocity/report.json": "tools/mk_velocity.py",
            "worklists/coverage-debt.json": "tools/mk_debt.py",
            "ideas/registry.json": "tools/mk_ideas.py",
+           "worklists/task-queue.json": "tools/mk_taskqueue.py",
+           "worklists/task-queue.json": "tools/mk_taskqueue.py",
            "docs/index.json": "tools/mk_docs.py"}
 MT = os.path.getmtime
 fails, warns = [], []

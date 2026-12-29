@@ -1,0 +1,55 @@
+{
+ "data": {
+  "by_status": {
+   "open": 1,
+   "operator-trigger": 1,
+   "owner-decision": 1,
+   "owner-in-progress": 1
+  },
+  "count": 4,
+  "generated_by": "tools/mk_taskqueue.py",
+  "protocol": "producers append via tools/mk_taskqueue.py TASKS; consumers claim with repo-lease on the target + status->claimed; closures re-run the gate and flip status->done",
+  "tasks": [
+   {
+    "claimant": "",
+    "evidence": "estate-registries incidents/inc-clawdius-bare-json-state (final evidence: bare FleetState shape, correctly ignored by the Persisted fallback)",
+    "id": "task-clawdius-envelope-verify",
+    "recipe": "operator sends one mutating fleet verb via Telegram; then grep '\"fmt\": \"estate.data\"' on the state file; if still bare, reopen inc-clawdius-bare-json-state with the evidence",
+    "status": "operator-trigger",
+    "target": "clawdius gateway (datafmt eager migration deployed)",
+    "title": "clawdius: verify fleet-state.json is envelope-form after the first mutating fleet verb"
+   },
+   {
+    "claimant": "executor-kit owner",
+    "evidence": "estate-registries incidents/inc-exec-lifo-ready-queue-starvation; probe evidence: consumer 4.5M polls while producer never polled",
+    "id": "task-exec-core-lifo-fairness-decision",
+    "recipe": "either a fair re-queue lane or an explicit documented non-guarantee; the reproducing test is tests/conc_composition.rs section executor_drives (#[ignore]d, inc-exec-lifo-ready-queue-starvation)",
+    "status": "owner-decision",
+    "target": "executor-kit (crates/exec-core/src/task.rs \u2014 Treiber-stack ready queue, M3 design)",
+    "title": "exec-core: add a fairness mechanism to the ready queue or document the LIFO non-guarantee"
+   },
+   {
+    "claimant": "",
+    "evidence": "lint/candidates.json candidates type=const-dup (56 findings, site counts per entry)",
+    "id": "task-units-kit-adoption",
+    "recipe": "units-kit 0.2.0 published; per-crate: replace literal sites with units-kit consts, release, consumer pin bump (pin-train catches)",
+    "status": "open",
+    "target": "estate crates (56 const-dup findings: worklists/coverage-debt.json siblings + lint/candidates.json type=const-dup)",
+    "title": "adopt units-kit across crates with duplicate unit literals"
+   },
+   {
+    "claimant": "x402-gate session (deployment prep in flight)",
+    "evidence": "x402-gate docs/SECURITY-REVIEW-2026-12-21.md; estate-registries incidents inv-money-path x5",
+    "id": "task-x402-top3-security-fixes",
+    "recipe": "docs/SECURITY-REVIEW-2026-12-21.md Top-3 (the full findings table with file:line is in this repo's docs)",
+    "status": "owner-in-progress",
+    "target": "x402-gate (attested amount into VerifiedPayment; health probe writer; attested payer + limiter eviction + reqwest timeouts)",
+    "title": "x402-gate: fix the review's top-3 before deployment prep goes live"
+   }
+  ]
+ },
+ "fmt": "estate.data",
+ "kind": "estate.registries.task-queue",
+ "updated_at": "2026-12-29T12:53:31Z",
+ "ver": 1
+}

@@ -24,6 +24,7 @@ KINDS = [
     "estate.registries.need-worklist",
     "estate.registries.kinds",
     "estate.docs.index",
+    "estate.registries.task-queue",
 ]
 
 ENVELOPE_SCHEMA = {

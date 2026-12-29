@@ -39,6 +39,7 @@ One address for every envelope kind (EP-6).
 | `skygauge.noise-attribution` | 1 | 1 | 1 |
 | `skygauge.noise-climatology` | 1 | 1 | 1 |
 | `skygauge.noise-floor` | 1 | 1 | 1 |
+| `skygauge.persistence-baseline` | 1 | 1 | 1 |
 | `skygauge.site-stamps` | 1 | 1 | 1 |
 | `skygauge.stats-discipline` | 1 | 1 | 1 |
 | `skygauge.threshold-calibration` | 1 | 1 | 1 |

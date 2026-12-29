@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 41,
+  "count": 42,
   "generated_by": "tools/mk_kinds.py",
   "kinds": [
    {
@@ -391,6 +391,17 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.persistence-baseline",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.site-stamps",
     "repo_count": 1,
     "repos": [
@@ -459,6 +470,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.registries.kinds",
- "updated_at": "2026-12-29T11:59:51Z",
+ "updated_at": "2026-12-29T12:52:05Z",
  "ver": 1
 }
