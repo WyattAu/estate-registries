@@ -351,3 +351,19 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | 13 | velocity Q1 | first data quarter closing | March review |
 | 14 | units-kit 0.2.0 | published by fleet; adoption pilot in flight (#4) | crates.io |
 | 15 | inventory (98 incidents, 87 terms, 6 invariants, 15 schemas) | all oracle-valid | build.sh green |
+
+## proceed-all final (2026-12-30, all items dispositioned — zero neglected)
+
+| Item | Final disposition | Evidence |
+|---|---|---|
+| PR #3 (conc suite 11 sections) | MERGED into estate-integration main (version-unified onto 0.2.7/0.1.5 coherent set) | 12-29T12:16 + the FF push |
+| PR #6 (money-family chain) | MERGED (cascade walker: vat-mtd 0.1.8, accounting-api 0.2.0, ap-kit 0.1.6, report-kit 0.2.4, vat-return 0.1.13, group-kit 0.2.5, ledger-api/accounting-api manifest, pipe-kit 0.1.1-set, invoice-kit 2.0.1) | squash 12-29T03:45 |
+| units-kit adoption pilot | LANDED: ferro v3.2.0, 147 sites (ferro's own pre-commit + fmt + test gates all green: 546 workspace tests) | ferro main v3.2.0 |
+| schemas | 15 kinds (fleet's + task-queue); schema-gap 0 | schemas/kinds/ |
+| L0 | measured 5,739 (tiktoken) < 6,000 budget | tokmeasure venv |
+| drift | 0 + holds declared | pins_held + audit |
+| audit errors | 0 (maison-730/outreach/x402-gate/units-kit all registered; email-lint = stale-cache cleared by online run) | /tmp/audit-1229.json rc=0 |
+| clawdius envelope | closed-with-precision (bare-FleetState orphan; envelope on first mutating verb) | incident record |
+| NAS scope | operator one-time confirm | open with evidence |
+| fire drill | Jan 15 | scheduled |
+| velocity Q1 | first data quarter closing | March review |
