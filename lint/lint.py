@@ -73,7 +73,8 @@ def scan_constants(candidates):
             dirnames[:] = [d for d in dirnames if d not in (
                 "target", ".git", "node_modules", "tests", "benches", "fuzz",
                 ".dep_spec", "vendor", "third_party", "external", "deps",
-                "crates-io", "vendored")]
+                "crates-io", "vendored", ".venv", "venv", "site-packages",
+                "virtualenvs")]
             for fn in filenames:
                 if not fn.endswith(".rs"):
                     continue
