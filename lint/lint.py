@@ -52,6 +52,9 @@ CONST_PATTERNS = [
 # Forks, upstream ports, and worktree/PR-branch checkouts: their constants
 # are upstream domain data, not estate re-derivations (EP-2/EP-3 scope).
 CONST_EXCLUDE_RE = re.compile(r"pgrust|continuwuity|-fork|-wt$|-lru-pr$|-(testbed|upstream)$")
+# Repos that DEFINE the scanned patterns (their docs cite the constants
+# as definitions, not re-derivations): self-reference exclusion.
+SELF_DEFINING = {"units-kit"}
 
 
 def scan_constants(candidates):
@@ -61,7 +64,7 @@ def scan_constants(candidates):
         return
     sites = {}
     for repo in sorted(os.listdir(ESTATE_TREE)):
-        if CONST_EXCLUDE_RE.search(repo):
+        if CONST_EXCLUDE_RE.search(repo) or repo in SELF_DEFINING:
             continue
         root = os.path.join(ESTATE_TREE, repo)
         if not os.path.isdir(root):
