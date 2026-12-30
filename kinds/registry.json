@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 42,
+  "count": 43,
   "generated_by": "tools/mk_kinds.py",
   "kinds": [
    {
@@ -325,6 +325,17 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.construction-analysis",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.cushing-anchor",
     "repo_count": 1,
     "repos": [
@@ -470,6 +481,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.registries.kinds",
- "updated_at": "2026-12-29T12:52:05Z",
+ "updated_at": "2026-12-30T01:47:07Z",
  "ver": 1
 }
