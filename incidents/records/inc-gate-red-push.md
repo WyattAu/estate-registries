@@ -13,5 +13,5 @@ status: closed
 **Derived rule.** A commit lands only with its gates green; a finding is resolved before commit or waived fail-closed (SM-6: owner, expiry, reason at the point of use). The finding count is read, not skimmed.
 
 **Evidence.**
-- `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:97`
+- `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:21`
 - `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0053-canon-indexed-l1-standards.md`

@@ -14,4 +14,4 @@ status: closed
 
 **Evidence.**
 - `/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit/src/cli/crawl.rs:652`
-- `/tmp/opencode/ck-det.log`
+- `/home/wyatt/dev/src/github.com/WyattAu/estate-registries/incidents/evidence/inc-gate-claim-cited-unread-log-ck-det.excerpt.txt`

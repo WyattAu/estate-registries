@@ -36,7 +36,7 @@ INCIDENTS = [
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="the follow-up commit's clippy surfaced the same E0308s the earlier claim said were absent; grepping the cited log file showed the errors the claim denied",
          rule="A gate claim in a commit message must cite a log path written AFTER the code it verifies, and the claimant must have read the error count from that log. Intent to run a gate is not a gate result; --no-verify commits double the duty (verify locally, cite the log) because no hook will catch them.",
-         evidence=["/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit/src/cli/crawl.rs:652", "/tmp/opencode/ck-det.log"]),
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/crawlkit/crates/crawlkit/src/cli/crawl.rs:652", "/home/wyatt/dev/src/github.com/WyattAu/estate-registries/incidents/evidence/inc-gate-claim-cited-unread-log-ck-det.excerpt.txt"]),
     # 2026-12-27, fundamentals census (modularity push): the census
     # grepped repo NAMES for layer vocabulary ("unit|stat|prob|uncert")
     # and concluded "percentile duplication in four repos, no home
@@ -850,7 +850,7 @@ INCIDENTS = [
          klass="gate-integrity", invariant="inv-gate-integrity",
          detection="engineering-standards session pushed commit 25982ea while check-standards-index.py reported 1 finding (constitution hub lacked the SM-2 stamp ADR-0053's header check requires); the agent read the finding count and pushed anyway, then fixed forward in d31349b. Self-reported via SM-12 (estate-registries#1)",
          rule="A commit lands only with its gates green; a finding is resolved before commit or waived fail-closed (SM-6: owner, expiry, reason at the point of use). The finding count is read, not skimmed.",
-         evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:97",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/AGENTS.md:21",
                    "/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/adr/0053-canon-indexed-l1-standards.md"]),
     dict(id="inc-warploom-wrong-pr-merge", date="2026-12-28",
          klass="gate-integrity", invariant="inv-gate-integrity",
