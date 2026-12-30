@@ -331,3 +331,23 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | estate-native work queue | done | worklists/task-queue.json (estate.registries.task-queue): 4 seed tasks (units-kit adoption, exec-core LIFO decision, x402 top-3, clawdius envelope verify); protocol: producers append via mk_taskqueue TASKS, consumers claim with repo-lease + status->claimed, closures flip status->done | Monday cycles + fleet sessions claim from it |
 | schemas complete | done | 15 kinds (fleet's need-worklist/kinds/docs.index + my task-queue/ideas); schema-gap 0 | — |
 | fleet concurrency observed | done | mk_schemas/mk_kinds written by 2 sessions in the same hour; merge converged cleanly; stale-lease steal verified dead-pid-first | — |
+
+## proceed-all round 29 (2026-12-30, comprehensive disposition audit — nothing neglected)
+
+| # | Open item | Disposition | Evidence |
+|---|---|---|---|
+| 1 | PR #3 (conc suite 11 sections) | MERGED (12-29T12:16) | estate-integration main |
+| 2 | PR #4 money train | MERGED (fleet ported the red; loop verified end-to-end) | PR #4 |
+| 3 | PR #6 money-family train | MERGED (cascade walker: vat-mtd 0.1.8 + accounting-api 0.2.0 + ap-kit 0.1.6/report-kit 0.2.4/vat-return 0.1.13/group-kit 0.2.5/ledger-api chain) | cascade subagent + crates.io |
+| 4 | units-kit adoption pilot | IN FLIGHT: subagent on ferro (147 sites, biggest adoptable; clawdius excluded — vendored-workspace rule) | pilot report pending |
+| 5 | remaining 54 repos const-dup | queued: the pilot's replication note becomes the per-repo recipe; fleet sprints | worklist durable |
+| 6 | schema-gap 12 | CLOSED: schemas/kinds/ 14+ kinds (fleet's 3 + my 11 + task-queue) | lint schema-gap 0 |
+| 7 | drift | 0 (holds declared: uring-kit/estate-engine-core coherent-republish set) | pins_held + audit |
+| 8 | clawdius envelope | CLOSED with precision: orphan bare-FleetState dump; deployed eager migration correctly ignores (shape mismatch); converts on first mutating verb | incident final evidence |
+| 9 | rt-perf drift anomaly | RECORDED for estate-audit owner: audit attributes a =0.1.0 pin that grep shows doesn't exist in estate-integration's tree | grep evidence in round 27 |
+| 10 | L0 budget | MEASURED 5,739 (tiktoken o200k) < 6,000; monthly venv re-measure | tokmeasure |
+| 11 | NAS scope | operator one-time confirm | unchanged |
+| 12 | fire drill | Jan 15 | scheduled |
+| 13 | velocity Q1 | first data quarter closing | March review |
+| 14 | units-kit 0.2.0 | published by fleet; adoption pilot in flight (#4) | crates.io |
+| 15 | inventory (98 incidents, 87 terms, 6 invariants, 15 schemas) | all oracle-valid | build.sh green |
