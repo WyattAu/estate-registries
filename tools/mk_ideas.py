@@ -76,6 +76,10 @@ IDEAS = [
          note="tools/mk_schemas.py: 15 kinds published; data-level schemas v1 remain"),
     dict(id="idea-money-chain-release", title="money-family release train: 7 crates, double-entry =0.1.2 estate-wide", status="landed",
          note="pipe/ap/report/vat/group/ledger/accounting chain — executed by the cascade walker + fleet"),
+    dict(id="idea-units-kit-adoption-ai-memory", title="units-kit adoption #2: ai-memory (187 prod sites)", status="landed",
+         note="v3.2.5-wyatt.1 released; clippy fixed 5 pre-existing blockers; 3252 tests green"),
+    dict(id="idea-fork-tag-suffix-convention", title="forks sharing upstream tag namespaces take -wyatt.N suffixes", status="landed",
+         note="ai-memory v3.2.5-wyatt.1 precedent: upstream akitaonrails owns plain v3.x; release.yml tag==manifest check passes with the suffix and zero workflow edits"),
     dict(id="idea-probe-toolkit", title="estate-probe: instrumented test runs (detached, capped, logged)", status="landed",
          note="chezmoi scripts/estate-probe; replaces the hand-run cycle used 3x this week"),
 ]
