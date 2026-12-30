@@ -1,6 +1,6 @@
 {
  "data": {
-  "count": 44,
+  "count": 47,
   "generated_by": "tools/mk_kinds.py",
   "kinds": [
    {
@@ -347,6 +347,17 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.cross-frame-corr",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.cushing-anchor",
     "repo_count": 1,
     "repos": [
@@ -413,6 +424,17 @@
    },
    {
     "files": 1,
+    "kind": "skygauge.noise-floor-stratified",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
     "kind": "skygauge.persistence-baseline",
     "repo_count": 1,
     "repos": [
@@ -436,6 +458,17 @@
    {
     "files": 1,
     "kind": "skygauge.stats-discipline",
+    "repo_count": 1,
+    "repos": [
+     "skygauge"
+    ],
+    "vers": [
+     1
+    ]
+   },
+   {
+    "files": 1,
+    "kind": "skygauge.tank-correlation",
     "repo_count": 1,
     "repos": [
      "skygauge"
@@ -492,6 +525,6 @@
  },
  "fmt": "estate.data",
  "kind": "estate.registries.kinds",
- "updated_at": "2026-12-30T02:34:30Z",
+ "updated_at": "2026-12-30T15:16:15Z",
  "ver": 1
 }
