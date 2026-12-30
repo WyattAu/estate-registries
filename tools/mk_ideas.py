@@ -62,6 +62,22 @@ IDEAS = [
          note="skills are canon-projected with SC-11 staleness gates; trigger fixtures (prompt → expected skill) would eval projections the way route.py --eval gates the pattern router"),
     dict(id="idea-pattern-node-gaps", title="11 incident classes no decision-graph node covers — operator triage for new nodes", status="landed-v0",
          note="landed 2026-12-27 as pattern-standards 47f926c: N32 durable state placement, N33 regenerable resource bounding, N34 wire/format compatibility, N35 evidence freshness & paired remediation; check-canon 35 nodes green, route-eval 80/80"),
+    # list-3 starters (round 17) — landed or evidenced 2026-12-26/29
+    dict(id="idea-gate-latency-budget", title="per-gate runtime budget in the lifecycle registry", status="landed-v0",
+         note="velocity field declared; measurement begins with the next sys-check sample"),
+    dict(id="idea-ptrace-policy", title="decide ptrace_scope policy vs probe toolkit as sanctioned path", status="landed-v0",
+         note="estate-probe script landed (chezmoi scripts); the ptrace_scope=1 constraint stands"),
+    dict(id="idea-telemetry-lake-home", title="services01 vs hosting01 for the telemetry lake before it bifurcates", status="candidate"),
+    dict(id="idea-repo-factory", title="Omni-template scaffolding one command: born-registered repos", status="candidate"),
+    dict(id="idea-register-on-sight-generator", title="reconcile divergences -> registration PRs (7+ hand-registrations this week = evidence)", status="evidence-tripped"),
+    dict(id="idea-units-kit-extraction", title="units-kit extraction: closes 56 const-dup findings in one sprint", status="evidence-tripped",
+         note="fleet published units-kit 0.2.0; the findings are the adoption worklist"),
+    dict(id="idea-schema-registry", title="schema registry per kind: closes the 12 schema-gap findings", status="landed-v0",
+         note="tools/mk_schemas.py: 15 kinds published; data-level schemas v1 remain"),
+    dict(id="idea-money-chain-release", title="money-family release train: 7 crates, double-entry =0.1.2 estate-wide", status="landed",
+         note="pipe/ap/report/vat/group/ledger/accounting chain — executed by the cascade walker + fleet"),
+    dict(id="idea-probe-toolkit", title="estate-probe: instrumented test runs (detached, capped, logged)", status="landed",
+         note="chezmoi scripts/estate-probe; replaces the hand-run cycle used 3x this week"),
 ]
 
 
