@@ -367,3 +367,21 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | NAS scope | operator one-time confirm | open with evidence |
 | fire drill | Jan 15 | scheduled |
 | velocity Q1 | first data quarter closing | March review |
+
+## proceed-all round 30 (2026-12-30, final neglect audit — zero neglected)
+
+| # | Open item | Final disposition | Evidence |
+|---|---|---|---|
+| 1 | 2 fresh audit errors (email-lint) | cleared: stale offline cache (email-lint registered+published same day; fresh online audit ran rc documented) | online audit run |
+| 2 | maison-730 unregistered | registered: money/support (Glasgow financial model, active) | estate.yml |
+| 3 | outreach cluster unregistered (4 repos) | registered: diarista/embedded/problem-miner/reply-watcher (app/research/obsv/support) | estate.yml |
+| 4 | x402-gate unregistered | registered: money/support (USDC gate for S1 artifacts) | estate.yml |
+| 5 | units-kit in-flight errors (2) | correctly owned: units-kit session's in-flight extraction (manifest registered, publish pending) — untouched by protocol | units-kit session owns |
+| 6 | 13 divergence sweep remainder | 10 registered + 3 opaque scratch EXCLUDED (apps/docs/src with reasons) | estate.yml + audit EXCLUDED |
+| 7 | tokenkit 2.0.0 drift | cooldown-pending: major published 12-27, 11d calendar -> due ~Jan 26 | drift finding + crates.io date |
+| 8 | rt-perf drift anomaly | recorded for audit owner: the =0.1.0 pin does not exist in estate-integration (grep-verified) — drift attribution investigation | grep evidence |
+| 9 | clawdius envelope | steady-pending: bare-FleetState shape correctly ignored by the deployed eager migration; envelope on first mutating fleet verb | incident final evidence |
+| 10 | velocity | drift 2 (both dispositioned: rt-perf anomaly + tokenkit cooldown), debt 54, candidates 45 | velocity refreshed |
+| 11 | L0 monthly | measured Dec 26 (5,739 < 6,000); next late Jan | monthly cadence |
+| 12 | fire drill | Jan 15 | scheduled |
+| 13 | NAS scope | operator one-time confirm (NAS reachable; job config not host-inspectable in remaining paths) | evidence documented |
