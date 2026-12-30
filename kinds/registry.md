@@ -34,6 +34,7 @@ One address for every envelope kind (EP-6).
 | `sg-score.gate-verdict` | 2 | 1 | 1 |
 | `skygauge.archive-manifest` | 2 | 1 | 1 |
 | `skygauge.construction-analysis` | 1 | 1 | 1 |
+| `skygauge.construction-deep` | 1 | 1 | 1 |
 | `skygauge.cushing-anchor` | 1 | 1 | 1 |
 | `skygauge.lag-structure` | 1 | 1 | 1 |
 | `skygauge.mde-analysis` | 1 | 1 | 1 |
