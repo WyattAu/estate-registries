@@ -385,3 +385,11 @@ triage, ontology `L0` sense-split (crate tier vs context layer).
 | 11 | L0 monthly | measured Dec 26 (5,739 < 6,000); next late Jan | monthly cadence |
 | 12 | fire drill | Jan 15 | scheduled |
 | 13 | NAS scope | operator one-time confirm (NAS reachable; job config not host-inspectable in remaining paths) | evidence documented |
+
+## proceed-all round 31 (2026-12-30, units-kit adoption #2 landed)
+
+| Task | Status | Evidence | Next |
+|---|---|---|---|
+| units-kit adoption #2 (ai-memory) | done | 472 sites surveyed -> 187 prod replaced -> v3.2.5-wyatt.1 released (3252 tests, clippy clean after 5 pre-existing blocker fixes); multi-agent parallel adoption (6 lanes) proved | remaining 54 repos: fleet sprints with the replication note |
+| fork-tag-suffix convention discovered | done | ai-memory is a fork sharing akitaonrails' tag namespace -> -wyatt.N suffix passes release.yml tag==manifest with zero workflow edits (idea registered) | applies to any fork in the remaining 54 |
+| multi-agent parallel adoption pattern | proven | 6 lanes across cli/hooks/consolidate/store/mcp/web, gates run once at the end | replicates for the remaining families |
