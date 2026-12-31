@@ -14,4 +14,4 @@ status: closed
 
 **Evidence.**
 - `/home/wyatt/dev/src/github.com/WyattAu/cachyos_sys_dotfiles/scripts/nas-backup.sh`
-- `/home/wyatt/dev/src/github.com/WyattAu/estate-registries/docs/opencode-issue-serve-takeover.md`
+- `/home/wyatt/dev/src/github.com/WyattAu/standards-mcp/docs/opencode-issue-serve-takeover.md`

@@ -871,7 +871,7 @@ INCIDENTS = [
          klass="tooling-reality", invariant="inv-tooling-reality",
          detection="restic forget --prune failed on the 100% full pool: prune needs scratch on the repo filesystem; 460 policy-stale snapshots accumulated because prune never succeeded",
          rule="Free vzdump scratch first (trim archives to newest-2 per VM), then run forget --prune; guard the pool with per-dataset refquota so the backup mirror cannot starve prune scratch again.",
-         evidence=["/home/wyatt/dev/src/github.com/WyattAu/cachyos_sys_dotfiles/scripts/nas-backup.sh", "/home/wyatt/dev/src/github.com/WyattAu/estate-registries/docs/opencode-issue-serve-takeover.md"]),
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/cachyos_sys_dotfiles/scripts/nas-backup.sh", "/home/wyatt/dev/src/github.com/WyattAu/standards-mcp/docs/opencode-issue-serve-takeover.md"]),
     dict(id="inc-warploom-wrong-pr-merge", date="2026-12-28",
          klass="gate-integrity", invariant="inv-gate-integrity",
          detection="campaign merge-pass agent (batch 15a) retried a failed merge with a stale PR number and merged warploom's unrelated dependabot PR #1 (action-gh-release 2->3, CI failing on main); CI went red within minutes",
