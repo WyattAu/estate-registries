@@ -23,6 +23,7 @@ SM = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/STAN
 SD = os.path.expanduser("~/.local/share/standards-dist") + "/skills/%s/SKILL.md"
 ED = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/docs")
 EI = os.path.expanduser("~/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-INDEX.md")
+SIG = ED + "/SIGNAL-STANDARD.md"
 
 TERMS = [
     # io-lanes
@@ -46,6 +47,14 @@ TERMS = [
     ("mcp-doctor", F, "Per-MCP-server diagnostic."),
     ("clawdius", F, "Estate code-evolution loop (evolve/fleet work); state in estate.data envelopes."),
     ("crawlkit", F, "Estate SEO/AEO crawl/compare/report loop; 271 registered analyzers."),
+    # signal plane (SIGNAL-STANDARD)
+    ("signal plane", SIG, "Scrape-signal integration layer: spool+manifest on disk, one data.<source>.* event per completed batch on eventbusd (SIG-1..SIG-10); dumps stay in the silo, signals cross services."),
+    ("scrape spool", SIG, "Append-only JSONL of normalized records (SIG-2); the durable truth - bus emission is best-effort and never gates the producer (SIG-5)."),
+    ("batch manifest", SIG, "<spool>.manifest.json estate.data envelope carrying file, records, sha256, as_of, producer (SIG-3); written only after the spool completes; verify before ingest."),
+    ("topic grammar (data.*)", SIG, "eventbusd topics data.<source>.<record-kind> (SIG-4); batch events derive <source> from the first segment of the manifest kind (reggap.raw.manifest -> data.reggap.batch)."),
+    ("volume tier (signals)", SIG, "Entity-level sources may emit per-record events; high-volume sources emit batch/rollup only - per-record above ~1k/day is a defect (SIG-7)."),
+    ("PII gate (signals)", SIG, "Sources carrying personal data do not emit record payloads to the bus until the repo's data-protection review names the bus (SIG-10); homebite leads are the named hold."),
+    ("eventbusd", SIG, "Durable estate event bus on eventbus-kit: HTTP publish, SQLite persistence, wildcard replay, EVENTS_TTL_DAYS retention (SIG-9); carries ops events plus the data.* signal plane."),
     ("gitleaks", F, "Secret scanner (native binary)."),
     ("trivy", F, "Vulnerability scanner (native binary)."),
     ("lean-lsp", F, "LSP server used for clawdius Lean proofs; lake build remains the final gate."),

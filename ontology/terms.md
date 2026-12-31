@@ -8,6 +8,7 @@ Index-first: definitions live in their home document (EP-6).
 | AGENTSPEAK | ok | `/home/wyatt/.local/share/standards-dist/skills/agentspeak/SKILL.md` | Agent speech canon: verdict, evidence, next action; lossless compression; pointers over restatement. |
 | atomic write | ok | `/home/wyatt/.config/opencode/AGENTS.md` | tmp + rename so readers never see partial state. |
 | baseline tier | ok | `/home/wyatt/.local/share/standards-dist/skills/pattern-standards/SKILL.md` | One of the 25 baseline-tier defaults in the pattern canon. |
+| batch manifest | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | <spool>.manifest.json estate.data envelope carrying file, records, sha256, as_of, producer (SIG-3); written only after the spool completes; verify before ingest. |
 | blast radius | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Triage before choosing rigor: T1 tooling → light gates, T2 control-plane → full suite + dirty-machine, T3 hot-path → asm/sanitizers/constraint tests. |
 | BLOCKED | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Terminal state naming the exact unblock condition; alternative to DONE. |
 | both lane | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | IO pushed behind a trait so one crate carries a native and a wasm adapter. |
@@ -35,6 +36,7 @@ Index-first: definitions live in their home document (EP-6).
 | estate-first | ok | `/home/wyatt/.config/opencode/AGENTS.md` | The full dogfood workflow skill; one implementation, many consumers. |
 | estate.data | ok | `/home/wyatt/.config/opencode/AGENTS.md` | The mandatory envelope for durable runtime state files. |
 | estate.data envelope | ok | `/home/wyatt/.config/opencode/AGENTS.md` | {"fmt":"estate.data","ver":N,"kind":"<crate>.<purpose>","updated_at":RFC3339,"data":{…}} with atomic writes and kind validation. |
+| eventbusd | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | Durable estate event bus on eventbus-kit: HTTP publish, SQLite persistence, wildcard replay, EVENTS_TTL_DAYS retention (SIG-9); carries ops events plus the data.* signal plane. |
 | evidence class | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-MODEL.md` | STANDARDS-MODEL classification of what evidence a standard must carry. |
 | executable oracle | ok | `/home/wyatt/.local/share/standards-dist/skills/spec-standards/SKILL.md` | A spec line's machine-checkable counterpart; specs that cannot rot (OMNI-CORE 11f). |
 | executor-kit | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | Estate substrate crate; its docs/wasm-estate.md holds the full lane matrix. |
@@ -62,6 +64,7 @@ Index-first: definitions live in their home document (EP-6).
 | never-feed list | ok | `/home/wyatt/.local/share/standards-dist/skills/context-standards/SKILL.md` | CX list of artifacts that must not be fed to models. |
 | offload-build | ok | `/home/wyatt/.config/opencode/AGENTS.md` | ~/.local/bin/offload-build.sh pushes + runs builds detached on hosting01; EXIT=n lands in offload.log. |
 | package layering | ok | `/home/wyatt/AGENTS.md` | Official repos (extra) > chaotic-aur > AUR. |
+| PII gate (signals) | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | Sources carrying personal data do not emit record payloads to the bus until the repo's data-protection review names the bus (SIG-10); homebite leads are the named hold. |
 | plan ledger | ok | `/home/wyatt/.config/opencode/AGENTS.md` | task|status|evidence|next ledger, append-only; defined once in global AGENTS.md — context-economy references it. |
 | PRESENT | ok | `/home/wyatt/.local/share/standards-dist/skills/present/SKILL.md` | Document presentation canon: front-load conclusions, tables for facts, prose for causes, no fillers. |
 | projection | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | Derived packaging of a canon (skills, references); hand-editing one is a defect. |
@@ -69,6 +72,8 @@ Index-first: definitions live in their home document (EP-6).
 | REQ anchor | ok | `/home/wyatt/.local/share/standards-dist/skills/spec-standards/SKILL.md` | SPEC-CORE requirement traceability anchor (REQ ids cited by tests/docs). |
 | routing contract | ok | `/home/wyatt/.local/share/standards-dist/skills/context-standards/SKILL.md` | The contract every canon router implements to move work to the right surface. |
 | SC-11 | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Pin check: build.sh --check fails when a projection pin is behind its canon. |
+| scrape spool | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | Append-only JSONL of normalized records (SIG-2); the durable truth - bus emission is best-effort and never gates the producer (SIG-5). |
+| signal plane | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | Scrape-signal integration layer: spool+manifest on disk, one data.<source>.* event per completed batch on eventbusd (SIG-1..SIG-10); dumps stay in the silo, signals cross services. |
 | SM-1 | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-MODEL.md` | One concern, one document, one address; restating a rule elsewhere is a defect, not redundancy. |
 | SPEC-CORE | ok | `/home/wyatt/.local/share/standards-dist/skills/spec-standards/SKILL.md` | Specification authoring canon (numbered sections, REQ anchors, oracles, llms.txt projections). |
 | STANDARDS-INDEX | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/STANDARDS-MODEL.md` | Published record of which concerns are standardized and adoption width. |
@@ -81,6 +86,7 @@ Index-first: definitions live in their home document (EP-6).
 | task graph | ok | `/home/wyatt/.local/share/standards-dist/skills/pattern-standards/SKILL.md` | The 31-node graph that routes a described task to patterns. |
 | the janitor | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Disk janitor that kills lean processes on sight and reaps idle target dirs; treat its kills as policy, not faults. |
 | time gate | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Any wait on CI/restart/cache limits; waits are work time, never sleep-polling. |
+| topic grammar (data.*) | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | eventbusd topics data.<source>.<record-kind> (SIG-4); batch events derive <source> from the first segment of the manifest kind (reggap.raw.manifest -> data.reggap.batch). |
 | trivy | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | Vulnerability scanner (native binary). |
 | truth table | ok | `/home/wyatt/.local/share/standards-dist/skills/spec-standards/SKILL.md` | Normative SPEC-CORE form for enumerable behavior. |
 | twelve invariants | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | The OMNI-CORE contract every Omni-template repo ships. |
@@ -88,6 +94,7 @@ Index-first: definitions live in their home document (EP-6).
 | ver (schema version) | ok | `/home/wyatt/.config/opencode/AGENTS.md` | estate.data payload schema version; bump on breaking changes; loaders reject newer versions. |
 | verdict-first | ok | `/home/wyatt/.local/share/standards-dist/skills/present/SKILL.md` | Open with the decision/result, then evidence, then next action. |
 | verification ladder | ok | `/home/wyatt/.local/share/standards-dist/skills/engineering-standards/SKILL.md` | Rigor-loop ladder from cheapest falsifying test to full proof, with labelled confidence. |
+| volume tier (signals) | ok | `/home/wyatt/dev/src/github.com/WyattAu/engineering-standards/docs/SIGNAL-STANDARD.md` | Entity-level sources may emit per-record events; high-volume sources emit batch/rollup only - per-record above ~1k/day is a defect (SIG-7). |
 | wasm lane | ok | `/home/wyatt/.config/opencode/instructions/io-lanes.md` | Pure logic/stdio/clock/fs crates; build both wasm32 targets; label build-only claims. |
 | watchdog | ok | `/home/wyatt/.config/opencode/AGENTS.md` | Services that must stay up get a systemd timer restarting on missing health signals; intention is not a mechanism. |
 | wyattau-* projection | ok | `/home/wyatt/.config/opencode/instructions/fleet-rules.md` | wyattau-* skills are projections of the standards canons at ~/.local/share/standards-dist. |
