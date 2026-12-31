@@ -762,6 +762,20 @@ INCIDENTS = [
          detection="zpool status pool_HDD_x2 reports a permanent data error (ZFS-8000-8A) confined to one auto-snapshot block; mirror stays ONLINE and SMART passes on both members while one member accumulates READ/CKSUM errors",
          rule="Snapshot-only unrepairable blocks on a healthy mirrored pool: confirm the live file is gone and the snapshot has no holds, destroy that single snapshot, then zpool clear; treat rising CKSUM counts plus falling SMART normalized scores on an aging mirror member as a replace-at-next-window signal even while overall-health passes.",
          evidence=["~/.local/share/chezmoi/scripts/sys-check:664"]),
+    # 2026-12-31, services01 traefik: vm.wyattau.com returned 404 for every
+    # request since the monitoring stack was deployed. Cause: compose label
+    # `basicauth.users=${VM_REMOTE_WRITE_AUTH}` with the var never set in
+    # the deployed .env - traefik logged "no users found in " and rendered
+    # the middleware with zero users, failing every request through router
+    # vm@docker. Repair: set the var ({SHA} hash form, dollar-free),
+    # recreate the container; edge now 401 unauth / 200 authed. The 404
+    # was twice misattributed (missing traefik router; tunnel) until
+    # tunnel + edge logs were cross-checked against the container labels.
+    dict(id="inc-vm-route-empty-env-middleware", date="2026-12-31",
+         klass="tooling-reality", invariant="inv-tooling-reality",
+         detection="an auth-gated hostname 404s every request while its tunnel, traefik and backend container are all healthy; traefik logs 'no users found in ' for the docker-label middleware",
+         rule="Compose labels that template security middleware from env vars must have the var asserted at deploy time (non-empty check in the deploy script, or a release smoke request expecting 401): an empty env var renders the middleware with zero users and 404s every request silently. {SHA} hash form in env values survives compose interpolation; $-forms do not.",
+         evidence=["/home/wyatt/dev/src/github.com/WyattAu/SimpleInfrastructureStack/stacks/monitoring/docker-compose.yml:59", "~/.local/share/chezmoi/scripts/sys-check:786"]),
     # 2026-12-27, bench-metrics CI: a new workflow copied its dtolnay
     # rust-toolchain pin (with a "1.85.0" version comment) from an older
     # repo workflow instead of the rust-kit canon; estate code now uses
