@@ -89,12 +89,36 @@ def main():
     by_family = defaultdict(list)
     for it in items:
         by_family[it["family"]].append(it["crate"])
-    agg = envelope("estate.registries.debt-worklist", {
+
+    # Tier-coverage debt (ADR-0058): crate repos whose members are not
+    # in estate-tiers.json, from the meta-graph (generated data — no
+    # dev-tree walk). The estate-wide layer gate stages these as
+    # advisories until this worklist reaches zero.
+    graph_path = os.path.join(REPO, "graph", "estate.meta.graph.json")
+    tier_section = None
+    try:
+        with open(graph_path) as fh:
+            repos = json.load(fh)["data"]["repos"]
+        untiered = sorted(r for r, rec in repos.items()
+                          if rec.get("kind") == "crate" and not rec.get("layer"))
+        tier_section = {
+            "count": len(untiered),
+            "repos": untiered,
+            "note": "crate repos with no tiered member; classify per docs/layers.md, then flip check_tiers staging (ADR-0058)",
+        }
+    except (OSError, KeyError, ValueError) as e:
+        print("mk_debt: meta-graph unreadable (%s) — tier section omitted" % e,
+              file=sys.stderr)
+
+    data = {
         "generated_by": "tools/mk_debt.py",
         "count": len(items),
         "by_family": {k: sorted(v) for k, v in sorted(by_family.items())},
         "items": sorted(items, key=lambda i: (i["family"], i["crate"])),
-    })
+    }
+    if tier_section is not None:
+        data["tier_coverage"] = tier_section
+    agg = envelope("estate.registries.debt-worklist", data)
     out = os.path.join(REPO, "worklists", "coverage-debt.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = out + ".tmp"
