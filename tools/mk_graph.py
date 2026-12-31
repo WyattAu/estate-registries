@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +108,81 @@ def cargo_estate_deps(path, crate_names):
     return sorted(deps)
 
 
+def load_tiers():
+    """Authoritative crate layers (engineering-standards
+    scripts/estate-tiers.json, the docs/layers.md projection). Absent on
+    hosts without the sibling checkout: layers omitted, loudly (the
+    graph stays valid; check_tiers reports the gap)."""
+    path = os.path.join(ROOT, "engineering-standards",
+                        "scripts", "estate-tiers.json")
+    try:
+        with open(path, "rb") as f:
+            tiers = json.load(f).get("tiers", {})
+        return tiers if isinstance(tiers, dict) else {}
+    except (OSError, ValueError) as e:
+        print("mk_graph: tiers table %s unreadable (%s) — no layer join"
+              % (path, e), file=sys.stderr)
+        return {}
+
+
+def package_name(manifest):
+    """The [package] name of one manifest, or None (workspaces have none)."""
+    try:
+        with open(manifest, "rb") as f:
+            pkg = tomllib.load(f).get("package")
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    if isinstance(pkg, dict) and pkg.get("name"):
+        return str(pkg["name"])
+    return None
+
+
+# Member dirs that carry auxiliary crates (fuzz targets, task runners,
+# test scratch) rather than estate packages — never tiered, never part
+# of the layer join.
+NON_ESTATE_MEMBERS = {"fuzz", "spikes", "xtask", "examples", "tests",
+                      "benches", "target"}
+
+
+def package_names(path):
+    """Estate package names declared by this repo: the root manifest's
+    [package] (single-crate shape) plus one-level member manifests
+    (crates/*/*), plus the single nested workspace dir (Forgejo shape)."""
+    names = set()
+    root = os.path.join(path, "Cargo.toml")
+    n = package_name(root) if os.path.isfile(root) else None
+    if n:
+        names.add(n)
+    try:
+        for entry in sorted(os.listdir(path)):
+            if entry in NON_ESTATE_MEMBERS or entry.startswith("."):
+                continue
+            m = os.path.join(path, entry, "Cargo.toml")
+            if os.path.isfile(m):
+                n = package_name(m)
+                if n:
+                    names.add(n)
+    except OSError:
+        pass
+    nested = cargo_manifest(path)
+    if nested and nested != root:
+        n = package_name(nested)
+        if n:
+            names.add(n)
+    return sorted(names)
+
+
+LAYER_ORDER = ["L0", "L1", "L2", "L3"]
+
+
+def crate_layer(pkgs, tiers):
+    """Ceiling layer over this repo's tiered members (docs/layers.md
+    rule 1), or None when no member is tiered."""
+    tiered = [t for t in (tiers.get(p) for p in pkgs)
+              if t in LAYER_ORDER]
+    return max(tiered, key=LAYER_ORDER.index) if tiered else None
+
+
 def envelope(kind, data):
     return {"fmt": "estate.data", "ver": 1, "kind": kind,
             "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -147,6 +223,7 @@ def main():
         deduped.append(n)
     names = sorted(deduped)
     crate_names = {n for n in names if cargo_manifest(by_name[n])}
+    tiers = load_tiers()
     repos, edges, kinds = {}, 0, {}
     for name in names:
         path = by_name[name]
@@ -154,12 +231,19 @@ def main():
         kinds[kind] = kinds.get(kind, 0) + 1
         deps = cargo_estate_deps(path, crate_names) if kind == "crate" else []
         edges += len(deps)
-        repos[name] = {
+        rec = {
             "kind": kind,
             "ci": os.path.isdir(os.path.join(path, ".github", "workflows"))
             or os.path.isdir(os.path.join(path, ".forgejo", "workflows")),
             "estate_deps": deps,
         }
+        if kind == "crate":
+            pkgs = package_names(path)
+            rec["crates"] = pkgs
+            layer = crate_layer(pkgs, tiers)
+            if layer:
+                rec["layer"] = layer
+        repos[name] = rec
     agg = envelope("estate.registries.meta-graph", {
         "generated_by": "tools/mk_graph.py",
         "root": ROOT,
@@ -189,8 +273,9 @@ def main():
     with open(tmp, "w") as f:
         json.dump(agg, f, sort_keys=True, separators=(",", ":"))
     os.replace(tmp, out)
-    print("graph: %d repos, %d estate dep edges, kinds %s" % (
-        len(repos), edges, json.dumps(dict(sorted(kinds.items())))))
+    layered = sum(1 for r in repos.values() if r.get("layer"))
+    print("graph: %d repos, %d estate dep edges, kinds %s, layered %d" % (
+        len(repos), edges, json.dumps(dict(sorted(kinds.items()))), layered))
     return 0
 
 

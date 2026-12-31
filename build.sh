@@ -44,6 +44,10 @@ if ! python3 tools/check_req_anchors.py $REQ_EV_ARGS; then
   python3 tools/check_req_anchors.py $REQ_EV_ARGS
 fi
 
+# Estate-wide layer gate (ADR-0058): meta-graph edges vs the authoritative
+# estate-tiers.json — direction is a gate, coverage debt is advisory.
+python3 tools/check_tiers.py
+
 # Published machine surface (EP-2): stable llms.txt for the registries
 # canon — regenerated every build so links never go stale.
 cat > llms.txt <<'EOF'
