@@ -8,6 +8,7 @@ estate facts.
 
 Output: graph/estate.meta.graph.json (estate.data v1, sorted keys).
 """
+import glob
 import json
 import os
 import subprocess
@@ -88,23 +89,40 @@ def classify(path, name):
     return "other"
 
 
-def cargo_estate_deps(path, crate_names):
-    """Estate-internal dependency names declared in [dependencies] sections."""
-    toml = cargo_manifest(path) or os.path.join(path, "Cargo.toml")
-    deps, section = set(), None
+def _estate_deps_in_manifest(manifest, crate_names):
+    """Estate-internal dependency names in one manifest: normal and
+    build dependencies (docs/layers.md rule 3: dev-dependencies are
+    exempt), including target-scoped tables.
+
+    [workspace.dependencies] is a declaration table, not an edge: a key
+    there counts only through the member manifest that references it
+    (`dep.workspace = true`) in a runtime/build dependency table, which
+    this function sees directly. A workspace entry used only by
+    dev-dependencies is therefore exempt."""
     try:
-        with open(toml, errors="replace") as f:
-            for line in f:
-                s = line.strip()
-                if s.startswith("[") and s.endswith("]"):
-                    section = s[1:-1]
-                    continue
-                if section in ("dependencies", "workspace.dependencies") and "=" in s:
-                    key = s.split("=", 1)[0].strip().strip('"')
-                    if key in crate_names:
-                        deps.add(key)
-    except OSError:
-        pass
+        with open(manifest, "rb") as f:
+            data = tomllib.load(f)
+    except (OSError, tomllib.TOMLDecodeError):
+        return set()
+    deps = set()
+    tables = [data.get("dependencies"), data.get("build-dependencies")]
+    for target in (data.get("target") or {}).values():
+        if isinstance(target, dict):
+            tables.append(target.get("dependencies"))
+            tables.append(target.get("build-dependencies"))
+    for table in tables:
+        if isinstance(table, dict):
+            deps.update(k for k in table if k in crate_names)
+    return deps
+
+
+def cargo_estate_deps(path, crate_names):
+    """Estate-internal dependency names across the repo's manifests
+    (root/nested workspace manifest + resolved workspace members +
+    one-level child manifests)."""
+    deps = set()
+    for manifest in repo_manifests(path):
+        deps |= _estate_deps_in_manifest(manifest, crate_names)
     return sorted(deps)
 
 
@@ -123,6 +141,21 @@ def load_tiers():
         print("mk_graph: tiers table %s unreadable (%s) — no layer join"
               % (path, e), file=sys.stderr)
         return {}
+
+
+def load_published():
+    """Published estate crate names (engineering-standards
+    scripts/estate-crates.txt, the docs/layers.md estate-internal list)."""
+    path = os.path.join(ROOT, "engineering-standards",
+                        "scripts", "estate-crates.txt")
+    try:
+        with open(path) as f:
+            return {line.strip() for line in f
+                    if line.strip() and not line.startswith("#")}
+    except OSError as e:
+        print("mk_graph: published crate list %s unreadable (%s)"
+              % (path, e), file=sys.stderr)
+        return set()
 
 
 def package_name(manifest):
@@ -144,29 +177,114 @@ NON_ESTATE_MEMBERS = {"fuzz", "spikes", "xtask", "examples", "tests",
                       "benches", "target"}
 
 
-def package_names(path):
-    """Estate package names declared by this repo: the root manifest's
-    [package] (single-crate shape) plus one-level member manifests
-    (crates/*/*), plus the single nested workspace dir (Forgejo shape)."""
-    names = set()
+def _workspace_table(manifest):
+    """The [workspace] table of one manifest, or {}."""
+    try:
+        with open(manifest, "rb") as f:
+            data = tomllib.load(f)
+    except (OSError, tomllib.TOMLDecodeError):
+        return {}
+    ws = data.get("workspace") or {}
+    return ws if isinstance(ws, dict) else {}
+
+
+def _workspace_excludes(manifest):
+    """Realpaths excluded by [workspace].exclude of one manifest."""
+    ws = _workspace_table(manifest)
+    base = os.path.dirname(manifest)
+    excluded = set()
+    for pattern in ws.get("exclude") or []:
+        if isinstance(pattern, str):
+            for p in glob.glob(os.path.join(base, pattern)):
+                excluded.add(os.path.realpath(p))
+    return excluded
+
+
+def _workspace_member_manifests(manifest):
+    """Member manifests declared by [workspace].members of `manifest`
+    (globs allowed, [workspace].exclude honoured, auxiliary member dirs
+    skipped)."""
+    ws = _workspace_table(manifest)
+    if not ws:
+        return []
+    base = os.path.dirname(manifest)
+    excluded = _workspace_excludes(manifest)
+    out = []
+    for pattern in ws.get("members") or []:
+        if not isinstance(pattern, str):
+            continue
+        for member in sorted(glob.glob(os.path.join(base, pattern))):
+            if not os.path.isdir(member) or os.path.realpath(member) in excluded:
+                continue
+            rel = os.path.relpath(member, base).split(os.sep)
+            if any(part in NON_ESTATE_MEMBERS for part in rel):
+                continue
+            m = os.path.join(member, "Cargo.toml")
+            if os.path.isfile(m):
+                out.append(m)
+    return out
+
+
+def repo_manifests(path):
+    """Manifests that carry this repo's packages and dependency edges:
+    the root (or single nested Forgejo) manifest, its resolved
+    [workspace].members, and one-level child manifests outside
+    auxiliary dirs."""
+    found = []
+
+    def add(m):
+        if m and m not in found:
+            found.append(m)
+
     root = os.path.join(path, "Cargo.toml")
-    n = package_name(root) if os.path.isfile(root) else None
-    if n:
-        names.add(n)
+    if os.path.isfile(root):
+        add(root)
+    nested = cargo_manifest(path)
+    if nested and nested != root:
+        add(nested)
+    for base in list(found):
+        for m in _workspace_member_manifests(base):
+            add(m)
     try:
         for entry in sorted(os.listdir(path)):
             if entry in NON_ESTATE_MEMBERS or entry.startswith("."):
                 continue
             m = os.path.join(path, entry, "Cargo.toml")
             if os.path.isfile(m):
-                n = package_name(m)
-                if n:
-                    names.add(n)
+                add(m)
     except OSError:
         pass
-    nested = cargo_manifest(path)
+    # Nested path crates (crates/<name>) even when not declared as
+    # workspace members (e.g. a proc-macro companion referenced by path);
+    # [workspace].exclude still wins.
+    bases = [path]
     if nested and nested != root:
-        n = package_name(nested)
+        bases.append(os.path.dirname(nested))
+    excluded = set()
+    for base in bases:
+        root_manifest = os.path.join(base, "Cargo.toml")
+        if os.path.isfile(root_manifest):
+            excluded |= _workspace_excludes(root_manifest)
+    for base in bases:
+        for m in sorted(glob.glob(os.path.join(base, "crates", "*", "Cargo.toml"))):
+            member_dir = os.path.dirname(m)
+            member = os.path.basename(member_dir)
+            if member in NON_ESTATE_MEMBERS:
+                continue
+            if os.path.realpath(member_dir) in excluded:
+                continue
+            add(m)
+    return found
+
+
+def package_names(path):
+    """Estate package names declared by this repo: the root manifest's
+    [package] (single-crate shape), resolved [workspace].members
+    (crates/<name>, globs, the nested Forgejo workspace), and one-level
+    member manifests."""
+    names = set()
+    for manifest in repo_manifests(path):
+        n = package_name(manifest)
         if n:
             names.add(n)
     return sorted(names)
@@ -222,8 +340,17 @@ def main():
                 continue  # checkout of another inventoried repo
         deduped.append(n)
     names = sorted(deduped)
-    crate_names = {n for n in names if cargo_manifest(by_name[n])}
     tiers = load_tiers()
+    estate_names = set(tiers) | load_published()
+    if estate_names:
+        crate_names = estate_names
+    else:
+        # No sibling engineering-standards checkout: fall back to every
+        # package name in the dev tree (no layer join either, loudly).
+        crate_names = set()
+        for n in names:
+            if cargo_manifest(by_name[n]):
+                crate_names.update(package_names(by_name[n]))
     repos, edges, kinds = {}, 0, {}
     for name in names:
         path = by_name[name]

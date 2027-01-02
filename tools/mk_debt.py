@@ -90,24 +90,35 @@ def main():
     for it in items:
         by_family[it["family"]].append(it["crate"])
 
-    # Tier-coverage debt (ADR-0058): crate repos whose members are not
-    # in estate-tiers.json, from the meta-graph (generated data — no
-    # dev-tree walk). The estate-wide layer gate stages these as
-    # advisories until this worklist reaches zero.
+    # Tier-coverage debt (ADR-0058/ADR-0060): published crates
+    # (docs/layers.md scope: crates under the WyattAu crates.io owner)
+    # missing from estate-tiers.json, from the meta-graph's crate
+    # inventory (generated data — no dev-tree walk). The estate-wide
+    # layer gate stages these as advisories until this worklist reaches
+    # zero.
     graph_path = os.path.join(REPO, "graph", "estate.meta.graph.json")
+    tiers_path = os.path.join(ENG, "scripts", "estate-tiers.json")
+    crates_path = os.path.join(ENG, "scripts", "estate-crates.txt")
     tier_section = None
     try:
         with open(graph_path) as fh:
             repos = json.load(fh)["data"]["repos"]
-        untiered = sorted(r for r, rec in repos.items()
-                          if rec.get("kind") == "crate" and not rec.get("layer"))
+        with open(tiers_path) as fh:
+            tiers = json.load(fh).get("tiers", {})
+        with open(crates_path) as fh:
+            published = {line.strip() for line in fh
+                         if line.strip() and not line.startswith("#")}
+        in_graph = {p for rec in repos.values() for p in rec.get("crates", [])}
+        untiered = sorted(p for p in published if p not in tiers)
+        absent = sorted(p for p in published if p not in in_graph)
         tier_section = {
             "count": len(untiered),
-            "repos": untiered,
-            "note": "crate repos with no tiered member; classify per docs/layers.md, then flip check_tiers staging (ADR-0058)",
+            "crates": untiered,
+            "not_in_meta_graph": absent,
+            "note": "published crates missing from estate-tiers.json (docs/layers.md scope); classify per docs/layers.md, then flip check_tiers staging (ADR-0058)",
         }
     except (OSError, KeyError, ValueError) as e:
-        print("mk_debt: meta-graph unreadable (%s) — tier section omitted" % e,
+        print("mk_debt: tier coverage inputs unreadable (%s) — tier section omitted" % e,
               file=sys.stderr)
 
     data = {
